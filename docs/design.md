@@ -1,0 +1,75 @@
+# Titian: desain
+
+Status: disetujui untuk dibangun lewat permintaan awal pengguna. Ditinjau oleh reviewer berkonteks bersih (pola Elephant-Goldfish).
+
+## Tujuan
+
+Website belajar berbahasa Indonesia untuk tiga hal: DevOps, tes TOEFL, dan komunikasi bahasa Inggris. Tampilan mengacu ke Dicoding. Stack: Java (backend) dan TSX (frontend).
+
+## Alur pengguna
+
+1. Beranda: melihat ketiga jalur, memilih satu, melanjutkan materi terakhir.
+2. Halaman jalur: daftar materi berurutan dengan status selesai.
+3. Halaman materi: membaca, berlatih dialog (jalur Inggris), lalu kuis. Materi selesai bila minimal 2 dari 3 jawaban benar.
+4. Simulasi TOEFL: Listening, Structure, Reading dalam satu sesi 20 menit, lalu pembahasan tiap soal.
+
+## Arsitektur
+
+- `backend/`: Spring Boot 3.5, Java 17. Memuat konten dari JSON di classpath saat start, menyajikannya, dan menilai jawaban. Tanpa state.
+- `frontend/`: React + TypeScript + Vite. `npm run build` menulis ke `backend/src/main/resources/static`, sehingga produksi cukup satu JAR.
+- HashRouter, jadi server tidak perlu aturan fallback SPA.
+
+| Endpoint | Isi |
+| --- | --- |
+| `GET /api/courses` | Semua jalur dan materi, tanpa kunci jawaban |
+| `POST /api/courses/{course}/lessons/{lesson}/grade` | Body `{"answers":[0,2,null]}`, hasil per soal dengan kunci dan pembahasan |
+| `GET /api/toefl/simulation` | Seksi dan soal, tanpa kunci jawaban |
+| `POST /api/toefl/simulation/grade` | Sama seperti di atas; jawaban urut mengikuti urutan seksi |
+
+Error: id tidak dikenal 404; jumlah jawaban tidak sama dengan jumlah soal, atau body rusak, 400. `null` berarti tidak dijawab dan dihitung salah.
+
+## Keputusan
+
+- Kunci jawaban tidak pernah ikut dalam respons GET. Diuji.
+- Progres disimpan di `localStorage`. Belum ada akun, jadi progres tidak pindah antar perangkat. Data rusak di `localStorage` dianggap kosong.
+- Jawaban simulasi yang sedang berjalan dan waktu berakhirnya disimpan di `sessionStorage` agar refresh tidak menghapusnya. Waktu habis mengirim jawaban otomatis. Bila pengiriman gagal, jawaban tetap ada dan bisa dikirim ulang.
+- Audio Listening dan contoh dialog memakai `speechSynthesis` browser. Bila tidak ada suara Inggris, transkrip bisa dibuka.
+- Latihan bicara memakai `SpeechRecognition` (Chrome, Edge). Browser lain tetap bisa mendengar dan membaca. Hasilnya kata yang terdengar cocok, bukan nilai pelafalan. Chrome mengirim audio ke layanan pengenal suaranya, jadi UI memberi tahu.
+- Simulasi menampilkan jumlah benar per seksi, bukan skor TOEFL. Konversi resmi tidak berlaku untuk set sependek ini.
+
+## Kontrak dan kasus tepi (hasil review)
+
+Indeks pilihan mulai dari 0. Soal Listening punya `audio`, daftar kalimat bergantian laki-laki lalu perempuan. Respons grade:
+
+```json
+{ "correct": 1, "total": 2, "results": [{ "correct": true, "answer": 1, "explanation": "..." }] }
+```
+
+Total per seksi dihitung frontend dari urutan soal. Indeks di luar rentang atau bukan bilangan bulat dibalas 400.
+
+Simulasi bergaya TOEFL ITP: 6 Listening, 8 Structure, 6 Reading. Peserta boleh pindah seksi dan memutar ulang audio.
+
+- Fase: `idle -> running -> submitting -> graded`, atau `failed` bila pengiriman gagal lalu bisa dikirim ulang.
+- Sisa waktu dihitung dari waktu berakhir yang tersimpan, bukan dari hitungan detik. Sesi yang dibuka setelah lewat waktu langsung dikirim.
+- Jawaban terkunci saat waktu habis. Hanya satu pengiriman berjalan. Sesi dihapus setelah dinilai.
+- Sesi tersimpan dengan jumlah jawaban yang tidak cocok dibuang.
+- Audio menunggu `voiceschanged`, dihentikan saat pindah halaman, dan membuka transkrip bila gagal.
+- Mikrofon ditolak, tidak ada suara, dan gangguan jaringan punya pesan sendiri. Latihan bicara tidak menghalangi kuis.
+
+Tidak diambil: nomor versi konten dan respons 409. Sesi hanya hidup di satu tab selama 20 menit.
+
+## Tidak dibangun
+
+Akun, database, pembayaran, sertifikat, panel admin, komentar. Tidak diminta.
+
+## Arah visual (unslop)
+
+- Produk: tempat orang Indonesia menyiapkan diri untuk kerja di tim infrastruktur, termasuk bahasa Inggrisnya.
+- Karakter: mantap, teknis, sabar.
+- Dunia: ruang operasi malam hari dan jalur penyeberangan. Netral bertinta gelap, aksen biru kobalt.
+- Momen: tumpukan layer image Docker isometrik di hero, tempat warna berarti "dari cache" atau "dibangun ulang".
+- Ciri: titik persegi di garis jalur. Terisi berarti selesai.
+
+## Verifikasi
+
+Test backend: kunci tidak bocor, penilaian, 400/404, integritas konten. Test frontend: pencocokan ucapan. Lalu uji di Chrome sungguhan pada ukuran desktop dan mobile.

@@ -1,0 +1,135 @@
+{
+  "id": "devops",
+  "title": "DevOps",
+  "tagline": "Dari perintah Linux pertama sampai memantau aplikasi di produksi",
+  "lessons": [
+    {
+      "id": "apa-itu-devops",
+      "title": "Apa yang dikerjakan tim DevOps",
+      "summary": "Masalah yang ingin diselesaikan DevOps dan siklus kerjanya",
+      "minutes": 8,
+      "sections": [
+        { "heading": "Masalah yang ingin diselesaikan", "body": "Dulu tim developer menulis kode, lalu menyerahkannya ke tim operasi untuk dijalankan. Developer dinilai dari cepatnya fitur keluar, sedangkan tim operasi dinilai dari stabilnya server. Tujuan yang bertabrakan ini membuat rilis jarang, besar, dan menegangkan.\n\nDevOps menyatukan keduanya: satu tim bertanggung jawab dari kode ditulis sampai kode berjalan di produksi." },
+        { "heading": "Siklus kerjanya", "body": "Urutan umumnya: rencanakan, tulis kode, build, uji, rilis, jalankan, lalu pantau. Hasil pemantauan menjadi bahan rencana berikutnya.\n\nKuncinya adalah perubahan kecil dan sering. Kalau rilis hanya berisi satu perubahan dan ada yang rusak, penyebabnya langsung diketahui." },
+        { "heading": "Empat ukuran yang sering dipakai", "body": "Riset DORA memopulerkan empat ukuran: seberapa sering deploy, berapa lama perubahan sampai ke produksi, berapa persen deploy yang menimbulkan masalah, dan berapa lama pulih dari kegagalan.\n\nDua yang pertama mengukur kecepatan, dua sisanya mengukur kestabilan. Tim yang baik menjaga keduanya sekaligus." }
+      ],
+      "quiz": [
+        { "prompt": "Mengapa rilis kecil dan sering lebih aman daripada rilis besar?", "options": ["Rilis kecil tidak perlu diuji", "Penyebab masalah lebih mudah dilacak", "Server memakai memori lebih sedikit", "Tim operasi tidak perlu terlibat"], "answer": 1, "explanation": "Semakin sedikit perubahan dalam satu rilis, semakin sedikit kemungkinan penyebab saat ada yang rusak. Pengujian tetap diperlukan." },
+        { "prompt": "Manakah yang termasuk ukuran kestabilan menurut DORA?", "options": ["Jumlah baris kode per minggu", "Frekuensi deploy", "Jumlah server aktif", "Persentase deploy yang menimbulkan masalah"], "answer": 3, "explanation": "Persentase deploy gagal mengukur kestabilan. Frekuensi deploy mengukur kecepatan, dan dua lainnya bukan ukuran DORA." },
+        { "prompt": "Apa peran pemantauan dalam siklus DevOps?", "options": ["Memberi bahan untuk rencana berikutnya", "Menggantikan pengujian", "Menilai kinerja tiap developer", "Menutup siklus sehingga tidak perlu diulang"], "answer": 0, "explanation": "Data dari produksi menunjukkan apa yang perlu diperbaiki, sehingga siklusnya berputar kembali ke perencanaan." }
+      ]
+    },
+    {
+      "id": "linux-dasar",
+      "title": "Linux untuk pekerjaan sehari-hari",
+      "summary": "Membaca log, mengatur izin file, dan memeriksa proses",
+      "minutes": 12,
+      "sections": [
+        { "heading": "Membaca log", "body": "Sebagian besar server berjalan di Linux, dan sebagian besar investigasi dimulai dari log. Perintah `tail -f` menampilkan baris baru saat ditulis, sedangkan `grep` menyaring baris yang cocok.", "code": "# ikuti log secara langsung\ntail -f /var/log/nginx/error.log\n\n# 5 baris terakhir yang mengandung kata timeout\ngrep -i timeout app.log | tail -n 5" },
+        { "heading": "Izin file", "body": "Setiap file punya izin untuk pemilik, grup, dan pengguna lain. Angkanya dijumlahkan: baca 4, tulis 2, eksekusi 1. Jadi `640` berarti pemilik bisa baca dan tulis, grup bisa baca, yang lain tidak bisa apa-apa.\n\nHindari `chmod 777`. Perintah itu mengizinkan siapa pun di mesin tersebut mengubah file Anda.", "code": "chmod 640 config.env\nchmod +x deploy.sh\nls -l config.env\n# -rw-r----- 1 deploy app 212 config.env" },
+        { "heading": "Proses dan port", "body": "Saat aplikasi gagal start karena port sudah terpakai, cari tahu dulu siapa yang memakainya. Untuk layanan yang dikelola systemd, gunakan `systemctl` dan `journalctl`.", "code": "ss -ltnp | grep 8080\nsystemctl status nginx\njournalctl -u nginx --since \"10 min ago\"" }
+      ],
+      "quiz": [
+        { "prompt": "Izin 640 pada sebuah file berarti apa?", "options": ["Semua orang bisa membaca", "Pemilik baca dan eksekusi, grup tulis", "Pemilik baca dan tulis, grup hanya baca", "Pemilik dan grup bisa menulis"], "answer": 2, "explanation": "6 adalah 4 + 2 (baca dan tulis) untuk pemilik, 4 (baca) untuk grup, dan 0 untuk yang lain." },
+        { "prompt": "Aplikasi gagal start dengan pesan \"port 8080 already in use\". Perintah mana yang membantu lebih dulu?", "options": ["ss -ltnp | grep 8080", "chmod 777 app", "tail -f 8080", "ls -l 8080"], "answer": 0, "explanation": "ss -ltnp menampilkan port TCP yang sedang didengarkan beserta prosesnya." },
+        { "prompt": "Apa fungsi opsi -f pada tail?", "options": ["Menghapus isi file", "Memaksa membaca file terkunci", "Memfilter baris kosong", "Terus menampilkan baris baru"], "answer": 3, "explanation": "-f adalah singkatan dari follow. tail tetap berjalan dan menampilkan baris yang baru ditulis." }
+      ]
+    },
+    {
+      "id": "git-kolaborasi",
+      "title": "Git dalam kerja tim",
+      "summary": "Branch, merge, dan membatalkan perubahan tanpa merusak riwayat",
+      "minutes": 10,
+      "sections": [
+        { "heading": "Satu pekerjaan, satu branch", "body": "Branch `main` sebaiknya selalu siap rilis. Setiap pekerjaan dibuat di branch terpisah, lalu digabung lewat pull request setelah ditinjau dan lolos uji.", "code": "git switch -c perbaiki-login\ngit add src/login.ts\ngit commit -m \"Perbaiki redirect setelah login\"\ngit push -u origin perbaiki-login" },
+        { "heading": "Membatalkan perubahan", "body": "Untuk commit yang sudah dibagikan ke orang lain, gunakan `git revert`. Perintah ini membuat commit baru yang membalik isi commit lama, sehingga riwayat tetap utuh.\n\n`git reset --hard` memindahkan branch ke commit lama dan membuang perubahan di file kerja. Pakai hanya untuk pekerjaan lokal yang memang ingin dibuang.", "code": "# aman untuk branch bersama\ngit revert 3f2a91c\n\n# hanya untuk pekerjaan lokal\ngit reset --hard HEAD~1" },
+        { "heading": "Jangan menyimpan rahasia", "body": "Password dan token yang pernah di-commit tetap ada di riwayat walaupun filenya dihapus. Jika terlanjur, anggap rahasia itu bocor: ganti dulu kuncinya, baru bersihkan riwayatnya." }
+      ],
+      "quiz": [
+        { "prompt": "Commit yang sudah ada di main ternyata bermasalah. Cara membatalkan yang aman untuk tim?", "options": ["git reset --hard lalu force push", "git revert", "Menghapus branch main", "git commit --amend"], "answer": 1, "explanation": "git revert menambah commit pembalik tanpa mengubah riwayat yang sudah dipakai rekan Anda." },
+        { "prompt": "Token API tidak sengaja ter-push ke repositori. Apa langkah pertama?", "options": ["Hapus filenya lalu commit", "Jadikan repositori privat", "Cabut dan ganti token", "Tunggu hasil audit"], "answer": 2, "explanation": "Token bisa saja sudah disalin orang lain. Mencabutnya adalah satu-satunya langkah yang langsung menghentikan risiko." },
+        { "prompt": "Apa keuntungan utama satu branch per pekerjaan?", "options": ["main tetap siap rilis selama pekerjaan berlangsung", "Ukuran repositori lebih kecil", "Tidak perlu pull request", "Konflik tidak mungkin terjadi"], "answer": 0, "explanation": "Pekerjaan yang belum selesai tidak mengganggu main. Konflik masih bisa terjadi, tetapi biasanya lebih kecil." }
+      ]
+    },
+    {
+      "id": "docker",
+      "title": "Docker dan layer image",
+      "summary": "Menulis Dockerfile yang build-nya cepat dan image-nya kecil",
+      "minutes": 14,
+      "sections": [
+        { "heading": "Image dan container", "body": "Image adalah paket berisi aplikasi beserta semua yang dibutuhkannya. Container adalah image yang sedang berjalan. Dari satu image bisa dijalankan banyak container yang isinya sama persis.", "code": "docker build -t toko-api:1.4 .\ndocker run --rm -p 8080:8080 toko-api:1.4" },
+        { "heading": "Urutan baris menentukan kecepatan build", "body": "Docker menyimpan hasil tiap instruksi sebagai cache. Begitu satu instruksi berubah, instruksi itu dan semua di bawahnya dibangun ulang.\n\nKarena itu, salin daftar dependensi dulu, pasang, baru salin kode. Kode berubah setiap hari, dependensi jarang. Dengan urutan ini, `npm ci` tidak dijalankan ulang hanya karena Anda mengubah satu baris kode.", "code": "FROM node:22-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nCMD [\"node\", \"server.js\"]" },
+        { "heading": "Multi-stage build", "body": "Alat untuk build tidak diperlukan saat aplikasi berjalan. Multi-stage build memakai satu tahap untuk membangun, lalu menyalin hasilnya saja ke image akhir. Image jadi lebih kecil dan celah keamanannya lebih sedikit.", "code": "FROM maven:3.9-eclipse-temurin-17 AS build\nWORKDIR /src\nCOPY . .\nRUN mvn -q package\n\nFROM eclipse-temurin:17-jre\nCOPY --from=build /src/target/app.jar /app.jar\nUSER 1000\nCMD [\"java\", \"-jar\", \"/app.jar\"]" }
+      ],
+      "quiz": [
+        { "prompt": "Dockerfile menyalin package.json, menjalankan npm ci, lalu COPY . . di akhir. Anda hanya mengubah server.js. Apa yang dibangun ulang?", "options": ["Semua layer", "Hanya base image", "npm ci dan semua di bawahnya", "Mulai dari COPY . . ke bawah"], "answer": 3, "explanation": "Layer sebelum COPY . . tidak berubah, jadi diambil dari cache. Hanya COPY . . dan instruksi setelahnya yang dijalankan." },
+        { "prompt": "Apa hubungan image dan container?", "options": ["Container adalah image yang sedang berjalan", "Image adalah cadangan container", "Satu image hanya untuk satu container", "Keduanya istilah yang sama"], "answer": 0, "explanation": "Image adalah cetakannya, container adalah proses yang dijalankan dari cetakan itu. Satu image bisa menjadi banyak container." },
+        { "prompt": "Apa manfaat utama multi-stage build?", "options": ["Aplikasi berjalan di beberapa server", "Image akhir tidak membawa alat build", "Cache tidak pernah kedaluwarsa", "Dockerfile tidak perlu FROM"], "answer": 1, "explanation": "Hanya hasil build yang disalin ke tahap akhir, sehingga Maven, kompiler, dan kode sumber tertinggal di tahap sebelumnya." }
+      ]
+    },
+    {
+      "id": "ci-cd",
+      "title": "Pipeline CI/CD",
+      "summary": "Menguji setiap perubahan otomatis dan merilisnya dengan aman",
+      "minutes": 12,
+      "sections": [
+        { "heading": "CI dan CD", "body": "Continuous integration berarti setiap perubahan digabung sesering mungkin, dan setiap kali itu pula build serta tes dijalankan otomatis.\n\nContinuous delivery berarti hasilnya selalu siap dirilis, dengan persetujuan manusia sebagai langkah terakhir. Continuous deployment menghapus langkah persetujuan itu: semua yang lolos uji langsung masuk produksi." },
+        { "heading": "Contoh dengan GitHub Actions", "body": "File ini disimpan di `.github/workflows/ci.yml`. Pipeline berjalan setiap ada pull request dan setiap push ke `main`.", "code": "name: ci\non:\n  pull_request:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n          cache: npm\n      - run: npm ci\n      - run: npm test" },
+        { "heading": "Merilis dengan aman", "body": "Pada rolling update, versi lama diganti sedikit demi sedikit. Pada blue-green, versi baru disiapkan penuh di samping versi lama, lalu lalu lintas dipindahkan sekaligus. Pada canary, sebagian kecil pengguna mencoba versi baru lebih dulu.\n\nApa pun caranya, siapkan jalan kembali sebelum merilis." }
+      ],
+      "quiz": [
+        { "prompt": "Apa beda continuous delivery dan continuous deployment?", "options": ["Delivery tidak memakai tes", "Deployment hanya untuk aplikasi mobile", "Pada deployment tidak ada persetujuan manual sebelum produksi", "Tidak ada bedanya"], "answer": 2, "explanation": "Keduanya mengotomatiskan build dan tes. Pada continuous deployment, perubahan yang lolos langsung masuk produksi." },
+        { "prompt": "Anda ingin 5% pengguna mencoba versi baru lebih dulu. Strategi mana yang dipakai?", "options": ["Canary", "Blue-green", "Recreate", "Hotfix"], "answer": 0, "explanation": "Canary mengirim sebagian kecil lalu lintas ke versi baru, lalu diperbesar bila tidak ada masalah." },
+        { "prompt": "Kapan tes di pipeline CI sebaiknya dijalankan?", "options": ["Sebulan sekali", "Hanya sebelum rilis besar", "Setelah ada laporan bug", "Pada setiap perubahan yang akan digabung"], "answer": 3, "explanation": "Tujuan CI adalah menemukan kerusakan sedekat mungkin dengan perubahan yang menyebabkannya." }
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "title": "Kubernetes tanpa bingung istilah",
+      "summary": "Pod, Deployment, dan Service serta cara mencari penyebab error",
+      "minutes": 15,
+      "sections": [
+        { "heading": "Menyatakan keadaan yang diinginkan", "body": "Di Kubernetes Anda tidak memerintahkan \"jalankan container ini\". Anda menyatakan \"harus ada tiga salinan\", dan Kubernetes terus menjaga agar kenyataannya sama. Kalau satu salinan mati, ia membuat penggantinya." },
+        { "heading": "Tiga objek dasar", "body": "Pod adalah unit terkecil, berisi satu atau beberapa container. Deployment menjaga jumlah Pod dan mengatur pembaruan versi. Service memberi alamat tetap, karena alamat IP Pod berubah setiap kali dibuat ulang.", "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: toko-api\nspec:\n  replicas: 3\n  selector:\n    matchLabels: { app: toko-api }\n  template:\n    metadata:\n      labels: { app: toko-api }\n    spec:\n      containers:\n        - name: api\n          image: toko-api:1.4\n          ports:\n            - containerPort: 8080" },
+        { "heading": "Mencari penyebab error", "body": "Mulai dari status Pod, lalu kejadian, lalu log. `CrashLoopBackOff` berarti container terus mati setelah dijalankan, jadi lihat log percobaan sebelumnya. `ImagePullBackOff` berarti image tidak bisa diunduh, biasanya karena salah nama atau tidak punya akses.", "code": "kubectl get pods\nkubectl describe pod toko-api-7d9f\nkubectl logs toko-api-7d9f --previous\nkubectl rollout undo deployment/toko-api" }
+      ],
+      "quiz": [
+        { "prompt": "Mengapa aplikasi lain sebaiknya menghubungi Service, bukan IP Pod?", "options": ["Service lebih murah", "IP Pod berubah saat Pod dibuat ulang", "Pod tidak punya alamat IP", "Service menyimpan data"], "answer": 1, "explanation": "Pod bisa diganti kapan saja dan mendapat IP baru. Service memberi alamat yang tetap." },
+        { "prompt": "Pod berstatus CrashLoopBackOff. Perintah mana yang paling membantu?", "options": ["kubectl get nodes", "docker pull", "kubectl scale --replicas=10", "kubectl logs <pod> --previous"], "answer": 3, "explanation": "Container mati berulang kali. Opsi --previous menampilkan log dari container yang mati sebelumnya." },
+        { "prompt": "Deployment diatur replicas: 3 dan satu Pod dihapus. Apa yang terjadi?", "options": ["Tersisa dua Pod sampai deploy berikutnya", "Seluruh Deployment berhenti", "Kubernetes membuat Pod pengganti", "Service ikut terhapus"], "answer": 2, "explanation": "Deployment terus membandingkan keadaan nyata dengan yang diinginkan, lalu menutup selisihnya." }
+      ]
+    },
+    {
+      "id": "terraform",
+      "title": "Infrastruktur sebagai kode",
+      "summary": "Membuat dan mengubah infrastruktur lewat Terraform",
+      "minutes": 11,
+      "sections": [
+        { "heading": "Mengapa ditulis sebagai kode", "body": "Server yang dibuat lewat klik di konsol sulit diulang dan tidak punya catatan. Dengan infrastruktur sebagai kode, perubahan bisa ditinjau lewat pull request, diulang di lingkungan lain, dan dilacak siapa yang mengubahnya." },
+        { "heading": "Plan sebelum apply", "body": "`terraform plan` menampilkan apa yang akan dibuat, diubah, atau dihapus. `terraform apply` menjalankannya. Baca hasil plan sampai selesai, terutama baris `must be replaced`, karena artinya sumber daya lama dihapus dulu.", "code": "resource \"aws_s3_bucket\" \"laporan\" {\n  bucket = \"toko-laporan-bulanan\"\n}\n\n# terraform init\n# terraform plan -out=rencana\n# terraform apply rencana" },
+        { "heading": "State", "body": "Terraform mencatat sumber daya yang dikelolanya di file state. Untuk kerja tim, simpan state di tempat bersama dengan penguncian supaya dua orang tidak menerapkan perubahan bersamaan. Jangan simpan state di Git, karena isinya bisa memuat rahasia." }
+      ],
+      "quiz": [
+        { "prompt": "Apa fungsi terraform plan?", "options": ["Menampilkan perubahan tanpa menjalankannya", "Menghapus sumber daya lama", "Memasang provider", "Membuat cadangan state"], "answer": 0, "explanation": "plan membandingkan kode, state, dan keadaan nyata, lalu menampilkan selisihnya. Pemasangan provider dilakukan init." },
+        { "prompt": "Mengapa state tidak disimpan di Git?", "options": ["Formatnya tidak didukung Git", "State selalu kosong", "Bisa memuat rahasia dan tidak punya penguncian", "Git terlalu lambat"], "answer": 2, "explanation": "State dapat berisi nilai sensitif, dan Git tidak mencegah dua orang menerapkan perubahan bersamaan." },
+        { "prompt": "Pada hasil plan, basis data tertulis \"must be replaced\". Artinya?", "options": ["Namanya saja yang berubah", "Akan dihapus dan dibuat ulang", "Tidak ada perubahan", "Hanya dibuat cadangannya"], "answer": 1, "explanation": "Penggantian berarti sumber daya lama dihapus. Untuk basis data, datanya bisa ikut hilang." }
+      ]
+    },
+    {
+      "id": "monitoring",
+      "title": "Memantau dan menangani insiden",
+      "summary": "Metrik, log, trace, serta alert yang memang perlu ditindak",
+      "minutes": 11,
+      "sections": [
+        { "heading": "Metrik, log, dan trace", "body": "Metrik adalah angka dari waktu ke waktu dan menjawab \"apakah ada masalah\". Trace mengikuti satu permintaan melewati banyak layanan dan menjawab \"di mana masalahnya\". Log mencatat kejadian rinci dan menjawab \"mengapa\"." },
+        { "heading": "Empat sinyal utama", "body": "Untuk layanan yang dipakai pengguna, mulai dari empat sinyal: latensi, jumlah permintaan, tingkat error, dan kejenuhan sumber daya.\n\nUntuk latensi, lihat persentil, bukan rata-rata. Rata-rata 200 ms bisa menyembunyikan 1% pengguna yang menunggu 5 detik.", "code": "# persentase permintaan yang gagal, 5 menit terakhir (PromQL)\nsum(rate(http_requests_total{status=~\"5..\"}[5m]))\n  / sum(rate(http_requests_total[5m])) * 100" },
+        { "heading": "Alert dan postmortem", "body": "Alert yang baik menandakan pengguna terdampak dan ada tindakan yang bisa dilakukan. Alert yang selalu diabaikan sebaiknya dihapus.\n\nSetelah insiden, tulis postmortem tanpa mencari siapa yang salah. Fokusnya pada urutan kejadian, penyebab, dan perbaikan agar tidak terulang." }
+      ],
+      "quiz": [
+        { "prompt": "Permintaan melewati enam layanan dan terasa lambat. Data mana yang menunjukkan layanan penyebabnya?", "options": ["Log satu server", "Tagihan cloud", "Trace", "Rata-rata CPU"], "answer": 2, "explanation": "Trace mencatat berapa lama permintaan berada di tiap layanan." },
+        { "prompt": "Mengapa latensi p99 lebih berguna daripada rata-rata?", "options": ["Lebih mudah dihitung", "Menunjukkan pengalaman pengguna yang paling lambat", "Nilainya selalu lebih kecil", "Tidak terpengaruh jumlah pengguna"], "answer": 1, "explanation": "p99 berarti 99% permintaan selesai dalam waktu itu atau kurang, sehingga kasus lambat tidak tersembunyi." },
+        { "prompt": "Apa fokus postmortem yang baik?", "options": ["Menentukan siapa yang bersalah", "Menghapus alert", "Membandingkan tim", "Mencari penyebab dan mencegah terulang"], "answer": 3, "explanation": "Jika orang takut disalahkan, informasi penting tidak akan muncul dan perbaikannya meleset." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "english",
+  "title": "Komunikasi Inggris",
+  "tagline": "Latihan bicara untuk rapat, laporan insiden, dan wawancara kerja",
+  "lessons": [
+    {
+      "id": "perkenalan",
+      "title": "Memperkenalkan diri di tim baru",
+      "summary": "Menyebut peran dan pengalaman dengan singkat",
+      "minutes": 8,
+      "sections": [
+        { "heading": "Tiga kalimat sudah cukup", "body": "Sebutkan nama, peran, dan satu hal yang sedang atau pernah Anda kerjakan. Tutup dengan kalimat pendek yang membuka percakapan.", "code": "I'm Rani, and I just joined the platform team.\nBefore this, I spent three years as a backend developer.\nI'm looking forward to working with you." },
+        { "heading": "Bentuk waktu yang sering tertukar", "body": "Pakai present perfect untuk hal yang masih berlangsung: `I have worked here for two years`. Pakai past simple untuk yang sudah selesai: `I worked there for two years`." }
+      ],
+      "dialog": [
+        { "speaker": "Maya", "you": false, "text": "Hi, I don't think we've met. I'm Maya from the data team.", "translation": "Hai, sepertinya kita belum pernah bertemu. Saya Maya dari tim data." },
+        { "speaker": "Anda", "you": true, "text": "Nice to meet you, Maya. I just joined the platform team this week.", "translation": "Senang bertemu Anda, Maya. Saya baru bergabung dengan tim platform minggu ini." },
+        { "speaker": "Maya", "you": false, "text": "Welcome! What did you do before this?", "translation": "Selamat datang! Sebelumnya Anda mengerjakan apa?" },
+        { "speaker": "Anda", "you": true, "text": "I worked as a backend developer for three years.", "translation": "Saya bekerja sebagai backend developer selama tiga tahun." },
+        { "speaker": "Maya", "you": false, "text": "Great. Let me know if you need anything.", "translation": "Bagus. Kabari saya kalau butuh sesuatu." },
+        { "speaker": "Anda", "you": true, "text": "Thank you, I really appreciate that.", "translation": "Terima kasih, saya sangat menghargainya." }
+      ],
+      "quiz": [
+        { "prompt": "Anda masih bekerja di perusahaan ini dan sudah dua tahun. Kalimat yang tepat?", "options": ["I work here since two years.", "I worked here for two years.", "I have worked here for two years.", "I am work here two years."], "answer": 2, "explanation": "Present perfect dengan \"for\" menyatakan sesuatu yang dimulai dulu dan masih berlangsung." },
+        { "prompt": "Balasan paling wajar untuk \"Nice to meet you\"?", "options": ["Nice to meet you too.", "Yes, it is.", "I'm fine, thanks.", "You're welcome."], "answer": 0, "explanation": "Ulangi ungkapannya dengan \"too\". \"You're welcome\" adalah balasan untuk ucapan terima kasih." },
+        { "prompt": "\"I'm looking forward to ______ with you.\"", "options": ["work", "worked", "be work", "working"], "answer": 3, "explanation": "\"To\" pada \"look forward to\" adalah preposisi, jadi diikuti bentuk -ing." }
+      ]
+    },
+    {
+      "id": "daily-standup",
+      "title": "Daily standup",
+      "summary": "Melaporkan progres dan hambatan dalam satu menit",
+      "minutes": 9,
+      "sections": [
+        { "heading": "Pola yang bisa dipakai setiap hari", "body": "Apa yang selesai, apa yang dikerjakan hari ini, dan apa yang menghambat. Langsung sebut hasilnya, bukan daftar kegiatan.", "code": "Yesterday I finished the login fix.\nToday I'm working on the tests.\nI'm blocked by the staging server." },
+        { "heading": "Menyebut hambatan dengan jelas", "body": "Sebut hal yang menghambat dan bantuan yang dibutuhkan: `I'm waiting for access to the database. Could someone from the infra team help?` Kalimat seperti ini lebih mudah ditindaklanjuti daripada `I have a problem`." }
+      ],
+      "dialog": [
+        { "speaker": "Daniel", "you": false, "text": "Good morning, everyone. Would you like to start?", "translation": "Selamat pagi semuanya. Mau mulai duluan?" },
+        { "speaker": "Anda", "you": true, "text": "Sure. Yesterday I finished the login fix and opened a pull request.", "translation": "Baik. Kemarin saya menyelesaikan perbaikan login dan membuka pull request." },
+        { "speaker": "Daniel", "you": false, "text": "Nice. What are you working on today?", "translation": "Bagus. Hari ini mengerjakan apa?" },
+        { "speaker": "Anda", "you": true, "text": "Today I'm going to write the tests for it.", "translation": "Hari ini saya akan menulis tesnya." },
+        { "speaker": "Daniel", "you": false, "text": "Is anything blocking you?", "translation": "Ada yang menghambat?" },
+        { "speaker": "Anda", "you": true, "text": "Yes, I'm still waiting for access to the staging server.", "translation": "Ya, saya masih menunggu akses ke server staging." }
+      ],
+      "quiz": [
+        { "prompt": "Apa arti \"I'm blocked by the staging server\"?", "options": ["Akun saya diblokir", "Saya tidak bisa lanjut karena masalah di server staging", "Saya memblokir server staging", "Server staging sudah selesai"], "answer": 1, "explanation": "\"Blocked\" di sini berarti pekerjaan tertahan oleh sesuatu di luar kendali Anda." },
+        { "prompt": "\"Yesterday I ______ the bug in the payment page.\"", "options": ["fix", "have fixed", "fixing", "fixed"], "answer": 3, "explanation": "\"Yesterday\" menunjuk waktu yang sudah selesai, jadi dipakai past simple." },
+        { "prompt": "Laporan hambatan mana yang paling mudah ditindaklanjuti?", "options": ["I need database access. Could someone from infra help?", "I have a problem.", "It is not working again.", "Maybe tomorrow will be better."], "answer": 0, "explanation": "Kalimat itu menyebut apa yang dibutuhkan dan siapa yang bisa membantu." }
+      ]
+    },
+    {
+      "id": "minta-penjelasan",
+      "title": "Meminta penjelasan",
+      "summary": "Bertanya dengan sopan saat tidak menangkap maksud lawan bicara",
+      "minutes": 7,
+      "sections": [
+        { "heading": "Saat tidak mendengar", "body": "Hindari `What?` yang terdengar kasar. Pakai `Sorry, could you say that again?` atau `Could you speak a bit more slowly, please?`" },
+        { "heading": "Saat mendengar tetapi ragu", "body": "Ulangi dengan kata-kata Anda sendiri. Cara ini menunjukkan bahwa Anda menyimak, dan salah paham langsung ketahuan.", "code": "Just to confirm, you want the report by Friday?\nSo if I understand correctly, we release on Monday.\nWhat do you mean by \"soft launch\"?" }
+      ],
+      "dialog": [
+        { "speaker": "Priya", "you": false, "text": "We need to push the release back because of the audit.", "translation": "Kita perlu memundurkan rilis karena audit." },
+        { "speaker": "Anda", "you": true, "text": "Sorry, could you say that again, please?", "translation": "Maaf, bisa diulang?" },
+        { "speaker": "Priya", "you": false, "text": "Sure. The release will be delayed until the audit is finished.", "translation": "Tentu. Rilisnya ditunda sampai audit selesai." },
+        { "speaker": "Anda", "you": true, "text": "Just to confirm, are we still releasing this month?", "translation": "Untuk memastikan, apakah kita tetap rilis bulan ini?" },
+        { "speaker": "Priya", "you": false, "text": "Yes, but probably in the last week.", "translation": "Ya, tetapi mungkin di minggu terakhir." },
+        { "speaker": "Anda", "you": true, "text": "Got it. I will update the schedule.", "translation": "Baik. Saya akan memperbarui jadwalnya." }
+      ],
+      "quiz": [
+        { "prompt": "Apa arti \"push the release back\"?", "options": ["Memajukan rilis", "Membatalkan rilis", "Menunda rilis", "Merilis ulang"], "answer": 2, "explanation": "\"Push back\" pada jadwal berarti memundurkan ke waktu yang lebih lambat." },
+        { "prompt": "Kalimat paling sopan saat Anda tidak mendengar?", "options": ["What?", "Sorry, could you say that again?", "Repeat.", "I don't hear."], "answer": 1, "explanation": "\"Could you\" membuat permintaan terdengar sopan. Dua pilihan lain terdengar seperti perintah." },
+        { "prompt": "Kapan \"Just to confirm\" dipakai?", "options": ["Memastikan pemahaman Anda benar", "Menolak permintaan", "Mengakhiri rapat", "Meminta maaf"], "answer": 0, "explanation": "Ungkapan ini membuka kalimat yang mengulang informasi untuk dipastikan." }
+      ]
+    },
+    {
+      "id": "laporan-insiden",
+      "title": "Melaporkan insiden",
+      "summary": "Menyampaikan dampak, status, dan langkah berikutnya saat layanan terganggu",
+      "minutes": 10,
+      "sections": [
+        { "heading": "Dampak dulu, teknis belakangan", "body": "Orang yang membaca laporan ingin tahu tiga hal: siapa yang terdampak, apa yang sedang dilakukan, dan kapan kabar berikutnya. Detail teknis bisa menyusul.", "code": "Some customers have been unable to check out since 2:10 p.m.\nWe have rolled back the last release.\nI will post another update in 30 minutes." },
+        { "heading": "Jujur soal yang belum diketahui", "body": "Bila penyebab belum pasti, katakan begitu: `We are still investigating the cause`. Untuk dugaan, pakai `It looks like` atau `We suspect`, supaya tidak dianggap kesimpulan." }
+      ],
+      "dialog": [
+        { "speaker": "Tom", "you": false, "text": "I'm getting complaints from customers. What's going on?", "translation": "Saya menerima keluhan dari pelanggan. Ada apa?" },
+        { "speaker": "Anda", "you": true, "text": "The payment service is down, and some customers cannot check out.", "translation": "Layanan pembayaran mati, dan sebagian pelanggan tidak bisa checkout." },
+        { "speaker": "Tom", "you": false, "text": "Do we know what caused it?", "translation": "Apakah penyebabnya sudah diketahui?" },
+        { "speaker": "Anda", "you": true, "text": "We are still investigating, but it looks like a problem with the last release.", "translation": "Kami masih menyelidiki, tetapi sepertinya ada masalah di rilis terakhir." },
+        { "speaker": "Tom", "you": false, "text": "Okay. What's the next step?", "translation": "Baik. Apa langkah berikutnya?" },
+        { "speaker": "Anda", "you": true, "text": "We are rolling back now, and I will send an update in thirty minutes.", "translation": "Kami sedang melakukan rollback, dan saya akan mengirim kabar dalam tiga puluh menit." }
+      ],
+      "quiz": [
+        { "prompt": "Informasi mana yang sebaiknya disebut lebih dulu?", "options": ["Baris kode penyebabnya", "Nama orang yang melakukan deploy", "Versi pustaka yang dipakai", "Siapa yang terdampak dan bagaimana"], "answer": 3, "explanation": "Pembaca perlu memahami dampaknya untuk memutuskan apa yang harus dilakukan." },
+        { "prompt": "Penyebab baru berupa dugaan. Kalimat yang tepat?", "options": ["The database is the cause.", "It looks like the database is the cause.", "Nobody knows anything.", "The database must be deleted."], "answer": 1, "explanation": "\"It looks like\" menandai bahwa ini masih dugaan." },
+        { "prompt": "Apa arti \"We have rolled back the last release\"?", "options": ["Rilis terakhir sudah dibatalkan dan kembali ke versi lama", "Rilis terakhir sedang ditulis", "Rilis berikutnya dipercepat", "Rilis terakhir berhasil"], "answer": 0, "explanation": "\"Roll back\" berarti mengembalikan ke versi sebelumnya." }
+      ]
+    },
+    {
+      "id": "beda-pendapat",
+      "title": "Tidak setuju tanpa menyinggung",
+      "summary": "Menyampaikan keberatan dan usulan lain dalam rapat",
+      "minutes": 8,
+      "sections": [
+        { "heading": "Akui, lalu sampaikan keberatan", "body": "Tunjukkan dulu bahwa Anda memahami gagasannya, lalu sebutkan kekhawatiran yang spesifik.", "code": "I see your point, but I'm worried about the timeline.\nThat could work. My concern is the cost.\nI'm not sure I agree. Can we look at the data first?" },
+        { "heading": "Tawarkan pilihan lain", "body": "Keberatan lebih mudah diterima bila disertai usulan: `How about we start with a small test?` atau `What if we release it to one team first?`" }
+      ],
+      "dialog": [
+        { "speaker": "Alex", "you": false, "text": "I think we should move everything to the new system this week.", "translation": "Menurut saya kita harus memindahkan semuanya ke sistem baru minggu ini." },
+        { "speaker": "Anda", "you": true, "text": "I see your point, but I'm worried about the timeline.", "translation": "Saya paham maksud Anda, tetapi saya khawatir soal waktunya." },
+        { "speaker": "Alex", "you": false, "text": "What would you suggest instead?", "translation": "Lalu apa usul Anda?" },
+        { "speaker": "Anda", "you": true, "text": "How about we start with one service and see how it goes?", "translation": "Bagaimana kalau kita mulai dari satu layanan dan lihat hasilnya?" },
+        { "speaker": "Alex", "you": false, "text": "That sounds reasonable. Which one?", "translation": "Masuk akal. Layanan yang mana?" },
+        { "speaker": "Anda", "you": true, "text": "I would start with the report service because it has fewer users.", "translation": "Saya akan mulai dari layanan laporan karena penggunanya lebih sedikit." }
+      ],
+      "quiz": [
+        { "prompt": "Cara paling halus untuk tidak setuju?", "options": ["You're wrong.", "No way.", "I see your point, but I have a concern.", "That is a bad idea."], "answer": 2, "explanation": "Kalimat itu mengakui gagasan lawan bicara sebelum menyampaikan keberatan." },
+        { "prompt": "\"How about we ______ with a small test?\"", "options": ["start", "to start", "starting to", "started to"], "answer": 0, "explanation": "Setelah \"how about we\" dipakai verba dasar. Tanpa \"we\", bentuknya \"How about starting\"." },
+        { "prompt": "Apa arti \"My concern is the cost\"?", "options": ["Saya yang membayar", "Biayanya sudah pas", "Saya tidak peduli biayanya", "Yang saya khawatirkan adalah biayanya"], "answer": 3, "explanation": "\"Concern\" berarti hal yang menjadi kekhawatiran." }
+      ]
+    },
+    {
+      "id": "wawancara",
+      "title": "Wawancara kerja",
+      "summary": "Menjawab pertanyaan pengalaman dengan pola STAR",
+      "minutes": 12,
+      "sections": [
+        { "heading": "Pola STAR", "body": "Untuk pertanyaan yang diawali `Tell me about a time when`, susun jawaban menjadi Situation, Task, Action, Result. Habiskan sebagian besar waktu di Action, dan sebut `I`, bukan `we`, agar peran Anda jelas.", "code": "S  Our deployments took two hours.\nT  I was asked to make them faster.\nA  I moved the build to a pipeline and added caching.\nR  Deployments now take fifteen minutes." },
+        { "heading": "Saat butuh waktu berpikir", "body": "Diam sebentar tidak masalah. Anda bisa berkata `That's a good question. Let me think for a second`. Bila tidak tahu jawabannya, jelaskan bagaimana Anda akan mencarinya." }
+      ],
+      "dialog": [
+        { "speaker": "Pewawancara", "you": false, "text": "Tell me about a time when you solved a difficult problem.", "translation": "Ceritakan saat Anda menyelesaikan masalah yang sulit." },
+        { "speaker": "Anda", "you": true, "text": "Let me think for a second. In my last job, our deployments took two hours.", "translation": "Saya pikirkan sebentar. Di pekerjaan terakhir saya, proses deploy memakan dua jam." },
+        { "speaker": "Pewawancara", "you": false, "text": "What did you do about it?", "translation": "Apa yang Anda lakukan?" },
+        { "speaker": "Anda", "you": true, "text": "I built an automated pipeline and added caching.", "translation": "Saya membuat pipeline otomatis dan menambahkan cache." },
+        { "speaker": "Pewawancara", "you": false, "text": "And what was the result?", "translation": "Lalu apa hasilnya?" },
+        { "speaker": "Anda", "you": true, "text": "Deployments now take fifteen minutes, and we release every day.", "translation": "Sekarang deploy hanya lima belas menit, dan kami rilis setiap hari." }
+      ],
+      "quiz": [
+        { "prompt": "Bagian mana dari STAR yang sebaiknya paling panjang?", "options": ["Situation", "Action", "Task", "Result"], "answer": 1, "explanation": "Action menunjukkan apa yang benar-benar Anda lakukan, dan itulah yang dinilai." },
+        { "prompt": "Mengapa memakai \"I\" dan bukan \"we\"?", "options": ["Agar peran Anda jelas", "Karena \"we\" tidak baku", "Agar kalimat lebih pendek", "Karena tim tidak penting"], "answer": 0, "explanation": "Pewawancara menilai kontribusi Anda. Menyebut tim boleh saja, asalkan bagian Anda terlihat." },
+        { "prompt": "Anda butuh waktu berpikir. Kalimat yang tepat?", "options": ["I don't know.", "Next question, please.", "Let me think for a second.", "Why do you ask?"], "answer": 2, "explanation": "Kalimat itu wajar dan memberi Anda jeda tanpa terkesan menghindar." }
+      ]
+    }
+  ]
+}

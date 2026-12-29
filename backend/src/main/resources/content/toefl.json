@@ -1,0 +1,71 @@
+{
+  "id": "toefl",
+  "title": "TOEFL",
+  "tagline": "Pola soal ITP, strategi tiap seksi, dan simulasi berwaktu",
+  "lessons": [
+    {
+      "id": "kenali-format",
+      "title": "Mengenal format TOEFL ITP",
+      "summary": "Tiga seksi, waktu, dan cara skornya dihitung",
+      "minutes": 7,
+      "sections": [
+        { "heading": "ITP dan iBT", "body": "TOEFL ITP dipakai banyak kampus dan lembaga di Indonesia untuk syarat kelulusan atau penempatan. TOEFL iBT dipakai untuk mendaftar kuliah di luar negeri dan juga menguji berbicara serta menulis.\n\nTanyakan dulu ke lembaga tujuan Anda, tes mana yang diterima. Materi di jalur ini mengikuti pola ITP." },
+        { "heading": "Tiga seksi ITP Level 1", "body": "Listening Comprehension: 50 soal, sekitar 35 menit.\n\nStructure and Written Expression: 40 soal, 25 menit.\n\nReading Comprehension: 50 soal, 55 menit.\n\nSkor total berkisar dari 310 sampai 677." },
+        { "heading": "Tidak ada pengurangan nilai", "body": "Skor dihitung dari jumlah jawaban benar. Jawaban salah tidak mengurangi nilai, jadi jangan tinggalkan soal kosong. Bila waktu hampir habis, isi semua yang tersisa." }
+      ],
+      "quiz": [
+        { "prompt": "Waktu tersisa 30 detik dan masih ada 4 soal kosong. Apa yang sebaiknya dilakukan?", "options": ["Biarkan kosong agar tidak dikurangi", "Isi semuanya", "Isi satu yang paling yakin saja", "Periksa ulang soal pertama"], "answer": 1, "explanation": "Tidak ada pengurangan nilai untuk jawaban salah, jadi menebak selalu lebih baik daripada kosong." },
+        { "prompt": "Seksi mana yang tidak ada di TOEFL ITP Level 1 standar?", "options": ["Listening", "Structure", "Reading", "Speaking"], "answer": 3, "explanation": "Tiga seksi ITP standar adalah Listening, Structure and Written Expression, dan Reading." },
+        { "prompt": "Berapa rentang skor total TOEFL ITP Level 1?", "options": ["310 sampai 677", "0 sampai 120", "10 sampai 990", "0 sampai 9"], "answer": 0, "explanation": "0 sampai 120 adalah skala lama iBT, 10 sampai 990 adalah TOEIC, dan 0 sampai 9 adalah IELTS." }
+      ]
+    },
+    {
+      "id": "structure",
+      "title": "Structure: cari subjek dan verba dulu",
+      "summary": "Satu kebiasaan yang membantu pada sebagian besar soal melengkapi kalimat",
+      "minutes": 12,
+      "sections": [
+        { "heading": "Satu klausa, satu subjek, satu verba utama", "body": "Sebelum membaca pilihan jawaban, tandai subjek dan verba kalimatnya. Kalau salah satunya hilang, itulah yang harus diisi. Kalau keduanya sudah ada, bagian kosong hanya boleh berisi keterangan atau klausa tambahan.", "code": "The committee ______ its final report last week.\n\nSubjek : The committee\nVerba  : belum ada\nJawaban: published" },
+        { "heading": "Awas frasa penyela", "body": "Frasa di antara subjek dan verba sering menjebak. Verba mengikuti subjek, bukan kata benda terdekat.", "code": "The quality of the samples was poor.\n     |                       |\n  subjek (tunggal)       verba tunggal" },
+        { "heading": "Dua klausa butuh penghubung", "body": "Bila ada dua verba utama, harus ada penghubung seperti `because`, `although`, `which`, atau `and`. Koma saja tidak cukup. Sebaliknya, satu klausa tidak boleh diberi penghubung yang menggantung." }
+      ],
+      "quiz": [
+        { "prompt": "The number of students applying for scholarships ______ every year.", "options": ["increase", "increasing", "increases", "have increased"], "answer": 2, "explanation": "Subjeknya \"the number\", tunggal. \"Students applying for scholarships\" hanya penjelas." },
+        { "prompt": "______ the experiment failed, the team learned a great deal from it.", "options": ["Although", "Despite", "However", "But"], "answer": 0, "explanation": "Setelah bagian kosong ada klausa lengkap, jadi diperlukan penghubung klausa. \"Despite\" diikuti kata benda." },
+        { "prompt": "Copper, ______ conducts electricity well, is widely used in wiring.", "options": ["it", "that", "what", "which"], "answer": 3, "explanation": "Klausa penjelas di antara koma memakai \"which\". \"That\" tidak dipakai setelah koma pada klausa seperti ini." }
+      ]
+    },
+    {
+      "id": "written-expression",
+      "title": "Written Expression: menemukan yang salah",
+      "summary": "Lima pola kesalahan yang paling sering muncul",
+      "minutes": 11,
+      "sections": [
+        { "heading": "Periksa lima hal ini", "body": "Pada bagian ini Anda mencari satu bagian yang salah. Periksa berurutan: kesesuaian subjek dan verba, tunggal atau jamak, bentuk kata, struktur sejajar, lalu perbandingan." },
+        { "heading": "Struktur sejajar", "body": "Unsur yang dihubungkan `and`, `or`, atau `but` harus berbentuk sama.", "code": "Salah : She enjoys reading, swimming, and to cook.\nBenar : She enjoys reading, swimming, and cooking." },
+        { "heading": "Bentuk kata dan jumlah", "body": "Kata sifat menjelaskan kata benda, kata keterangan menjelaskan verba. `Many` untuk benda yang bisa dihitung, `much` untuk yang tidak bisa. `Information`, `equipment`, dan `advice` tidak punya bentuk jamak.", "code": "Salah : The engine runs smooth.\nBenar : The engine runs smoothly.\n\nSalah : many equipments\nBenar : much equipment" }
+      ],
+      "quiz": [
+        { "prompt": "Bagian mana yang salah? \"The new system is (A) faster, (B) cheaper, and (C) more reliably (D) than the old one.\"", "options": ["A: faster", "B: cheaper", "C: more reliably", "D: than"], "answer": 2, "explanation": "Harus sejajar dengan kata sifat \"faster\" dan \"cheaper\", jadi \"more reliable\"." },
+        { "prompt": "Bagian mana yang salah? \"(A) Many informations (B) about the planet (C) was collected (D) by the probe.\"", "options": ["A: Many informations", "B: about the planet", "C: was collected", "D: by the probe"], "answer": 0, "explanation": "\"Information\" tidak bisa dihitung: \"Much information\". Verba tunggal \"was\" sudah tepat." },
+        { "prompt": "Pilih kalimat yang benar.", "options": ["He is more taller than me.", "She speaks French fluently.", "They works in a laboratory.", "Each of the students have a book."], "answer": 1, "explanation": "\"More taller\" ganda, \"they\" memakai \"work\", dan \"each\" memakai \"has\"." }
+      ]
+    },
+    {
+      "id": "listening-reading",
+      "title": "Strategi Listening dan Reading",
+      "summary": "Menangkap maksud pembicara dan membaca tanpa kehabisan waktu",
+      "minutes": 10,
+      "sections": [
+        { "heading": "Listening: fokus pada pembicara kedua", "body": "Pada percakapan pendek, jawabannya biasanya ada di kalimat pembicara kedua. Dengarkan maksudnya, bukan kata per kata.\n\nHati-hati dengan pilihan yang mengulang kata yang sama persis atau bunyinya mirip. Jawaban benar lebih sering memakai kata lain dengan arti yang sama." },
+        { "heading": "Ungkapan yang sering muncul", "body": "Ungkapan sehari-hari berikut sering menentukan jawaban.", "code": "I couldn't agree more.    = sangat setuju\nYou can say that again.   = sangat setuju\nI'm afraid not.           = tidak\nIt slipped my mind.       = lupa\nIt's up to you.           = terserah Anda" },
+        { "heading": "Reading: baca soalnya dulu", "body": "Baca kalimat pertama tiap paragraf untuk mendapat gambaran, lalu lihat soal, lalu cari bagian teks yang relevan.\n\nUntuk soal kosakata, ganti kata itu dengan tiap pilihan di dalam kalimatnya. Untuk soal \"NOT\" atau \"EXCEPT\", cari tiga pilihan yang disebut di teks, sisanya adalah jawaban." }
+      ],
+      "quiz": [
+        { "prompt": "Man: \"This assignment is really difficult.\" Woman: \"You can say that again.\" Apa maksud si perempuan?", "options": ["Ia meminta kalimatnya diulang", "Ia tidak mendengar", "Ia menganggap tugasnya mudah", "Ia sangat setuju"], "answer": 3, "explanation": "\"You can say that again\" adalah ungkapan setuju, bukan permintaan mengulang." },
+        { "prompt": "Pada soal \"All of the following are mentioned EXCEPT\", apa yang dicari?", "options": ["Pilihan yang tidak ada di teks", "Pilihan yang paling panjang", "Gagasan utama", "Pilihan yang disebut pertama"], "answer": 0, "explanation": "Tiga pilihan disebut di teks. Yang tidak disebut adalah jawabannya." },
+        { "prompt": "Pilihan jawaban Listening mengulang kata yang persis sama dengan rekaman. Sikap yang tepat?", "options": ["Langsung pilih", "Curigai, lalu cocokkan artinya", "Lewati seluruh soal", "Pilih yang paling pendek"], "answer": 1, "explanation": "Pengulangan kata sering dipakai sebagai pengecoh. Yang dicari adalah kesamaan arti." }
+      ]
+    }
+  ]
+}

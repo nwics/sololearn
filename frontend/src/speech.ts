@@ -1,0 +1,104 @@
+let playing: SpeechSynthesisUtterance[] = [] // referensi disimpan karena Chrome bisa membuangnya sebelum selesai
+let settle: (() => void) | undefined
+
+function englishVoices(): Promise<SpeechSynthesisVoice[]> {
+  const find = () => speechSynthesis.getVoices().filter((v) => v.lang.startsWith('en'))
+  if (find().length) return Promise.resolve(find())
+  return new Promise((resolve) => {
+    const finish = () => {
+      clearTimeout(timer)
+      speechSynthesis.removeEventListener('voiceschanged', finish)
+      resolve(find())
+    }
+    const timer = setTimeout(finish, 1500)
+    speechSynthesis.addEventListener('voiceschanged', finish)
+  })
+}
+
+export function stopSpeaking() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel()
+  settle?.()
+  settle = undefined
+}
+
+/** Membacakan kalimat dengan dua suara bergantian. Gagal bila browser tidak punya suara Inggris. */
+export async function speak(lines: string[]): Promise<void> {
+  stopSpeaking()
+  if (!('speechSynthesis' in window)) throw new Error('unsupported')
+  let cancelled = false
+  settle = () => (cancelled = true)
+  const voices = await englishVoices()
+  if (cancelled) return
+  if (!voices.length) throw new Error('no-voice')
+
+  return new Promise((resolve, reject) => {
+    const notStarted = setTimeout(() => {
+      speechSynthesis.cancel()
+      reject(new Error('not-started'))
+    }, 5000)
+    settle = () => {
+      clearTimeout(notStarted)
+      resolve()
+    }
+    playing = lines.map((text, i) => {
+      const utterance = new SpeechSynthesisUtterance(text)
+      utterance.voice = voices[0]
+      utterance.lang = voices[0].lang
+      utterance.rate = 0.92
+      utterance.pitch = lines.length > 1 && i % 2 === 0 ? 0.7 : 1.15
+      utterance.onstart = () => clearTimeout(notStarted)
+      utterance.onerror = (e) => {
+        clearTimeout(notStarted)
+        if (e.error === 'canceled' || e.error === 'interrupted') resolve()
+        else reject(new Error(e.error))
+      }
+      if (i === lines.length - 1) utterance.onend = () => resolve()
+      return utterance
+    })
+    playing.forEach((u) => speechSynthesis.speak(u))
+  })
+}
+
+// TypeScript belum menyediakan tipe untuk API ini.
+type Recognition = {
+  lang: string
+  onresult: (e: { results: { transcript: string }[][] }) => void
+  onerror: (e: { error: string }) => void
+  onend: () => void
+  start(): void
+  abort(): void
+}
+const w = window as unknown as Record<string, (new () => Recognition) | undefined>
+const RecognitionApi = w.SpeechRecognition ?? w.webkitSpeechRecognition
+export const canListen = Boolean(RecognitionApi)
+
+const MESSAGES: Record<string, string> = {
+  'not-allowed': 'Mikrofon ditolak. Izinkan mikrofon di pengaturan browser, lalu coba lagi.',
+  'audio-capture': 'Mikrofon tidak ditemukan. Periksa sambungannya, lalu coba lagi.',
+  'no-speech': 'Tidak ada suara yang terdengar. Coba lagi lebih dekat ke mikrofon.',
+  network: 'Layanan pengenal suara tidak bisa dihubungi. Periksa internet, lalu coba lagi.',
+}
+
+/** Mengembalikan fungsi untuk membatalkan. onDone selalu dipanggil tepat sekali kecuali dibatalkan. */
+export function listen(onDone: (result: { heard: string } | { error: string }) => void): () => void {
+  const recognition = new RecognitionApi!()
+  let finished = false
+  const done = (result: { heard: string } | { error: string }) => {
+    if (finished) return
+    finished = true
+    onDone(result)
+  }
+  recognition.lang = 'en-US'
+  recognition.onresult = (e) => done({ heard: e.results[0][0].transcript })
+  recognition.onerror = (e) => done({ error: MESSAGES[e.error] ?? 'Rekaman gagal. Coba lagi.' })
+  recognition.onend = () => done({ error: MESSAGES['no-speech'] })
+  try {
+    recognition.start()
+  } catch {
+    done({ error: 'Rekaman gagal. Coba lagi.' })
+  }
+  return () => {
+    finished = true
+    recognition.abort()
+  }
+}
