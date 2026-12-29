@@ -1,13 +1,24 @@
 export type Question = { prompt: string; options: string[]; audio?: string[] }
-export type Section = { heading: string; body: string; code?: string }
+export type ProjectFile = { path: string; content: string }
+export type Section = {
+  heading: string
+  body: string
+  files?: ProjectFile[]
+  code?: string
+  output?: string
+  list?: string[]
+}
 export type Line = { speaker: string; you: boolean; text: string; translation: string }
+export type Source = { name: string; topic: string; url: string }
 export type Lesson = {
   id: string
   title: string
+  module?: string
   summary: string
   minutes: number
   sections: Section[]
   dialog?: Line[]
+  sources?: Source[]
   quiz: Question[]
 }
 export type Course = { id: string; title: string; tagline: string; lessons: Lesson[] }

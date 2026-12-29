@@ -5,6 +5,8 @@ import type { Course } from '../api.ts'
 import { LayerStack } from '../components/LayerStack.tsx'
 import type { Progress } from '../storage.ts'
 
+const SHOWN = 6
+
 const PREVIEWS = [
   { id: 'devops', note: 'Layer image Docker' },
   { id: 'toefl', note: 'Soal Structure' },
@@ -87,7 +89,7 @@ export function Home({ courses, progress }: { courses: Course[]; progress: Progr
                 <h3>{c.title}</h3>
                 <p className="secondary">{c.tagline}</p>
                 <ol className="route">
-                  {c.lessons.map((l) => {
+                  {c.lessons.slice(0, SHOWN).map((l) => {
                     const done = progress.done.includes(`${c.id}/${l.id}`)
                     return (
                       <li key={l.id}>
@@ -100,6 +102,9 @@ export function Home({ courses, progress }: { courses: Course[]; progress: Progr
                     )
                   })}
                 </ol>
+                {c.lessons.length > SHOWN && (
+                  <Link to={`/${c.id}`} className="button small">Lihat semua {c.lessons.length} materi</Link>
+                )}
               </article>
             ))}
           </div>

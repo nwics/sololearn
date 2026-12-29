@@ -31,6 +31,12 @@ cd frontend && npm test
 
 Edit `backend/src/main/resources/content/*.json`. `answer` adalah indeks pilihan mulai dari 0. Tiap materi punya 3 soal dengan 4 pilihan; `mvn test` memeriksanya.
 
+Materi DevOps juga wajib punya `module` (judul kelompok) dan `sources` (`name`, `topic`, `url`). Topiknya mengikuti KodeKloud, Linux Foundation Training, OWASP DevSecOps Guideline, devops-resources, DevSecOps Induction dari WA Cyber Security Unit, dan roadmap.sh. Tulis dengan kalimat sendiri; jangan menyalin isinya.
+
+### Materi praktik
+
+Praktik di jalur DevOps memakai proyek sungguhan di [praktik/toko](praktik/toko). Bagian materi yang punya `"files": ["compose.yaml"]` mengambil isinya dari sana saat build, jadi ubah proyeknya, bukan JSON-nya. Path yang tidak ada menggagalkan `mvn test`. Pengecualiannya `.gitignore`, yang ditulis langsung di materi karena Maven tidak memasukkannya ke JAR.
+
 Perekaman suara butuh Chrome atau Edge, dan HTTPS bila tidak dibuka lewat localhost.
 
 Keputusan desain ada di [docs/design.md](docs/design.md).

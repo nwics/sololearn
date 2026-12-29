@@ -87,6 +87,31 @@ class ApiTest {
                 assertThat(c.lessons()).extracting(Content.Lesson::id).doesNotHaveDuplicates());
     }
 
+    @Test
+    void devopsLessonsHaveModuleAndSources() {
+        assertThat(data.courses.get(0).lessons()).allSatisfy(l -> {
+            assertThat(l.module()).as(l.id()).isNotBlank();
+            assertThat(l.sources()).as(l.id()).isNotEmpty().allSatisfy(s -> {
+                assertThat(s.name()).isNotBlank();
+                assertThat(s.topic()).isNotBlank();
+                assertThat(s.url()).startsWith("https://");
+            });
+        });
+    }
+
+    @Test
+    void labFilesAreServedWithContent() throws Exception {
+        var files = data.courses.get(0).lessons().stream()
+                .flatMap(l -> l.sections().stream())
+                .filter(s -> s.files() != null)
+                .flatMap(s -> s.files().stream())
+                .toList();
+        assertThat(files).extracting(Content.ProjectFile::path)
+                .contains(".dockerignore", "compose.yaml", "k8s/base/api.yaml").doesNotHaveDuplicates();
+        assertThat(files).allSatisfy(f -> assertThat(f.content()).as(f.path()).isNotBlank());
+        mvc.perform(get("/api/courses")).andExpect(content().string(containsString("\"path\":\"compose.yaml\"")));
+    }
+
     private ResultActions submit(String url, String body) throws Exception {
         return mvc.perform(post(url).contentType(MediaType.APPLICATION_JSON).content(body));
     }

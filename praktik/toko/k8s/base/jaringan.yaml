@@ -1,0 +1,15 @@
+# Basis data hanya boleh dihubungi oleh toko-api.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: toko-db
+spec:
+  podSelector:
+    matchLabels: { app: toko-db }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app: toko-api }
+      ports:
+        - { port: 5432 }

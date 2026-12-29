@@ -1,134 +1,2915 @@
 {
   "id": "devops",
   "title": "DevOps",
-  "tagline": "Dari perintah Linux pertama sampai memantau aplikasi di produksi",
+  "tagline": "Bangun satu proyek nyata, dari laptop sampai Kubernetes, lengkap dengan keamanannya",
   "lessons": [
     {
       "id": "apa-itu-devops",
       "title": "Apa yang dikerjakan tim DevOps",
+      "module": "Fondasi",
       "summary": "Masalah yang ingin diselesaikan DevOps dan siklus kerjanya",
-      "minutes": 8,
+      "minutes": 16,
       "sections": [
-        { "heading": "Masalah yang ingin diselesaikan", "body": "Dulu tim developer menulis kode, lalu menyerahkannya ke tim operasi untuk dijalankan. Developer dinilai dari cepatnya fitur keluar, sedangkan tim operasi dinilai dari stabilnya server. Tujuan yang bertabrakan ini membuat rilis jarang, besar, dan menegangkan.\n\nDevOps menyatukan keduanya: satu tim bertanggung jawab dari kode ditulis sampai kode berjalan di produksi." },
-        { "heading": "Siklus kerjanya", "body": "Urutan umumnya: rencanakan, tulis kode, build, uji, rilis, jalankan, lalu pantau. Hasil pemantauan menjadi bahan rencana berikutnya.\n\nKuncinya adalah perubahan kecil dan sering. Kalau rilis hanya berisi satu perubahan dan ada yang rusak, penyebabnya langsung diketahui." },
-        { "heading": "Empat ukuran yang sering dipakai", "body": "Riset DORA memopulerkan empat ukuran: seberapa sering deploy, berapa lama perubahan sampai ke produksi, berapa persen deploy yang menimbulkan masalah, dan berapa lama pulih dari kegagalan.\n\nDua yang pertama mengukur kecepatan, dua sisanya mengukur kestabilan. Tim yang baik menjaga keduanya sekaligus." }
+        {
+          "heading": "Masalah yang ingin diselesaikan",
+          "body": "Dulu tim developer menulis kode, lalu menyerahkannya ke tim operasi untuk dijalankan. Developer dinilai dari cepatnya fitur keluar, sedangkan tim operasi dinilai dari stabilnya server. Tujuan yang bertabrakan ini membuat rilis jarang, besar, dan menegangkan.\n\nDevOps menyatukan keduanya: satu tim bertanggung jawab dari kode ditulis sampai kode berjalan di produksi."
+        },
+        {
+          "heading": "Siklus kerjanya",
+          "body": "Urutan umumnya: rencanakan, tulis kode, build, uji, rilis, jalankan, lalu pantau. Hasil pemantauan menjadi bahan rencana berikutnya.\n\nKuncinya adalah perubahan kecil dan sering. Kalau rilis hanya berisi satu perubahan dan ada yang rusak, penyebabnya langsung diketahui."
+        },
+        {
+          "heading": "Empat ukuran yang sering dipakai",
+          "body": "Riset DORA memopulerkan empat ukuran: seberapa sering deploy, berapa lama perubahan sampai ke produksi, berapa persen deploy yang menimbulkan masalah, dan berapa lama pulih dari kegagalan.\n\nDua yang pertama mengukur kecepatan, dua sisanya mengukur kestabilan. Tim yang baik menjaga keduanya sekaligus."
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Tiga hal yang paling sering menghambat tim, dan ketiganya bukan soal alat:",
+          "list": [
+            "Pekerjaan menunggu persetujuan lebih lama daripada dikerjakan. Hitung waktu tunggunya sebelum membeli alat baru",
+            "Hanya satu orang yang tahu cara merilis. Begitu orang itu cuti, rilis berhenti",
+            "Orang takut melapor karena kesalahan berujung hukuman, sehingga masalah kecil baru ketahuan saat sudah besar"
+          ]
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Pilih satu proyek yang pernah Anda kerjakan. Tulis semua langkah dari kode selesai sampai dipakai pengguna, beserta lama pengerjaan dan lama menunggunya. Langkah dengan waktu tunggu terpanjang adalah tempat pertama yang perlu diperbaiki."
+        }
       ],
       "quiz": [
-        { "prompt": "Mengapa rilis kecil dan sering lebih aman daripada rilis besar?", "options": ["Rilis kecil tidak perlu diuji", "Penyebab masalah lebih mudah dilacak", "Server memakai memori lebih sedikit", "Tim operasi tidak perlu terlibat"], "answer": 1, "explanation": "Semakin sedikit perubahan dalam satu rilis, semakin sedikit kemungkinan penyebab saat ada yang rusak. Pengujian tetap diperlukan." },
-        { "prompt": "Manakah yang termasuk ukuran kestabilan menurut DORA?", "options": ["Jumlah baris kode per minggu", "Frekuensi deploy", "Jumlah server aktif", "Persentase deploy yang menimbulkan masalah"], "answer": 3, "explanation": "Persentase deploy gagal mengukur kestabilan. Frekuensi deploy mengukur kecepatan, dan dua lainnya bukan ukuran DORA." },
-        { "prompt": "Apa peran pemantauan dalam siklus DevOps?", "options": ["Memberi bahan untuk rencana berikutnya", "Menggantikan pengujian", "Menilai kinerja tiap developer", "Menutup siklus sehingga tidak perlu diulang"], "answer": 0, "explanation": "Data dari produksi menunjukkan apa yang perlu diperbaiki, sehingga siklusnya berputar kembali ke perencanaan." }
+        {
+          "prompt": "Mengapa rilis kecil dan sering lebih aman daripada rilis besar?",
+          "options": [
+            "Rilis kecil tidak perlu diuji",
+            "Penyebab masalah lebih mudah dilacak",
+            "Server memakai memori lebih sedikit",
+            "Tim operasi tidak perlu terlibat"
+          ],
+          "answer": 1,
+          "explanation": "Semakin sedikit perubahan dalam satu rilis, semakin sedikit kemungkinan penyebab saat ada yang rusak. Pengujian tetap diperlukan."
+        },
+        {
+          "prompt": "Manakah yang termasuk ukuran kestabilan menurut DORA?",
+          "options": [
+            "Jumlah baris kode per minggu",
+            "Frekuensi deploy",
+            "Jumlah server aktif",
+            "Persentase deploy yang menimbulkan masalah"
+          ],
+          "answer": 3,
+          "explanation": "Persentase deploy gagal mengukur kestabilan. Frekuensi deploy mengukur kecepatan, dan dua lainnya bukan ukuran DORA."
+        },
+        {
+          "prompt": "Apa peran pemantauan dalam siklus DevOps?",
+          "options": [
+            "Memberi bahan untuk rencana berikutnya",
+            "Menggantikan pengujian",
+            "Menilai kinerja tiap developer",
+            "Menutup siklus sehingga tidak perlu diulang"
+          ],
+          "answer": 0,
+          "explanation": "Data dari produksi menunjukkan apa yang perlu diperbaiki, sehingga siklusnya berputar kembali ke perencanaan."
+        }
+      ],
+      "sources": [
+        {
+          "name": "KodeKloud",
+          "topic": "Fundamentals of DevOps",
+          "url": "https://kodekloud.com/courses/fundamentals-of-devops/"
+        },
+        {
+          "name": "Linux Foundation",
+          "topic": "Introduction to DevOps and Site Reliability Engineering (LFS162)",
+          "url": "https://training.linuxfoundation.org/training/introduction-to-devops-and-site-reliability-engineering-lfs162/"
+        },
+        {
+          "name": "devops-resources",
+          "topic": "DevOps Roadmap",
+          "url": "https://github.com/bregman-arie/devops-resources"
+        }
       ]
     },
     {
       "id": "linux-dasar",
       "title": "Linux untuk pekerjaan sehari-hari",
+      "module": "Fondasi",
       "summary": "Membaca log, mengatur izin file, dan memeriksa proses",
-      "minutes": 12,
+      "minutes": 20,
       "sections": [
-        { "heading": "Membaca log", "body": "Sebagian besar server berjalan di Linux, dan sebagian besar investigasi dimulai dari log. Perintah `tail -f` menampilkan baris baru saat ditulis, sedangkan `grep` menyaring baris yang cocok.", "code": "# ikuti log secara langsung\ntail -f /var/log/nginx/error.log\n\n# 5 baris terakhir yang mengandung kata timeout\ngrep -i timeout app.log | tail -n 5" },
-        { "heading": "Izin file", "body": "Setiap file punya izin untuk pemilik, grup, dan pengguna lain. Angkanya dijumlahkan: baca 4, tulis 2, eksekusi 1. Jadi `640` berarti pemilik bisa baca dan tulis, grup bisa baca, yang lain tidak bisa apa-apa.\n\nHindari `chmod 777`. Perintah itu mengizinkan siapa pun di mesin tersebut mengubah file Anda.", "code": "chmod 640 config.env\nchmod +x deploy.sh\nls -l config.env\n# -rw-r----- 1 deploy app 212 config.env" },
-        { "heading": "Proses dan port", "body": "Saat aplikasi gagal start karena port sudah terpakai, cari tahu dulu siapa yang memakainya. Untuk layanan yang dikelola systemd, gunakan `systemctl` dan `journalctl`.", "code": "ss -ltnp | grep 8080\nsystemctl status nginx\njournalctl -u nginx --since \"10 min ago\"" }
+        {
+          "heading": "Membaca log",
+          "body": "Sebagian besar server berjalan di Linux, dan sebagian besar investigasi dimulai dari log. Perintah `tail -f` menampilkan baris baru saat ditulis, sedangkan `grep` menyaring baris yang cocok.",
+          "code": "# ikuti log secara langsung\ntail -f /var/log/nginx/error.log\n\n# 5 baris terakhir yang mengandung kata timeout\ngrep -i timeout app.log | tail -n 5"
+        },
+        {
+          "heading": "Izin file",
+          "body": "Setiap file punya izin untuk pemilik, grup, dan pengguna lain. Angkanya dijumlahkan: baca 4, tulis 2, eksekusi 1. Jadi `640` berarti pemilik bisa baca dan tulis, grup bisa baca, yang lain tidak bisa apa-apa.\n\nHindari `chmod 777`. Perintah itu mengizinkan siapa pun di mesin tersebut mengubah file Anda.",
+          "code": "chmod 640 config.env\nchmod +x deploy.sh\nls -l config.env\n# -rw-r----- 1 deploy app 212 config.env"
+        },
+        {
+          "heading": "Proses dan port",
+          "body": "Saat aplikasi gagal start karena port sudah terpakai, cari tahu dulu siapa yang memakainya. Untuk layanan yang dikelola systemd, gunakan `systemctl` dan `journalctl`.",
+          "code": "ss -ltnp | grep 8080\nsystemctl status nginx\njournalctl -u nginx --since \"10 min ago\""
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Saat server bermasalah, periksa empat hal ini dulu, karena sebagian besar gangguan berasal dari sana. Disk penuh paling sering luput: aplikasi gagal menulis log, basis data berhenti, dan pesan error-nya sering tidak menyebut disk.",
+          "code": "df -h                       # disk penuh?\ndf -i                       # inode habis?\nfree -h                     # memori tersisa, lihat kolom available\nuptime                      # beban dibanding jumlah inti CPU (nproc)\njournalctl -p err -n 20     # error terakhir dari sistem"
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Cari sepuluh folder terbesar di laptop Anda, lalu temukan proses yang memakai memori paling banyak. Dua perintah ini akan sering Anda pakai.",
+          "code": "du -xh ~ --max-depth=2 2>/dev/null | sort -rh | head -10\nps aux --sort=-%mem | head -5"
+        }
       ],
       "quiz": [
-        { "prompt": "Izin 640 pada sebuah file berarti apa?", "options": ["Semua orang bisa membaca", "Pemilik baca dan eksekusi, grup tulis", "Pemilik baca dan tulis, grup hanya baca", "Pemilik dan grup bisa menulis"], "answer": 2, "explanation": "6 adalah 4 + 2 (baca dan tulis) untuk pemilik, 4 (baca) untuk grup, dan 0 untuk yang lain." },
-        { "prompt": "Aplikasi gagal start dengan pesan \"port 8080 already in use\". Perintah mana yang membantu lebih dulu?", "options": ["ss -ltnp | grep 8080", "chmod 777 app", "tail -f 8080", "ls -l 8080"], "answer": 0, "explanation": "ss -ltnp menampilkan port TCP yang sedang didengarkan beserta prosesnya." },
-        { "prompt": "Apa fungsi opsi -f pada tail?", "options": ["Menghapus isi file", "Memaksa membaca file terkunci", "Memfilter baris kosong", "Terus menampilkan baris baru"], "answer": 3, "explanation": "-f adalah singkatan dari follow. tail tetap berjalan dan menampilkan baris yang baru ditulis." }
+        {
+          "prompt": "Izin 640 pada sebuah file berarti apa?",
+          "options": [
+            "Semua orang bisa membaca",
+            "Pemilik baca dan eksekusi, grup tulis",
+            "Pemilik baca dan tulis, grup hanya baca",
+            "Pemilik dan grup bisa menulis"
+          ],
+          "answer": 2,
+          "explanation": "6 adalah 4 + 2 (baca dan tulis) untuk pemilik, 4 (baca) untuk grup, dan 0 untuk yang lain."
+        },
+        {
+          "prompt": "Aplikasi gagal start dengan pesan \"port 8080 already in use\". Perintah mana yang membantu lebih dulu?",
+          "options": [
+            "ss -ltnp | grep 8080",
+            "chmod 777 app",
+            "tail -f 8080",
+            "ls -l 8080"
+          ],
+          "answer": 0,
+          "explanation": "ss -ltnp menampilkan port TCP yang sedang didengarkan beserta prosesnya."
+        },
+        {
+          "prompt": "Apa fungsi opsi -f pada tail?",
+          "options": [
+            "Menghapus isi file",
+            "Memaksa membaca file terkunci",
+            "Memfilter baris kosong",
+            "Terus menampilkan baris baru"
+          ],
+          "answer": 3,
+          "explanation": "-f adalah singkatan dari follow. tail tetap berjalan dan menampilkan baris yang baru ditulis."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Linux Foundation",
+          "topic": "Introduction to Linux",
+          "url": "https://training.linuxfoundation.org/training/introduction-to-linux/"
+        },
+        {
+          "name": "KodeKloud",
+          "topic": "DevOps Prerequisite Course",
+          "url": "https://kodekloud.com/courses/devops-pre-requisite-course/"
+        },
+        {
+          "name": "devops-resources",
+          "topic": "Linux",
+          "url": "https://github.com/bregman-arie/devops-resources/blob/master/resources/linux.md"
+        },
+        {
+          "name": "roadmap.sh",
+          "topic": "Operating System, Terminal Knowledge",
+          "url": "https://roadmap.sh/devops"
+        }
+      ]
+    },
+    {
+      "id": "jaringan",
+      "title": "Jaringan yang perlu dipahami",
+      "module": "Fondasi",
+      "summary": "DNS, port, HTTP, dan TLS dari sudut pandang orang yang mencari penyebab error",
+      "minutes": 20,
+      "sections": [
+        {
+          "heading": "Perjalanan satu permintaan",
+          "body": "Saat seseorang membuka `https://toko.example`, DNS menerjemahkan nama itu menjadi alamat IP. Browser lalu membuka koneksi TCP ke port 443, menyepakati enkripsi lewat TLS, dan baru mengirim permintaan HTTP.\n\nUrutan ini berguna saat ada gangguan: periksa dari depan, satu langkah demi satu langkah."
+        },
+        {
+          "heading": "Memeriksa tiap langkah",
+          "body": "`Connection refused` berarti server terjangkau tetapi tidak ada yang mendengarkan di port itu. `Connection timed out` berarti tidak ada balasan, sering karena firewall membuang paketnya.",
+          "code": "dig +short toko.example          # DNS\nnc -vz toko.example 443          # port terbuka?\ncurl -v https://toko.example/    # TLS dan HTTP\nss -ltnp                         # apa yang didengarkan server ini"
+        },
+        {
+          "heading": "Reverse proxy dan load balancer",
+          "body": "Reverse proxy seperti Nginx berdiri di depan aplikasi: menerima koneksi TLS, lalu meneruskan permintaan ke dalam. Load balancer membagi permintaan ke beberapa server dan berhenti mengirim ke server yang tidak sehat.\n\nKode `502` dari proxy biasanya berarti aplikasi di belakangnya mati atau memberi balasan yang tidak valid. `504` berarti aplikasi terlalu lama menjawab."
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Jebakan yang memakan waktu berjam-jam:",
+          "list": [
+            "Aplikasi di container mendengarkan di `127.0.0.1`, sehingga hanya bisa dihubungi dari dalam container itu. Harus `0.0.0.0`",
+            "Perubahan DNS terasa tidak berlaku karena jawaban lama masih tersimpan. Turunkan TTL sehari sebelum pindah server",
+            "Sertifikat kedaluwarsa di akhir pekan. Perpanjang otomatis, dan pantau sisa harinya"
+          ]
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Lihat sendiri setiap tahap dan lama masing-masing, lalu periksa kapan sertifikat situs itu habis.",
+          "code": "curl -s -o /dev/null -w 'dns %{time_namelookup}\\ntcp %{time_connect}\\ntls %{time_appconnect}\\ntotal %{time_total}\\n' https://example.com\n\necho | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null \\\n  | openssl x509 -noout -enddate"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "curl menampilkan \"Connection refused\" ke port 8080. Dugaan pertama yang paling masuk akal?",
+          "options": [
+            "Nama domain salah",
+            "Aplikasi tidak berjalan di port itu",
+            "Sertifikat TLS kedaluwarsa",
+            "Pengguna belum login"
+          ],
+          "answer": 1,
+          "explanation": "Server membalas penolakan, jadi DNS dan rute jaringannya bekerja. Yang tidak ada adalah proses yang mendengarkan di port tersebut."
+        },
+        {
+          "prompt": "Apa yang terjadi lebih dulu saat membuka https://toko.example?",
+          "options": [
+            "Permintaan HTTP dikirim",
+            "TLS disepakati",
+            "Halaman ditampilkan",
+            "DNS mencari alamat IP"
+          ],
+          "answer": 3,
+          "explanation": "Tanpa alamat IP, koneksi TCP, TLS, dan HTTP belum bisa dimulai."
+        },
+        {
+          "prompt": "Nginx mengembalikan 504. Artinya?",
+          "options": [
+            "Aplikasi di belakang Nginx terlalu lama menjawab",
+            "Halaman tidak ditemukan",
+            "Pengguna tidak punya izin",
+            "DNS gagal"
+          ],
+          "answer": 0,
+          "explanation": "504 adalah Gateway Timeout. Halaman tidak ditemukan adalah 404, tidak punya izin adalah 403."
+        }
+      ],
+      "sources": [
+        {
+          "name": "KodeKloud",
+          "topic": "DevOps Prerequisite Course",
+          "url": "https://kodekloud.com/courses/devops-pre-requisite-course/"
+        },
+        {
+          "name": "devops-resources",
+          "topic": "Network",
+          "url": "https://github.com/bregman-arie/devops-resources/blob/master/resources/network.md"
+        },
+        {
+          "name": "roadmap.sh",
+          "topic": "Networking & Protocols",
+          "url": "https://roadmap.sh/devops"
+        }
+      ]
+    },
+    {
+      "id": "scripting",
+      "title": "Bash dan YAML untuk otomatisasi",
+      "module": "Fondasi",
+      "summary": "Menulis skrip yang berhenti saat gagal dan YAML yang tidak menjebak",
+      "minutes": 19,
+      "sections": [
+        {
+          "heading": "Skrip yang berhenti saat ada yang salah",
+          "body": "Secara bawaan Bash terus berjalan walaupun satu perintah gagal. Untuk skrip deploy itu berbahaya.\n\n`set -e` menghentikan skrip saat perintah gagal, `-u` saat memakai variabel yang belum diisi, dan `-o pipefail` saat ada kegagalan di tengah pipa.",
+          "code": "#!/usr/bin/env bash\nset -euo pipefail\n\nversi=\"${1:?Pakai: deploy.sh <versi>}\"\n\nfor server in web1 web2; do\n  echo \"Deploy $versi ke $server\"\n  ssh \"$server\" \"toko-deploy $versi\"\ndone"
+        },
+        {
+          "heading": "Selalu beri kutip pada variabel",
+          "body": "Tanpa kutip, isi variabel dipecah pada spasi. `rm -r $folder` dengan isi `data lama` akan menghapus dua hal: `data` dan `lama`. Tulis `rm -r \"$folder\"`.\n\nAlat `shellcheck` menemukan kesalahan seperti ini secara otomatis."
+        },
+        {
+          "heading": "YAML",
+          "body": "Pipeline, Kubernetes, dan Ansible semuanya memakai YAML. Struktur ditentukan oleh indentasi dengan spasi, bukan tab.\n\nBeri kutip pada nilai yang mirip angka atau boolean. Versi `3.10` tanpa kutip dibaca sebagai angka 3.1.",
+          "code": "python-version: \"3.10\"   # tanpa kutip menjadi 3.1\nports:\n  - \"8080:8080\"\nenv:\n  MODE: produksi"
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Skrip operasional akan dijalankan ulang setelah gagal di tengah jalan, jadi buat aman untuk diulang: `mkdir -p`, bukan `mkdir`. Bersihkan berkas sementara dengan `trap`, dan kirim pesan error ke `stderr`.\n\nBila skrip sudah lewat 100 baris atau mulai mengolah JSON yang rumit, pindahkan ke Python atau bahasa lain yang dikuasai tim.",
+          "code": "sementara=\"$(mktemp -d)\"\ntrap 'rm -rf \"$sementara\"' EXIT\n\n[[ -f \"$1\" ]] || { echo \"File tidak ditemukan: $1\" >&2; exit 1; }"
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Simpan skrip ini sebagai `uji.sh` dan jalankan. Lalu hapus `pipefail` dan jalankan lagi. Kali kedua, kegagalan `cat` diabaikan dan skrip mengaku berhasil.",
+          "code": "#!/usr/bin/env bash\nset -euo pipefail\ncat tidak-ada.txt | wc -l\necho \"berhasil\""
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Apa fungsi set -e di awal skrip Bash?",
+          "options": [
+            "Menampilkan setiap perintah",
+            "Mengenkripsi skrip",
+            "Menghentikan skrip saat ada perintah yang gagal",
+            "Menjalankan skrip di latar belakang"
+          ],
+          "answer": 2,
+          "explanation": "Tanpa set -e, skrip deploy bisa terus berjalan walaupun langkah sebelumnya gagal. Menampilkan perintah adalah set -x."
+        },
+        {
+          "prompt": "Mengapa versi Python \"3.10\" di YAML perlu diberi kutip?",
+          "options": [
+            "Tanpa kutip dibaca sebagai angka 3.1",
+            "YAML tidak mendukung titik",
+            "Supaya lebih cepat dibaca",
+            "Agar bisa diberi komentar"
+          ],
+          "answer": 0,
+          "explanation": "Nol di belakang koma hilang saat nilainya dianggap angka."
+        },
+        {
+          "prompt": "Variabel folder berisi \"data lama\". Perintah mana yang aman?",
+          "options": [
+            "rm -r $folder",
+            "rm -r folder",
+            "rm -r {folder}",
+            "rm -r \"$folder\""
+          ],
+          "answer": 3,
+          "explanation": "Kutip menjaga isi variabel tetap satu argumen, termasuk spasinya."
+        }
+      ],
+      "sources": [
+        {
+          "name": "KodeKloud",
+          "topic": "Shell Scripts for Beginners",
+          "url": "https://kodekloud.com/courses/shell-scripts-for-beginners/"
+        },
+        {
+          "name": "devops-resources",
+          "topic": "Shell Scripting",
+          "url": "https://github.com/bregman-arie/devops-resources/blob/master/resources/bash.md"
+        },
+        {
+          "name": "WA Cyber Security Unit",
+          "topic": "DevSecOps Induction: Ansible YAML Syntax",
+          "url": "https://soc.cyber.wa.gov.au/training/devsecops-induction/"
+        }
       ]
     },
     {
       "id": "git-kolaborasi",
       "title": "Git dalam kerja tim",
+      "module": "Fondasi",
       "summary": "Branch, merge, dan membatalkan perubahan tanpa merusak riwayat",
-      "minutes": 10,
+      "minutes": 18,
       "sections": [
-        { "heading": "Satu pekerjaan, satu branch", "body": "Branch `main` sebaiknya selalu siap rilis. Setiap pekerjaan dibuat di branch terpisah, lalu digabung lewat pull request setelah ditinjau dan lolos uji.", "code": "git switch -c perbaiki-login\ngit add src/login.ts\ngit commit -m \"Perbaiki redirect setelah login\"\ngit push -u origin perbaiki-login" },
-        { "heading": "Membatalkan perubahan", "body": "Untuk commit yang sudah dibagikan ke orang lain, gunakan `git revert`. Perintah ini membuat commit baru yang membalik isi commit lama, sehingga riwayat tetap utuh.\n\n`git reset --hard` memindahkan branch ke commit lama dan membuang perubahan di file kerja. Pakai hanya untuk pekerjaan lokal yang memang ingin dibuang.", "code": "# aman untuk branch bersama\ngit revert 3f2a91c\n\n# hanya untuk pekerjaan lokal\ngit reset --hard HEAD~1" },
-        { "heading": "Jangan menyimpan rahasia", "body": "Password dan token yang pernah di-commit tetap ada di riwayat walaupun filenya dihapus. Jika terlanjur, anggap rahasia itu bocor: ganti dulu kuncinya, baru bersihkan riwayatnya." }
+        {
+          "heading": "Satu pekerjaan, satu branch",
+          "body": "Branch `main` sebaiknya selalu siap rilis. Setiap pekerjaan dibuat di branch terpisah, lalu digabung lewat pull request setelah ditinjau dan lolos uji.",
+          "code": "git switch -c perbaiki-login\ngit add src/login.ts\ngit commit -m \"Perbaiki redirect setelah login\"\ngit push -u origin perbaiki-login"
+        },
+        {
+          "heading": "Membatalkan perubahan",
+          "body": "Untuk commit yang sudah dibagikan ke orang lain, gunakan `git revert`. Perintah ini membuat commit baru yang membalik isi commit lama, sehingga riwayat tetap utuh.\n\n`git reset --hard` memindahkan branch ke commit lama dan membuang perubahan di file kerja. Pakai hanya untuk pekerjaan lokal yang memang ingin dibuang.",
+          "code": "# aman untuk branch bersama\ngit revert 3f2a91c\n\n# hanya untuk pekerjaan lokal\ngit reset --hard HEAD~1"
+        },
+        {
+          "heading": "Jangan menyimpan rahasia",
+          "body": "Password dan token yang pernah di-commit tetap ada di riwayat walaupun filenya dihapus. Jika terlanjur, anggap rahasia itu bocor: ganti dulu kuncinya, baru bersihkan riwayatnya."
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Branch yang hidup dua minggu hampir pasti berakhir dengan konflik besar. Usahakan digabung dalam satu atau dua hari, walaupun fiturnya belum lengkap, dan sembunyikan di balik pengaturan.\n\nPesan commit yang baik menjelaskan alasan. Apa yang berubah sudah terlihat di diff, sedangkan alasannya hilang bila tidak ditulis."
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Buat konflik dengan sengaja di repositori kosong, lalu selesaikan. Lebih baik pertama kali mengalaminya di sini daripada saat rilis.",
+          "code": "git init -b main latihan-konflik && cd latihan-konflik\necho \"port: 80\" > app.yml && git add . && git commit -m \"Awal\"\ngit switch -c a && echo \"port: 81\" > app.yml && git commit -am \"Port 81\"\ngit switch main && echo \"port: 82\" > app.yml && git commit -am \"Port 82\"\ngit merge a          # konflik: edit app.yml, lalu git add dan git commit"
+        }
       ],
       "quiz": [
-        { "prompt": "Commit yang sudah ada di main ternyata bermasalah. Cara membatalkan yang aman untuk tim?", "options": ["git reset --hard lalu force push", "git revert", "Menghapus branch main", "git commit --amend"], "answer": 1, "explanation": "git revert menambah commit pembalik tanpa mengubah riwayat yang sudah dipakai rekan Anda." },
-        { "prompt": "Token API tidak sengaja ter-push ke repositori. Apa langkah pertama?", "options": ["Hapus filenya lalu commit", "Jadikan repositori privat", "Cabut dan ganti token", "Tunggu hasil audit"], "answer": 2, "explanation": "Token bisa saja sudah disalin orang lain. Mencabutnya adalah satu-satunya langkah yang langsung menghentikan risiko." },
-        { "prompt": "Apa keuntungan utama satu branch per pekerjaan?", "options": ["main tetap siap rilis selama pekerjaan berlangsung", "Ukuran repositori lebih kecil", "Tidak perlu pull request", "Konflik tidak mungkin terjadi"], "answer": 0, "explanation": "Pekerjaan yang belum selesai tidak mengganggu main. Konflik masih bisa terjadi, tetapi biasanya lebih kecil." }
+        {
+          "prompt": "Commit yang sudah ada di main ternyata bermasalah. Cara membatalkan yang aman untuk tim?",
+          "options": [
+            "git reset --hard lalu force push",
+            "git revert",
+            "Menghapus branch main",
+            "git commit --amend"
+          ],
+          "answer": 1,
+          "explanation": "git revert menambah commit pembalik tanpa mengubah riwayat yang sudah dipakai rekan Anda."
+        },
+        {
+          "prompt": "Token API tidak sengaja ter-push ke repositori. Apa langkah pertama?",
+          "options": [
+            "Hapus filenya lalu commit",
+            "Jadikan repositori privat",
+            "Cabut dan ganti token",
+            "Tunggu hasil audit"
+          ],
+          "answer": 2,
+          "explanation": "Token bisa saja sudah disalin orang lain. Mencabutnya adalah satu-satunya langkah yang langsung menghentikan risiko."
+        },
+        {
+          "prompt": "Apa keuntungan utama satu branch per pekerjaan?",
+          "options": [
+            "main tetap siap rilis selama pekerjaan berlangsung",
+            "Ukuran repositori lebih kecil",
+            "Tidak perlu pull request",
+            "Konflik tidak mungkin terjadi"
+          ],
+          "answer": 0,
+          "explanation": "Pekerjaan yang belum selesai tidak mengganggu main. Konflik masih bisa terjadi, tetapi biasanya lebih kecil."
+        }
+      ],
+      "sources": [
+        {
+          "name": "KodeKloud",
+          "topic": "Git for Beginners",
+          "url": "https://kodekloud.com/courses/git-for-beginners/"
+        },
+        {
+          "name": "WA Cyber Security Unit",
+          "topic": "DevSecOps Induction: Cloud Native Fundamentals",
+          "url": "https://soc.cyber.wa.gov.au/training/devsecops-induction/"
+        },
+        {
+          "name": "devops-resources",
+          "topic": "Git",
+          "url": "https://github.com/bregman-arie/devops-resources/blob/master/resources/git.md"
+        }
+      ]
+    },
+    {
+      "id": "praktik-aplikasi",
+      "title": "Praktik 1: menyiapkan toko-api",
+      "module": "Fondasi",
+      "summary": "Repositori, basis data, migrasi, dan tes yang membuktikan stok tidak terjual dua kali",
+      "minutes": 60,
+      "sections": [
+        {
+          "heading": "Yang akan Anda bangun",
+          "body": "Semua praktik di jalur ini memakai satu proyek: `toko-api`, API toko kecil dengan daftar produk dan pesanan. Di akhir jalur, proyek ini sudah punya pipeline, server, klaster Kubernetes, pemantauan, dan pemeriksaan keamanan.\n\nAplikasinya sengaja kecil, tepat 150 baris di `src`, supaya tenaga Anda habis untuk operasionalnya. Kerjakan berurutan, karena tiap praktik memakai hasil praktik sebelumnya.",
+          "list": [
+            "Linux, macOS, atau WSL2 dengan memori minimal 8 GB",
+            "Docker dengan Compose, Git, Node.js 22 atau lebih baru, `make`, dan `curl`",
+            "Akun GitHub, dipakai mulai Praktik 3"
+          ]
+        },
+        {
+          "heading": "Buat repositori",
+          "body": "Mulai dari `.gitignore`, bukan dari kode. File rahasia yang terlanjur masuk Git jauh lebih sulit dibersihkan daripada dicegah.\n\n`.env.example` ikut di-commit sebagai contoh. `.env` yang berisi kata sandi asli tidak.",
+          "files": [
+            ".env.example"
+          ],
+          "code": "mkdir toko-api && cd toko-api\ngit init -b main\nmkdir -p src test migrations scripts\n\ncat > .gitignore <<'EOF'\nnode_modules/\n.env\n.terraform/\n*.tfstate\n*.tfstate.*\n*.tfvars\n.vault-pass\nbackup/\nsbom.json\nEOF\n\n# buat .env.example di atas, lalu:\ncp .env.example .env"
+        },
+        {
+          "heading": "Tulis aplikasinya",
+          "body": "Tiga keputusan yang memudahkan operasional nanti:",
+          "files": [
+            "package.json",
+            "src/db.js",
+            "src/app.js",
+            "src/server.js"
+          ],
+          "list": [
+            "`/healthz` hanya menjawab bahwa prosesnya hidup. `/readyz` memeriksa basis data. Keduanya dipakai untuk hal berbeda di Kubernetes",
+            "Semua batas waktu ditulis eksplisit. Tanpa itu, satu kueri macet bisa menahan seluruh aplikasi",
+            "Saat menerima `SIGTERM`, aplikasi menyelesaikan permintaan yang sedang berjalan sebelum keluar. Inilah yang membuat rilis tanpa gangguan mungkin dilakukan"
+          ]
+        },
+        {
+          "heading": "Migrasi basis data",
+          "body": "Skema basis data berubah bersama kode, jadi simpan di Git sebagai file berurutan. File yang sudah pernah dijalankan tidak boleh diedit. Buat file baru, misalnya `002_tambah_kolom.sql`.\n\nPerhatikan `pg_advisory_lock`. Saat tiga replika menyala bersamaan, hanya satu yang menjalankan migrasi, dua lainnya menunggu.",
+          "files": [
+            "migrations/001_awal.sql",
+            "src/migrate.js"
+          ]
+        },
+        {
+          "heading": "Nyalakan basis data dan jalankan",
+          "body": "Docker baru dibahas di modul berikutnya. Untuk sekarang, anggap ini cara cepat mendapatkan Postgres tanpa memasangnya. Port 5433 dipakai agar tidak bentrok dengan Postgres lain di laptop Anda.",
+          "code": "docker run -d --name toko-db \\\n  -e POSTGRES_USER=toko -e POSTGRES_PASSWORD=ganti-saya \\\n  -p 127.0.0.1:5433:5432 postgres:18-alpine\n\nnpm install\nnpm run migrate\nnpm start\n\n# di terminal lain\ncurl localhost:8080/produk\ncurl -X POST localhost:8080/pesanan -d '{\"produkId\":1,\"jumlah\":2}'",
+          "output": "{\"id\":1,\"total\":170000}"
+        },
+        {
+          "heading": "Tes yang menguji hal yang berbahaya",
+          "body": "Tes ketiga adalah yang terpenting. Delapan pembeli memesan barang terakhir pada saat yang sama, dan hanya satu yang boleh berhasil.\n\nKode yang membaca stok dulu, lalu menguranginya di perintah terpisah, akan lolos bila diuji satu per satu dan gagal di hari promo. `UPDATE ... WHERE stok >= $2` memeriksa dan mengurangi dalam satu langkah.\n\nTes ini memakai Postgres asli, bukan tiruan. Tiruan tidak akan menemukan masalah semacam ini.",
+          "files": [
+            "test/app.test.js"
+          ],
+          "code": "npm test",
+          "output": "# tests 4\n# pass 4\n# fail 0"
+        },
+        {
+          "heading": "Smoke test untuk dipakai terus",
+          "body": "Skrip ini menjawab satu pertanyaan: apakah aplikasi yang baru dideploy benar-benar melayani? Anda akan memakainya di laptop, di pipeline, di server, dan di klaster.",
+          "files": [
+            "scripts/smoke.sh"
+          ],
+          "code": "chmod +x scripts/smoke.sh\n./scripts/smoke.sh http://localhost:8080",
+          "output": "OK: http://localhost:8080 siap, 3 produk"
+        },
+        {
+          "heading": "Latihan merusak",
+          "body": "Dengan aplikasi masih berjalan, matikan basis datanya, lalu bandingkan dua endpoint kesehatan.\n\n`/healthz` tetap 200 karena prosesnya sehat. `/readyz` menjadi 503 karena aplikasi belum bisa melayani. Bila keduanya digabung, Kubernetes akan me-restart aplikasi yang sebenarnya baik-baik saja.",
+          "code": "docker stop toko-db\ncurl -s -o /dev/null -w '%{http_code}\\n' localhost:8080/healthz\ncurl -s -o /dev/null -w '%{http_code}\\n' localhost:8080/readyz\ndocker start toko-db",
+          "output": "200\n503"
+        },
+        {
+          "heading": "Selesai bila",
+          "body": "Simpan hasilnya sebagai commit pertama.",
+          "code": "git add -A\ngit status        # pastikan .env tidak ada di daftar\ngit commit -m \"Aplikasi toko-api dengan migrasi dan tes\"\ndocker rm -f toko-db",
+          "list": [
+            "Keempat tes lolos",
+            "`.env` tidak muncul di `git status`",
+            "Anda bisa menjelaskan mengapa `/healthz` dan `/readyz` dipisah"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Mengapa /healthz sengaja tidak memeriksa basis data?",
+          "options": [
+            "Karena pemeriksaannya mahal",
+            "Karena basis data tidak punya alamat",
+            "Agar gangguan basis data tidak membuat aplikasi yang sehat di-restart",
+            "Agar pengguna tidak melihat error"
+          ],
+          "answer": 2,
+          "explanation": "Restart tidak memperbaiki basis data yang mati, hanya menambah beban saat pulih. Yang tepat adalah berhenti menerima lalu lintas lewat /readyz."
+        },
+        {
+          "prompt": "Migrasi 001 sudah berjalan di produksi dan ada kolom yang salah tipe. Apa yang dilakukan?",
+          "options": [
+            "Menulis migrasi 002 yang memperbaikinya",
+            "Mengedit file 001",
+            "Menghapus tabel migrasi",
+            "Mengubah tipenya langsung di produksi"
+          ],
+          "answer": 0,
+          "explanation": "File 001 tidak akan dijalankan lagi di produksi, jadi mengeditnya hanya membuat skema antar lingkungan berbeda."
+        },
+        {
+          "prompt": "Dua pembeli memesan barang terakhir bersamaan. Apa yang mencegah stok menjadi minus?",
+          "options": [
+            "Server hanya melayani satu orang",
+            "Tes otomatis",
+            "Batas waktu kueri",
+            "Pemeriksaan dan pengurangan stok terjadi dalam satu UPDATE"
+          ],
+          "answer": 3,
+          "explanation": "Basis data mengunci baris itu selama UPDATE, sehingga permintaan kedua melihat stok yang sudah berkurang."
+        }
+      ],
+      "sources": [
+        {
+          "name": "devops-resources",
+          "topic": "Git",
+          "url": "https://github.com/bregman-arie/devops-resources/blob/master/resources/git.md"
+        },
+        {
+          "name": "KodeKloud",
+          "topic": "DevOps Prerequisite Course",
+          "url": "https://kodekloud.com/courses/devops-pre-requisite-course/"
+        }
       ]
     },
     {
       "id": "docker",
       "title": "Docker dan layer image",
+      "module": "Dari kode ke produksi",
       "summary": "Menulis Dockerfile yang build-nya cepat dan image-nya kecil",
-      "minutes": 14,
+      "minutes": 22,
       "sections": [
-        { "heading": "Image dan container", "body": "Image adalah paket berisi aplikasi beserta semua yang dibutuhkannya. Container adalah image yang sedang berjalan. Dari satu image bisa dijalankan banyak container yang isinya sama persis.", "code": "docker build -t toko-api:1.4 .\ndocker run --rm -p 8080:8080 toko-api:1.4" },
-        { "heading": "Urutan baris menentukan kecepatan build", "body": "Docker menyimpan hasil tiap instruksi sebagai cache. Begitu satu instruksi berubah, instruksi itu dan semua di bawahnya dibangun ulang.\n\nKarena itu, salin daftar dependensi dulu, pasang, baru salin kode. Kode berubah setiap hari, dependensi jarang. Dengan urutan ini, `npm ci` tidak dijalankan ulang hanya karena Anda mengubah satu baris kode.", "code": "FROM node:22-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nCMD [\"node\", \"server.js\"]" },
-        { "heading": "Multi-stage build", "body": "Alat untuk build tidak diperlukan saat aplikasi berjalan. Multi-stage build memakai satu tahap untuk membangun, lalu menyalin hasilnya saja ke image akhir. Image jadi lebih kecil dan celah keamanannya lebih sedikit.", "code": "FROM maven:3.9-eclipse-temurin-17 AS build\nWORKDIR /src\nCOPY . .\nRUN mvn -q package\n\nFROM eclipse-temurin:17-jre\nCOPY --from=build /src/target/app.jar /app.jar\nUSER 1000\nCMD [\"java\", \"-jar\", \"/app.jar\"]" }
+        {
+          "heading": "Image dan container",
+          "body": "Image adalah paket berisi aplikasi beserta semua yang dibutuhkannya. Container adalah image yang sedang berjalan. Dari satu image bisa dijalankan banyak container yang isinya sama persis.",
+          "code": "docker build -t toko-api:1.4 .\ndocker run --rm -p 8080:8080 toko-api:1.4"
+        },
+        {
+          "heading": "Urutan baris menentukan kecepatan build",
+          "body": "Docker menyimpan hasil tiap instruksi sebagai cache. Begitu satu instruksi berubah, instruksi itu dan semua di bawahnya dibangun ulang.\n\nKarena itu, salin daftar dependensi dulu, pasang, baru salin kode. Kode berubah setiap hari, dependensi jarang. Dengan urutan ini, `npm ci` tidak dijalankan ulang hanya karena Anda mengubah satu baris kode.",
+          "code": "FROM node:22-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nCMD [\"node\", \"server.js\"]"
+        },
+        {
+          "heading": "Multi-stage build",
+          "body": "Alat untuk build tidak diperlukan saat aplikasi berjalan. Multi-stage build memakai satu tahap untuk membangun, lalu menyalin hasilnya saja ke image akhir. Image jadi lebih kecil dan celah keamanannya lebih sedikit.",
+          "code": "FROM maven:3.9-eclipse-temurin-17 AS build\nWORKDIR /src\nCOPY . .\nRUN mvn -q package\n\nFROM eclipse-temurin:17-jre\nCOPY --from=build /src/target/app.jar /app.jar\nUSER 1000\nCMD [\"java\", \"-jar\", \"/app.jar\"]"
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Yang sering ditemukan saat meninjau Dockerfile:",
+          "list": [
+            "Rahasia dimasukkan lewat `ARG` atau `COPY .env`. Isinya tetap terbaca di riwayat layer walaupun dihapus di baris berikutnya",
+            "`CMD npm start` membuat npm menjadi proses utama. Sinyal berhenti bisa tidak sampai ke aplikasi, sehingga container dimatikan paksa",
+            "Tag `latest` untuk image dasar. Build hari ini dan bulan depan bisa berbeda tanpa ada yang mengubah kode",
+            "Data disimpan di dalam container, lalu hilang saat container diganti"
+          ]
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Lihat ukuran tiap layer sebuah image, lalu masuk ke dalamnya untuk melihat isinya.",
+          "code": "docker pull node:26-alpine\ndocker history node:26-alpine\ndocker run --rm -it node:26-alpine sh"
+        }
       ],
       "quiz": [
-        { "prompt": "Dockerfile menyalin package.json, menjalankan npm ci, lalu COPY . . di akhir. Anda hanya mengubah server.js. Apa yang dibangun ulang?", "options": ["Semua layer", "Hanya base image", "npm ci dan semua di bawahnya", "Mulai dari COPY . . ke bawah"], "answer": 3, "explanation": "Layer sebelum COPY . . tidak berubah, jadi diambil dari cache. Hanya COPY . . dan instruksi setelahnya yang dijalankan." },
-        { "prompt": "Apa hubungan image dan container?", "options": ["Container adalah image yang sedang berjalan", "Image adalah cadangan container", "Satu image hanya untuk satu container", "Keduanya istilah yang sama"], "answer": 0, "explanation": "Image adalah cetakannya, container adalah proses yang dijalankan dari cetakan itu. Satu image bisa menjadi banyak container." },
-        { "prompt": "Apa manfaat utama multi-stage build?", "options": ["Aplikasi berjalan di beberapa server", "Image akhir tidak membawa alat build", "Cache tidak pernah kedaluwarsa", "Dockerfile tidak perlu FROM"], "answer": 1, "explanation": "Hanya hasil build yang disalin ke tahap akhir, sehingga Maven, kompiler, dan kode sumber tertinggal di tahap sebelumnya." }
+        {
+          "prompt": "Dockerfile menyalin package.json, menjalankan npm ci, lalu COPY . . di akhir. Anda hanya mengubah server.js. Apa yang dibangun ulang?",
+          "options": [
+            "Semua layer",
+            "Hanya base image",
+            "npm ci dan semua di bawahnya",
+            "Mulai dari COPY . . ke bawah"
+          ],
+          "answer": 3,
+          "explanation": "Layer sebelum COPY . . tidak berubah, jadi diambil dari cache. Hanya COPY . . dan instruksi setelahnya yang dijalankan."
+        },
+        {
+          "prompt": "Apa hubungan image dan container?",
+          "options": [
+            "Container adalah image yang sedang berjalan",
+            "Image adalah cadangan container",
+            "Satu image hanya untuk satu container",
+            "Keduanya istilah yang sama"
+          ],
+          "answer": 0,
+          "explanation": "Image adalah cetakannya, container adalah proses yang dijalankan dari cetakan itu. Satu image bisa menjadi banyak container."
+        },
+        {
+          "prompt": "Apa manfaat utama multi-stage build?",
+          "options": [
+            "Aplikasi berjalan di beberapa server",
+            "Image akhir tidak membawa alat build",
+            "Cache tidak pernah kedaluwarsa",
+            "Dockerfile tidak perlu FROM"
+          ],
+          "answer": 1,
+          "explanation": "Hanya hasil build yang disalin ke tahap akhir, sehingga Maven, kompiler, dan kode sumber tertinggal di tahap sebelumnya."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Linux Foundation",
+          "topic": "Containers Fundamentals",
+          "url": "https://training.linuxfoundation.org/training/containers-fundamentals/"
+        },
+        {
+          "name": "devops-resources",
+          "topic": "Containers",
+          "url": "https://github.com/bregman-arie/devops-resources/blob/master/resources/containers.md"
+        },
+        {
+          "name": "roadmap.sh",
+          "topic": "Containers",
+          "url": "https://roadmap.sh/devops"
+        }
+      ]
+    },
+    {
+      "id": "praktik-container",
+      "title": "Praktik 2: container dan Compose",
+      "module": "Dari kode ke produksi",
+      "summary": "Seluruh aplikasi menyala dengan satu perintah, lengkap dengan proxy dan backup",
+      "minutes": 75,
+      "sections": [
+        {
+          "heading": "Tujuan",
+          "body": "Orang baru di tim harus bisa menjalankan seluruh sistem dengan `make up`, tanpa membaca wiki. Di akhir praktik ini ada empat container: Caddy di depan, `toko-api`, tugas migrasi yang berjalan sekali, dan Postgres."
+        },
+        {
+          "heading": "Dockerfile",
+          "body": "Tahap pertama memasang pustaka, tahap kedua hanya mengambil hasilnya. `apk upgrade` dan pembuangan npm ada di sana karena pemindai menemukan celah di image dasarnya. Anda akan melihat temuan itu sendiri di Praktik 8.\n\n`.dockerignore` ditulis terbalik: tolak semuanya, lalu izinkan yang perlu. Dengan cara ini file baru seperti `.env` tidak pernah ikut masuk tanpa sengaja.",
+          "files": [
+            "Dockerfile",
+            ".dockerignore"
+          ],
+          "code": "docker build -t toko-api:dev .\ndocker run --rm toko-api:dev id\ndocker history toko-api:dev",
+          "output": "uid=1000(node) gid=1000(node) groups=1000(node),1000(node)"
+        },
+        {
+          "heading": "Proxy di depan aplikasi",
+          "body": "Caddy dipilih karena mengurus sertifikat HTTPS sendiri begitu diberi nama domain. `/metrics` dan `/healthz` ditutup dari luar, karena isinya hanya untuk tim Anda.",
+          "files": [
+            "Caddyfile"
+          ]
+        },
+        {
+          "heading": "Compose",
+          "body": "Bagian yang paling sering keliru di file seperti ini:",
+          "files": [
+            "compose.yaml"
+          ],
+          "list": [
+            "`depends_on` tanpa `condition` hanya menunggu container menyala, bukan siap. Di sini `api` menunggu migrasi benar-benar selesai",
+            "`${POSTGRES_PASSWORD:?...}` membuat Compose menolak berjalan bila kata sandinya kosong",
+            "Port diikat ke `127.0.0.1`. Tanpa itu, Docker membukanya ke seluruh jaringan dan melewati aturan `ufw`",
+            "Postgres 18 menyimpan data di `/var/lib/postgresql`. Banyak contoh lama masih memakai `/var/lib/postgresql/data`"
+          ]
+        },
+        {
+          "heading": "Jalankan",
+          "body": "`Makefile` menyimpan perintah yang dipakai semua orang, termasuk pipeline nanti. Baris di dalam target harus diawali tab, bukan spasi.",
+          "files": [
+            "Makefile"
+          ],
+          "code": "make up smoke\ncurl -s -o /dev/null -w '%{http_code}\\n' localhost:8088/metrics",
+          "output": "OK: http://localhost:8088 siap, 3 produk\n404"
+        },
+        {
+          "heading": "Backup yang terbukti bisa dipulihkan",
+          "body": "Backup yang belum pernah dipulihkan belum bisa disebut backup. Skrip ini memulihkan hasilnya ke database sementara setiap kali berjalan, dan gagal bila isinya kosong.\n\nFile diberi akhiran `.sebagian` sampai lolos uji, jadi backup yang terpotong tidak pernah terlihat seperti backup yang baik.",
+          "files": [
+            "scripts/backup.sh"
+          ],
+          "code": "chmod +x scripts/backup.sh\n./scripts/backup.sh",
+          "output": "OK: backup/toko-20261229-205350.dump, 3 produk berhasil dipulihkan"
+        },
+        {
+          "heading": "Latihan merusak",
+          "body": "Kerjakan ketiganya dan tulis apa yang Anda lihat. Tebak dulu hasilnya sebelum menjalankan.",
+          "code": "# 1. data harus tetap ada setelah container dihapus\nmake down && make up smoke\n\n# 2. container tidak boleh bisa menulis ke sistem filenya sendiri\ndocker compose exec api sh -c 'echo x > /app/x'\n\n# 3. proses mati harus hidup lagi sendiri\ndocker compose exec api kill 1\nsleep 5; docker compose ps api",
+          "output": "can't create /app/x: Read-only file system"
+        },
+        {
+          "heading": "Selesai bila",
+          "body": "`docker compose down -v` menghapus volume beserta datanya. Jangan pernah mengetiknya di server produksi.",
+          "list": [
+            "`make up smoke` berhasil dari repositori yang baru di-clone, setelah `.env` dibuat",
+            "`/metrics` membalas 404 dari luar",
+            "Backup berhasil dan Anda tahu file mana yang dihasilkan",
+            "Perubahan sudah di-commit"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Mengapa port dipublikasikan sebagai 127.0.0.1:8088, bukan 8088 saja?",
+          "options": [
+            "Agar lebih cepat",
+            "Agar tidak terbuka ke jaringan, karena Docker bisa melewati aturan ufw",
+            "Karena Caddy mewajibkannya",
+            "Agar bisa memakai HTTPS"
+          ],
+          "answer": 1,
+          "explanation": "Docker menulis aturan firewall sendiri. Port tanpa alamat akan terbuka di semua antarmuka jaringan."
+        },
+        {
+          "prompt": "Aplikasi kadang gagal start karena tabel belum ada. Apa yang kurang di Compose?",
+          "options": [
+            "restart: always",
+            "mem_limit",
+            "Volume untuk api",
+            "depends_on dengan condition service_completed_successfully pada migrasi"
+          ],
+          "answer": 3,
+          "explanation": "Tanpa condition, Compose hanya menjamin urutan menyala, bukan bahwa migrasinya sudah selesai."
+        },
+        {
+          "prompt": "Backup berjalan tiap malam selama setahun tanpa error. Apakah aman?",
+          "options": [
+            "Belum tentu, sampai pernah dipulihkan",
+            "Aman, karena tidak ada error",
+            "Aman bila filenya besar",
+            "Aman bila disimpan di server yang sama"
+          ],
+          "answer": 0,
+          "explanation": "File bisa saja kosong, terpotong, atau tidak cocok dengan versi basis datanya. Pemulihan adalah satu-satunya bukti."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Linux Foundation",
+          "topic": "Containers Fundamentals",
+          "url": "https://training.linuxfoundation.org/training/containers-fundamentals/"
+        },
+        {
+          "name": "devops-resources",
+          "topic": "Containers",
+          "url": "https://github.com/bregman-arie/devops-resources/blob/master/resources/containers.md"
+        }
       ]
     },
     {
       "id": "ci-cd",
       "title": "Pipeline CI/CD",
+      "module": "Dari kode ke produksi",
       "summary": "Menguji setiap perubahan otomatis dan merilisnya dengan aman",
-      "minutes": 12,
+      "minutes": 22,
       "sections": [
-        { "heading": "CI dan CD", "body": "Continuous integration berarti setiap perubahan digabung sesering mungkin, dan setiap kali itu pula build serta tes dijalankan otomatis.\n\nContinuous delivery berarti hasilnya selalu siap dirilis, dengan persetujuan manusia sebagai langkah terakhir. Continuous deployment menghapus langkah persetujuan itu: semua yang lolos uji langsung masuk produksi." },
-        { "heading": "Contoh dengan GitHub Actions", "body": "File ini disimpan di `.github/workflows/ci.yml`. Pipeline berjalan setiap ada pull request dan setiap push ke `main`.", "code": "name: ci\non:\n  pull_request:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n          cache: npm\n      - run: npm ci\n      - run: npm test" },
-        { "heading": "Merilis dengan aman", "body": "Pada rolling update, versi lama diganti sedikit demi sedikit. Pada blue-green, versi baru disiapkan penuh di samping versi lama, lalu lalu lintas dipindahkan sekaligus. Pada canary, sebagian kecil pengguna mencoba versi baru lebih dulu.\n\nApa pun caranya, siapkan jalan kembali sebelum merilis." }
+        {
+          "heading": "CI dan CD",
+          "body": "Continuous integration berarti setiap perubahan digabung sesering mungkin, dan setiap kali itu pula build serta tes dijalankan otomatis.\n\nContinuous delivery berarti hasilnya selalu siap dirilis, dengan persetujuan manusia sebagai langkah terakhir. Continuous deployment menghapus langkah persetujuan itu: semua yang lolos uji langsung masuk produksi."
+        },
+        {
+          "heading": "Contoh dengan GitHub Actions",
+          "body": "File ini disimpan di `.github/workflows/ci.yml`. Pipeline berjalan setiap ada pull request dan setiap push ke `main`.",
+          "code": "name: ci\non:\n  pull_request:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n          cache: npm\n      - run: npm ci\n      - run: npm test"
+        },
+        {
+          "heading": "Merilis dengan aman",
+          "body": "Pada rolling update, versi lama diganti sedikit demi sedikit. Pada blue-green, versi baru disiapkan penuh di samping versi lama, lalu lalu lintas dipindahkan sekaligus. Pada canary, sebagian kecil pengguna mencoba versi baru lebih dulu.\n\nApa pun caranya, siapkan jalan kembali sebelum merilis."
+        },
+        {
+          "heading": "Jangan kunci logika di file pipeline",
+          "body": "Simpan perintah build dan test di alat seperti `just` atau `make`, lalu panggil dari CI. Dengan begitu langkah yang sama bisa dicoba di laptop, dan pindah layanan CI tidak berarti menulis ulang semuanya.",
+          "code": "# justfile\ntest:\n    npm ci\n    npm test\n\n# di workflow, setelah memasang just:\n#   - run: just test"
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Pipeline yang lebih lama dari sepuluh menit mulai dihindari orang. Urutkan dari yang tercepat, jalankan yang tidak saling bergantung secara paralel, dan simpan hasil unduhan pustaka.\n\nTes yang kadang gagal tanpa sebab lebih merusak daripada tidak ada tes, karena tim terbiasa menekan tombol ulang. Perbaiki atau keluarkan hari itu juga."
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Buka tab Actions di repositori terbuka yang Anda kenal. Cari langkah yang paling lama, dan apakah ada run yang diulang. Tulis satu saran perbaikan."
+        }
       ],
       "quiz": [
-        { "prompt": "Apa beda continuous delivery dan continuous deployment?", "options": ["Delivery tidak memakai tes", "Deployment hanya untuk aplikasi mobile", "Pada deployment tidak ada persetujuan manual sebelum produksi", "Tidak ada bedanya"], "answer": 2, "explanation": "Keduanya mengotomatiskan build dan tes. Pada continuous deployment, perubahan yang lolos langsung masuk produksi." },
-        { "prompt": "Anda ingin 5% pengguna mencoba versi baru lebih dulu. Strategi mana yang dipakai?", "options": ["Canary", "Blue-green", "Recreate", "Hotfix"], "answer": 0, "explanation": "Canary mengirim sebagian kecil lalu lintas ke versi baru, lalu diperbesar bila tidak ada masalah." },
-        { "prompt": "Kapan tes di pipeline CI sebaiknya dijalankan?", "options": ["Sebulan sekali", "Hanya sebelum rilis besar", "Setelah ada laporan bug", "Pada setiap perubahan yang akan digabung"], "answer": 3, "explanation": "Tujuan CI adalah menemukan kerusakan sedekat mungkin dengan perubahan yang menyebabkannya." }
+        {
+          "prompt": "Apa beda continuous delivery dan continuous deployment?",
+          "options": [
+            "Delivery tidak memakai tes",
+            "Deployment hanya untuk aplikasi mobile",
+            "Pada deployment tidak ada persetujuan manual sebelum produksi",
+            "Tidak ada bedanya"
+          ],
+          "answer": 2,
+          "explanation": "Keduanya mengotomatiskan build dan tes. Pada continuous deployment, perubahan yang lolos langsung masuk produksi."
+        },
+        {
+          "prompt": "Anda ingin 5% pengguna mencoba versi baru lebih dulu. Strategi mana yang dipakai?",
+          "options": [
+            "Canary",
+            "Blue-green",
+            "Recreate",
+            "Hotfix"
+          ],
+          "answer": 0,
+          "explanation": "Canary mengirim sebagian kecil lalu lintas ke versi baru, lalu diperbesar bila tidak ada masalah."
+        },
+        {
+          "prompt": "Kapan tes di pipeline CI sebaiknya dijalankan?",
+          "options": [
+            "Sebulan sekali",
+            "Hanya sebelum rilis besar",
+            "Setelah ada laporan bug",
+            "Pada setiap perubahan yang akan digabung"
+          ],
+          "answer": 3,
+          "explanation": "Tujuan CI adalah menemukan kerusakan sedekat mungkin dengan perubahan yang menyebabkannya."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Linux Foundation",
+          "topic": "Implementing Continuous Delivery (LFS261)",
+          "url": "https://training.linuxfoundation.org/training/devops-and-sre-fundamentals-implementing-continuous-delivery-lfs261/"
+        },
+        {
+          "name": "WA Cyber Security Unit",
+          "topic": "DevSecOps Induction: GitHub Actions dan just",
+          "url": "https://soc.cyber.wa.gov.au/training/devsecops-induction/"
+        },
+        {
+          "name": "roadmap.sh",
+          "topic": "CI / CD Tools",
+          "url": "https://roadmap.sh/devops"
+        }
       ]
     },
     {
-      "id": "kubernetes",
-      "title": "Kubernetes tanpa bingung istilah",
-      "summary": "Pod, Deployment, dan Service serta cara mencari penyebab error",
-      "minutes": 15,
+      "id": "praktik-pipeline",
+      "title": "Praktik 3: pipeline CI di GitHub",
+      "module": "Dari kode ke produksi",
+      "summary": "Setiap perubahan diuji, dibangun, dijalankan, dipindai, lalu disimpan sebagai image",
+      "minutes": 60,
       "sections": [
-        { "heading": "Menyatakan keadaan yang diinginkan", "body": "Di Kubernetes Anda tidak memerintahkan \"jalankan container ini\". Anda menyatakan \"harus ada tiga salinan\", dan Kubernetes terus menjaga agar kenyataannya sama. Kalau satu salinan mati, ia membuat penggantinya." },
-        { "heading": "Tiga objek dasar", "body": "Pod adalah unit terkecil, berisi satu atau beberapa container. Deployment menjaga jumlah Pod dan mengatur pembaruan versi. Service memberi alamat tetap, karena alamat IP Pod berubah setiap kali dibuat ulang.", "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: toko-api\nspec:\n  replicas: 3\n  selector:\n    matchLabels: { app: toko-api }\n  template:\n    metadata:\n      labels: { app: toko-api }\n    spec:\n      containers:\n        - name: api\n          image: toko-api:1.4\n          ports:\n            - containerPort: 8080" },
-        { "heading": "Mencari penyebab error", "body": "Mulai dari status Pod, lalu kejadian, lalu log. `CrashLoopBackOff` berarti container terus mati setelah dijalankan, jadi lihat log percobaan sebelumnya. `ImagePullBackOff` berarti image tidak bisa diunduh, biasanya karena salah nama atau tidak punya akses.", "code": "kubectl get pods\nkubectl describe pod toko-api-7d9f\nkubectl logs toko-api-7d9f --previous\nkubectl rollout undo deployment/toko-api" }
+        {
+          "heading": "Tujuan",
+          "body": "Tidak ada perubahan yang masuk `main` tanpa bukti bahwa seluruh sistemnya masih menyala. Pipeline ini membangun image satu kali. Image yang sama nanti dipakai di staging dan produksi."
+        },
+        {
+          "heading": "Dorong proyek ke GitHub",
+          "body": "Buat repositori kosong bernama `toko-api` di GitHub, lalu hubungkan. Pakai nama pengguna huruf kecil pada alamat image, karena registry tidak menerima huruf besar.",
+          "code": "git remote add origin git@github.com:USER/toko-api.git\ngit push -u origin main"
+        },
+        {
+          "heading": "Workflow",
+          "body": "Baca dari atas ke bawah. Beberapa pilihan yang sengaja diambil:",
+          "files": [
+            ".github/workflows/ci.yml"
+          ],
+          "list": [
+            "`permissions: contents: read` di tingkat atas. Hanya job yang mengunggah image yang mendapat izin menulis",
+            "Action ditunjuk dengan SHA, bukan tag. Tag bisa dipindahkan ke kode lain oleh orang yang membobol repositorinya",
+            "`timeout-minutes` di setiap job. Bawaannya enam jam, dan job yang macet tetap memakan kuota",
+            "Smoke test menjalankan seluruh stack Compose. Tes unit yang hijau tidak membuktikan image-nya bisa start",
+            "Image dari pull request tidak diunggah, hanya dari `main`"
+          ]
+        },
+        {
+          "heading": "Lindungi branch main",
+          "body": "Di Settings, Rules, buat aturan untuk `main`: wajib lewat pull request, dan wajib lolos pemeriksaan `test` dan `image`. Tanpa aturan ini, pipeline hanya memberi tahu setelah kerusakannya masuk."
+        },
+        {
+          "heading": "Latihan merusak",
+          "body": "Buktikan pipeline benar-benar menangkap masalah. Hapus syarat stok di `src/app.js`, dorong ke branch baru, dan buka pull request.\n\nTes stok terakhir akan gagal. Basis data masih menolak stok minus berkat `CHECK (stok >= 0)`, tetapi pembeli menerima error 503, bukan pesan bahwa stoknya habis. Kembalikan syaratnya, dorong lagi, dan lihat pemeriksaannya menjadi hijau.",
+          "code": "git switch -c uji-pipeline\n# di src/app.js, ubah:  WHERE id = $1 AND stok >= $2\n#              menjadi:  WHERE id = $1\ngit commit -am \"Uji: hapus pemeriksaan stok\"\ngit push -u origin uji-pipeline"
+        },
+        {
+          "heading": "Kalau macet",
+          "body": "Tiga masalah yang paling umum di tahap ini:",
+          "list": [
+            "`invalid reference format` atau `repository name must be lowercase`: nama pengguna GitHub Anda memuat huruf besar. Tulis `IMAGE` langsung dengan huruf kecil",
+            "`denied` saat `docker push`: periksa blok `permissions` di job `image`",
+            "Trivy menemukan celah padahal kode Anda tidak berubah: memang begitu cara kerjanya, karena celah baru terus dipublikasikan. Bangun ulang dengan image dasar terbaru, lalu perbarui pustakanya"
+          ]
+        },
+        {
+          "heading": "Selesai bila",
+          "body": "Cek tab Packages di repositori Anda. Image bertanda `sha-<commit>` seharusnya sudah ada.",
+          "list": [
+            "Pull request yang merusak stok ditolak oleh pipeline",
+            "Merge ke `main` menghasilkan image baru",
+            "Anda tahu image mana yang berasal dari commit mana"
+          ]
+        }
       ],
       "quiz": [
-        { "prompt": "Mengapa aplikasi lain sebaiknya menghubungi Service, bukan IP Pod?", "options": ["Service lebih murah", "IP Pod berubah saat Pod dibuat ulang", "Pod tidak punya alamat IP", "Service menyimpan data"], "answer": 1, "explanation": "Pod bisa diganti kapan saja dan mendapat IP baru. Service memberi alamat yang tetap." },
-        { "prompt": "Pod berstatus CrashLoopBackOff. Perintah mana yang paling membantu?", "options": ["kubectl get nodes", "docker pull", "kubectl scale --replicas=10", "kubectl logs <pod> --previous"], "answer": 3, "explanation": "Container mati berulang kali. Opsi --previous menampilkan log dari container yang mati sebelumnya." },
-        { "prompt": "Deployment diatur replicas: 3 dan satu Pod dihapus. Apa yang terjadi?", "options": ["Tersisa dua Pod sampai deploy berikutnya", "Seluruh Deployment berhenti", "Kubernetes membuat Pod pengganti", "Service ikut terhapus"], "answer": 2, "explanation": "Deployment terus membandingkan keadaan nyata dengan yang diinginkan, lalu menutup selisihnya." }
+        {
+          "prompt": "Mengapa image diberi tag SHA commit, bukan latest?",
+          "options": [
+            "SHA lebih pendek",
+            "latest tidak didukung GitHub",
+            "Agar selalu jelas kode mana yang sedang berjalan",
+            "Agar image lebih kecil"
+          ],
+          "answer": 2,
+          "explanation": "Tag latest berpindah terus. Saat ada insiden, Anda tidak bisa tahu versi mana yang berjalan atau kembali ke versi sebelumnya."
+        },
+        {
+          "prompt": "Semua tes unit lolos, tetapi container langsung mati saat start. Langkah mana yang menangkapnya?",
+          "options": [
+            "Smoke test terhadap stack yang menyala",
+            "npm ci",
+            "Pemindaian image",
+            "Unggah ke registry"
+          ],
+          "answer": 0,
+          "explanation": "Hanya langkah yang benar-benar menjalankan image yang bisa menemukan file yang lupa disalin atau konfigurasi yang salah."
+        },
+        {
+          "prompt": "Apa akibatnya bila produksi membangun ulang image dari kode yang sama?",
+          "options": [
+            "Tidak ada",
+            "Pipeline lebih aman",
+            "Image menjadi lebih baru dan pasti lebih baik",
+            "Yang berjalan bisa berbeda dari yang diuji"
+          ],
+          "answer": 3,
+          "explanation": "Image dasar dan paket sistem bisa berubah di antara dua build. Bangun sekali, lalu pakai image yang sama di semua lingkungan."
+        }
+      ],
+      "sources": [
+        {
+          "name": "WA Cyber Security Unit",
+          "topic": "DevSecOps Induction: GitHub Actions",
+          "url": "https://soc.cyber.wa.gov.au/training/devsecops-induction/"
+        },
+        {
+          "name": "Linux Foundation",
+          "topic": "Implementing Continuous Delivery (LFS261)",
+          "url": "https://training.linuxfoundation.org/training/devops-and-sre-fundamentals-implementing-continuous-delivery-lfs261/"
+        }
+      ]
+    },
+    {
+      "id": "ansible",
+      "title": "Ansible untuk mengatur banyak server",
+      "module": "Dari kode ke produksi",
+      "summary": "Inventory, playbook, dan mengapa menjalankannya dua kali harus aman",
+      "minutes": 19,
+      "sections": [
+        {
+          "heading": "Mengapa tidak lewat SSH satu per satu",
+          "body": "Server yang diatur manual lama-lama berbeda satu sama lain. Ansible menyimpan keadaan yang diinginkan dalam file, lalu menerapkannya ke semua server lewat SSH tanpa memasang agen."
+        },
+        {
+          "heading": "Inventory dan playbook",
+          "body": "Inventory berisi daftar server. Playbook berisi tugas untuk server itu. `notify` memanggil handler hanya bila tugasnya mengubah sesuatu, jadi Nginx tidak dimuat ulang tanpa alasan.",
+          "code": "# inventory.ini\n[web]\nweb1.toko.internal\nweb2.toko.internal\n\n# web.yml\n- hosts: web\n  become: true\n  tasks:\n    - name: Pasang nginx\n      ansible.builtin.apt:\n        name: nginx\n        state: present\n        update_cache: true\n    - name: Salin konfigurasi\n      ansible.builtin.template:\n        src: toko.conf.j2\n        dest: /etc/nginx/conf.d/toko.conf\n      notify: Muat ulang nginx\n  handlers:\n    - name: Muat ulang nginx\n      ansible.builtin.service:\n        name: nginx\n        state: reloaded"
+        },
+        {
+          "heading": "Idempoten",
+          "body": "Modul Ansible memeriksa keadaan sebelum bertindak. Menjalankan playbook kedua kali tidak mengubah apa pun bila keadaannya sudah sesuai. Sifat ini disebut idempoten.\n\nSebelum menerapkan ke produksi, lihat dulu rencana perubahannya dengan `--check --diff`.",
+          "code": "ansible-playbook -i inventory.ini web.yml --check --diff\nansible-playbook -i inventory.ini web.yml"
+        },
+        {
+          "heading": "Ansible atau Terraform",
+          "body": "Terraform cocok untuk membuat sumber daya seperti jaringan, server, dan basis data. Ansible cocok untuk mengatur isi server yang sudah ada. Banyak tim memakai keduanya."
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Hal yang membuat playbook sulit dipercaya:",
+          "list": [
+            "Memakai `shell` untuk hal yang sudah ada modulnya. Modul tahu kapan tidak perlu berbuat apa-apa",
+            "Menjalankan ke semua server sekaligus. Pakai `serial: 1` atau `--limit web1` untuk mencoba satu server lebih dulu",
+            "Mengubah server dengan tangan setelahnya. Perubahan itu hilang saat playbook dijalankan lagi"
+          ]
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Jalankan Ansible terhadap laptop Anda sendiri, tanpa server. Jalankan dua kali dan perhatikan `changed` berubah dari 1 menjadi 0.",
+          "code": "ansible localhost -m copy -a 'content=halo dest=/tmp/uji-ansible'\nansible localhost -m copy -a 'content=halo dest=/tmp/uji-ansible'\nansible localhost -m setup -a 'filter=ansible_distribution*'"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Playbook dijalankan dua kali tanpa perubahan apa pun. Hasil yang diharapkan pada kali kedua?",
+          "options": [
+            "Semua paket dipasang ulang",
+            "Playbook gagal",
+            "Tidak ada yang berubah",
+            "Server dimulai ulang"
+          ],
+          "answer": 2,
+          "explanation": "Playbook yang idempoten hanya bertindak bila keadaan server belum sesuai."
+        },
+        {
+          "prompt": "Kapan handler dijalankan?",
+          "options": [
+            "Bila tugas yang memanggilnya mengubah sesuatu",
+            "Selalu, di awal playbook",
+            "Hanya saat terjadi error",
+            "Setiap satu menit"
+          ],
+          "answer": 0,
+          "explanation": "Handler dipicu lewat notify, dan hanya bila tugas itu berstatus changed."
+        },
+        {
+          "prompt": "Apa yang dibutuhkan server target agar bisa diatur Ansible?",
+          "options": [
+            "Agen Ansible yang selalu berjalan",
+            "Akses SSH, dan Python untuk sebagian besar modul",
+            "Kubernetes",
+            "Akun Terraform"
+          ],
+          "answer": 1,
+          "explanation": "Ansible tidak memakai agen. Ia masuk lewat SSH dan menjalankan modul yang umumnya ditulis dengan Python."
+        }
+      ],
+      "sources": [
+        {
+          "name": "KodeKloud",
+          "topic": "Ansible for the Absolute Beginners",
+          "url": "https://kodekloud.com/courses/ansible-for-the-absolute-beginners-course/"
+        },
+        {
+          "name": "devops-resources",
+          "topic": "Ansible",
+          "url": "https://github.com/bregman-arie/devops-resources/blob/master/resources/ansible.md"
+        },
+        {
+          "name": "roadmap.sh",
+          "topic": "Configuration Management",
+          "url": "https://roadmap.sh/devops"
+        }
       ]
     },
     {
       "id": "terraform",
       "title": "Infrastruktur sebagai kode",
+      "module": "Dari kode ke produksi",
       "summary": "Membuat dan mengubah infrastruktur lewat Terraform",
-      "minutes": 11,
+      "minutes": 19,
       "sections": [
-        { "heading": "Mengapa ditulis sebagai kode", "body": "Server yang dibuat lewat klik di konsol sulit diulang dan tidak punya catatan. Dengan infrastruktur sebagai kode, perubahan bisa ditinjau lewat pull request, diulang di lingkungan lain, dan dilacak siapa yang mengubahnya." },
-        { "heading": "Plan sebelum apply", "body": "`terraform plan` menampilkan apa yang akan dibuat, diubah, atau dihapus. `terraform apply` menjalankannya. Baca hasil plan sampai selesai, terutama baris `must be replaced`, karena artinya sumber daya lama dihapus dulu.", "code": "resource \"aws_s3_bucket\" \"laporan\" {\n  bucket = \"toko-laporan-bulanan\"\n}\n\n# terraform init\n# terraform plan -out=rencana\n# terraform apply rencana" },
-        { "heading": "State", "body": "Terraform mencatat sumber daya yang dikelolanya di file state. Untuk kerja tim, simpan state di tempat bersama dengan penguncian supaya dua orang tidak menerapkan perubahan bersamaan. Jangan simpan state di Git, karena isinya bisa memuat rahasia." }
+        {
+          "heading": "Mengapa ditulis sebagai kode",
+          "body": "Server yang dibuat lewat klik di konsol sulit diulang dan tidak punya catatan. Dengan infrastruktur sebagai kode, perubahan bisa ditinjau lewat pull request, diulang di lingkungan lain, dan dilacak siapa yang mengubahnya."
+        },
+        {
+          "heading": "Plan sebelum apply",
+          "body": "`terraform plan` menampilkan apa yang akan dibuat, diubah, atau dihapus. `terraform apply` menjalankannya. Baca hasil plan sampai selesai, terutama baris `must be replaced`, karena artinya sumber daya lama dihapus dulu.",
+          "code": "resource \"aws_s3_bucket\" \"laporan\" {\n  bucket = \"toko-laporan-bulanan\"\n}\n\n# terraform init\n# terraform plan -out=rencana\n# terraform apply rencana"
+        },
+        {
+          "heading": "State",
+          "body": "Terraform mencatat sumber daya yang dikelolanya di file state. Untuk kerja tim, simpan state di tempat bersama dengan penguncian supaya dua orang tidak menerapkan perubahan bersamaan. Jangan simpan state di Git, karena isinya bisa memuat rahasia."
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Aturan yang menyelamatkan data:",
+          "list": [
+            "State bisa memuat kata sandi. Simpan di tempat terenkripsi dengan versioning, jangan di Git",
+            "Pisahkan state jaringan, basis data, dan aplikasi, supaya kesalahan di satu tempat tidak menghapus semuanya",
+            "Pasang `prevent_destroy` pada basis data dan bucket penting",
+            "Perubahan lewat konsol akan terlihat sebagai selisih di `plan` berikutnya. Jalankan `plan` terjadwal untuk menemukannya"
+          ]
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Terraform bisa dicoba tanpa cloud. Buat folder kosong, simpan file ini sebagai `main.tf`, lalu ubah isinya dan lihat bedanya di `plan`.",
+          "code": "resource \"local_file\" \"catatan\" {\n  filename = \"catatan.txt\"\n  content  = \"halo\"\n}\n\n# terraform init && terraform apply\n# ubah content, lalu: terraform plan\n# terraform destroy"
+        }
       ],
       "quiz": [
-        { "prompt": "Apa fungsi terraform plan?", "options": ["Menampilkan perubahan tanpa menjalankannya", "Menghapus sumber daya lama", "Memasang provider", "Membuat cadangan state"], "answer": 0, "explanation": "plan membandingkan kode, state, dan keadaan nyata, lalu menampilkan selisihnya. Pemasangan provider dilakukan init." },
-        { "prompt": "Mengapa state tidak disimpan di Git?", "options": ["Formatnya tidak didukung Git", "State selalu kosong", "Bisa memuat rahasia dan tidak punya penguncian", "Git terlalu lambat"], "answer": 2, "explanation": "State dapat berisi nilai sensitif, dan Git tidak mencegah dua orang menerapkan perubahan bersamaan." },
-        { "prompt": "Pada hasil plan, basis data tertulis \"must be replaced\". Artinya?", "options": ["Namanya saja yang berubah", "Akan dihapus dan dibuat ulang", "Tidak ada perubahan", "Hanya dibuat cadangannya"], "answer": 1, "explanation": "Penggantian berarti sumber daya lama dihapus. Untuk basis data, datanya bisa ikut hilang." }
+        {
+          "prompt": "Apa fungsi terraform plan?",
+          "options": [
+            "Menampilkan perubahan tanpa menjalankannya",
+            "Menghapus sumber daya lama",
+            "Memasang provider",
+            "Membuat cadangan state"
+          ],
+          "answer": 0,
+          "explanation": "plan membandingkan kode, state, dan keadaan nyata, lalu menampilkan selisihnya. Pemasangan provider dilakukan init."
+        },
+        {
+          "prompt": "Mengapa state tidak disimpan di Git?",
+          "options": [
+            "Formatnya tidak didukung Git",
+            "State selalu kosong",
+            "Bisa memuat rahasia dan tidak punya penguncian",
+            "Git terlalu lambat"
+          ],
+          "answer": 2,
+          "explanation": "State dapat berisi nilai sensitif, dan Git tidak mencegah dua orang menerapkan perubahan bersamaan."
+        },
+        {
+          "prompt": "Pada hasil plan, basis data tertulis \"must be replaced\". Artinya?",
+          "options": [
+            "Namanya saja yang berubah",
+            "Akan dihapus dan dibuat ulang",
+            "Tidak ada perubahan",
+            "Hanya dibuat cadangannya"
+          ],
+          "answer": 1,
+          "explanation": "Penggantian berarti sumber daya lama dihapus. Untuk basis data, datanya bisa ikut hilang."
+        }
+      ],
+      "sources": [
+        {
+          "name": "KodeKloud",
+          "topic": "Terraform for Beginners",
+          "url": "https://kodekloud.com/courses/terraform-for-beginners/"
+        },
+        {
+          "name": "WA Cyber Security Unit",
+          "topic": "DevSecOps Induction: Terraform Configuration Syntax",
+          "url": "https://soc.cyber.wa.gov.au/training/devsecops-induction/"
+        },
+        {
+          "name": "devops-resources",
+          "topic": "Terraform",
+          "url": "https://github.com/bregman-arie/devops-resources/blob/master/resources/terraform.md"
+        }
+      ]
+    },
+    {
+      "id": "praktik-server",
+      "title": "Praktik 4: server dengan Terraform dan Ansible",
+      "module": "Dari kode ke produksi",
+      "summary": "Dari server kosong sampai aplikasi melayani, bisa diulang kapan saja",
+      "minutes": 90,
+      "sections": [
+        {
+          "heading": "Tujuan",
+          "body": "Server produksi harus bisa dibangun ulang dari nol tanpa mengandalkan ingatan siapa pun. Terraform membuat server, Ansible mengisinya.\n\nAnda bisa berlatih penuh tanpa biaya: Ansible dijalankan ke server tiruan di laptop, dan Terraform diuji tanpa akun AWS. Bagian yang berbayar ditandai jelas."
+        },
+        {
+          "heading": "Siapkan server latihan",
+          "body": "Ini container Ubuntu yang berperilaku seperti server: ada systemd, SSH, dan pengguna `ubuntu` dengan `sudo`. Opsi `--privileged` hanya pantas untuk latihan, karena memberi container kuasa hampir penuh atas laptop Anda.",
+          "files": [
+            "latihan/server/Dockerfile"
+          ],
+          "code": "mkdir -p latihan/server ansible/templates infra/terraform/tests\necho toko.pub > latihan/server/.gitignore\nssh-keygen -t ed25519 -f ~/.ssh/toko\ncp ~/.ssh/toko.pub latihan/server/\n\ndocker build -t toko-server latihan/server\ndocker run -d --name toko-server --privileged --cgroupns=private \\\n  --tmpfs /run --tmpfs /tmp \\\n  -v toko-server-docker:/var/lib/docker \\\n  -v toko-server-containerd:/var/lib/containerd \\\n  -p 127.0.0.1:2222:22 -p 127.0.0.1:8090:80 toko-server\n\nssh -i ~/.ssh/toko -p 2222 ubuntu@127.0.0.1 'sudo whoami'",
+          "output": "root"
+        },
+        {
+          "heading": "Hubungkan Ansible",
+          "body": "Pasang Ansible dengan `pipx install ansible-core`, lalu buat inventory.",
+          "files": [
+            "ansible/ansible.cfg",
+            "ansible/inventory.ini"
+          ],
+          "code": "cd ansible\nansible web -m ping",
+          "output": "latihan | SUCCESS => {\n    \"changed\": false,\n    \"ping\": \"pong\"\n}"
+        },
+        {
+          "heading": "Simpan kata sandi dengan Vault",
+          "body": "File ini terenkripsi, jadi aman di-commit. Isi satu baris: `toko_db_password:` diikuti kata sandi panjang. Pakai huruf dan angka saja, karena nilainya menjadi bagian dari URL.",
+          "code": "openssl rand -hex 24          # salin hasilnya\nansible-vault create rahasia.yml\nhead -1 rahasia.yml",
+          "output": "$ANSIBLE_VAULT;1.1;AES256"
+        },
+        {
+          "heading": "Playbook",
+          "body": "Urutannya mengikuti cara Anda akan melakukannya dengan tangan. Yang membedakan adalah pemeriksaannya: playbook gagal bila versi tidak disebutkan, dan gagal bila aplikasi tidak menjawab setelah dideploy.",
+          "files": [
+            "ansible/templates/env.j2",
+            "ansible/server.yml"
+          ]
+        },
+        {
+          "heading": "Deploy",
+          "body": "Server latihan belum punya akses ke registry Anda, jadi kirim image lewat SSH. Cara ini juga berguna di jaringan tertutup.\n\nJalankan playbook dua kali. Kali kedua harus menampilkan `changed=0`. Bila tidak, ada tugas yang belum idempoten.",
+          "code": "docker tag toko-api:dev toko-api:1.0.0\nssh -i ~/.ssh/toko -p 2222 ubuntu@127.0.0.1 \\\n  'sudo apt-get update -qq && sudo apt-get install -y docker.io'\ndocker save toko-api:1.0.0 | \\\n  ssh -i ~/.ssh/toko -p 2222 ubuntu@127.0.0.1 'sudo docker load'\n\ncd ansible\nansible-playbook server.yml -e toko_image=toko-api:1.0.0 --ask-vault-pass\nansible-playbook server.yml -e toko_image=toko-api:1.0.0 --ask-vault-pass\n../scripts/smoke.sh http://localhost:8090",
+          "output": "latihan : ok=12  changed=8  unreachable=0  failed=0\nlatihan : ok=11  changed=0  unreachable=0  failed=0\nOK: http://localhost:8090 siap, 3 produk"
+        },
+        {
+          "heading": "Rilis dan rollback",
+          "body": "Rollback adalah perintah yang sama dengan versi lama. Latih sekarang, saat tidak ada yang panik.\n\nRollback mengembalikan kode, bukan skema basis data. Karena itu migrasi harus tetap cocok dengan versi sebelumnya: tambahkan kolom dulu, hapus kolom lama di rilis berikutnya.",
+          "code": "docker tag toko-api:1.0.0 toko-api:1.0.1\ndocker save toko-api:1.0.1 | \\\n  ssh -i ~/.ssh/toko -p 2222 ubuntu@127.0.0.1 'sudo docker load'\nansible-playbook server.yml -e toko_image=toko-api:1.0.1 --ask-vault-pass\nansible-playbook server.yml -e toko_image=toko-api:1.0.0 --ask-vault-pass"
+        },
+        {
+          "heading": "Terraform untuk server sungguhan",
+          "body": "SSH hanya dibuka untuk alamat Anda, disk dienkripsi, dan variabel menolak `0.0.0.0/0`. `ignore_changes` pada AMI mencegah Terraform mengganti server yang menyimpan data hanya karena ada image Ubuntu baru.",
+          "files": [
+            "infra/terraform/versions.tf",
+            "infra/terraform/variables.tf",
+            "infra/terraform/main.tf",
+            "infra/terraform/outputs.tf"
+          ]
+        },
+        {
+          "heading": "Uji tanpa akun AWS",
+          "body": "`mock_provider` meniru AWS, jadi aturan keamanan bisa diuji di laptop dan di pipeline tanpa kredensial dan tanpa biaya.",
+          "files": [
+            "infra/terraform/tests/keamanan.tftest.hcl"
+          ],
+          "code": "cd infra/terraform\nterraform init\nterraform test",
+          "output": "  run \"ssh_hanya_untuk_admin\"... pass\n  run \"menolak_ssh_terbuka\"... pass\n\nSuccess! 2 passed, 0 failed."
+        },
+        {
+          "heading": "Opsional: server sungguhan",
+          "body": "Bagian ini menimbulkan tagihan AWS selama server hidup. Pasang peringatan anggaran dulu, dan jalankan `terraform destroy` begitu selesai.\n\nBaca `plan` sampai habis sebelum `apply`. Baris yang memuat `must be replaced` pada server atau basis data adalah tanda untuk berhenti.\n\nSetelah itu, ganti alamat di `inventory.ini` dengan `ip_publik`. Bila punya domain, arahkan ke IP itu dan isi `toko_alamat`, maka Caddy mengurus HTTPS.",
+          "code": "terraform plan -out=rencana \\\n  -var \"kunci_ssh=$(cat ~/.ssh/toko.pub)\" \\\n  -var \"cidr_admin=$(curl -s https://checkip.amazonaws.com)/32\"\nterraform apply rencana\nterraform output ip_publik\n\n# setelah selesai; sertakan -var yang sama\nterraform destroy"
+        },
+        {
+          "heading": "Selesai bila",
+          "body": "Ujian sebenarnya: hapus server latihan beserta volumenya, lalu bangun lagi dari awal memakai repositori ini saja.",
+          "code": "docker rm -f toko-server\ndocker volume rm toko-server-docker toko-server-containerd",
+          "list": [
+            "Playbook kedua menampilkan `changed=0`",
+            "Rollback selesai kurang dari dua menit",
+            "Server bisa dibangun ulang tanpa langkah yang hanya ada di kepala Anda"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "terraform plan menampilkan \"must be replaced\" pada server yang menyimpan basis data. Apa yang dilakukan?",
+          "options": [
+            "Menjalankan apply agar server lebih baru",
+            "Berhenti dan cari atribut yang memicunya",
+            "Menghapus state",
+            "Menambah server lain"
+          ],
+          "answer": 1,
+          "explanation": "Server akan dihancurkan lalu dibuat ulang, dan data di disk-nya ikut hilang."
+        },
+        {
+          "prompt": "Playbook kedua kalinya masih menampilkan changed=3. Artinya?",
+          "options": [
+            "Server rusak",
+            "Ansible perlu dipasang ulang",
+            "Ada tugas yang selalu mengubah sesuatu walaupun keadaannya sudah benar",
+            "Itu normal"
+          ],
+          "answer": 2,
+          "explanation": "Playbook yang idempoten tidak mengubah apa pun pada kali kedua. Bila tidak, Anda tidak bisa membedakan perubahan nyata dari kebisingan."
+        },
+        {
+          "prompt": "Rilis baru menghapus sebuah kolom, lalu harus di-rollback. Mengapa ini masalah?",
+          "options": [
+            "Kode lama masih membutuhkan kolom itu",
+            "Rollback selalu gagal di Ansible",
+            "Image lama sudah terhapus",
+            "Kolom tidak bisa dihapus di Postgres"
+          ],
+          "answer": 0,
+          "explanation": "Pisahkan menjadi dua rilis: berhenti memakai kolomnya dulu, baru hapus setelah versi lama tidak mungkin dipakai lagi."
+        }
+      ],
+      "sources": [
+        {
+          "name": "KodeKloud",
+          "topic": "Terraform for Beginners",
+          "url": "https://kodekloud.com/courses/terraform-for-beginners/"
+        },
+        {
+          "name": "KodeKloud",
+          "topic": "Ansible for the Absolute Beginners",
+          "url": "https://kodekloud.com/courses/ansible-for-the-absolute-beginners-course/"
+        },
+        {
+          "name": "devops-resources",
+          "topic": "Terraform",
+          "url": "https://github.com/bregman-arie/devops-resources/blob/master/resources/terraform.md"
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "Dasar cloud dan hak akses",
+      "module": "Cloud dan operasional",
+      "summary": "Tanggung jawab bersama, IAM, dan memilih layanan terkelola",
+      "minutes": 19,
+      "sections": [
+        {
+          "heading": "Tanggung jawab bersama",
+          "body": "Penyedia cloud mengamankan gedung, perangkat keras, dan layanan dasarnya. Anda mengamankan apa yang Anda taruh di atasnya: data, hak akses, dan konfigurasi.\n\nBatasnya bergeser menurut layanan. Pada mesin virtual, Anda yang memperbarui sistem operasinya. Pada basis data terkelola, penyedia yang melakukannya, tetapi siapa yang boleh mengaksesnya tetap urusan Anda."
+        },
+        {
+          "heading": "Hak akses secukupnya",
+          "body": "IAM mengatur siapa boleh melakukan apa terhadap sumber daya mana. Mulai dari tanpa akses, lalu tambahkan yang benar-benar dibutuhkan.\n\nContoh ini hanya mengizinkan membaca isi satu bucket. Hindari `\"Action\": \"*\"`, dan pakai role dengan kredensial sementara daripada access key yang berlaku selamanya.",
+          "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": \"s3:GetObject\",\n    \"Resource\": \"arn:aws:s3:::toko-laporan-bulanan/*\"\n  }]\n}"
+        },
+        {
+          "heading": "Mulai dari layanan terkelola",
+          "body": "Mengoperasikan klaster Kubernetes sendiri butuh waktu besar. EKS, AKS, dan GKE mengurus bagian pengendalinya untuk Anda. Tim kecil biasanya lebih untung memakai layanan terkelola dan memusatkan tenaga pada aplikasinya.\n\nPasang juga peringatan anggaran sejak hari pertama, karena sumber daya yang lupa dimatikan tetap ditagih."
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Kejutan tagihan biasanya datang dari hal yang tidak terlihat: disk dan IP yang tertinggal setelah server dihapus, lalu lintas keluar, NAT gateway, dan log yang disimpan selamanya.\n\nPada hari pertama di akun baru: aktifkan MFA untuk akun utama lalu berhenti memakainya, buat peringatan anggaran, dan aktifkan catatan audit."
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Buka kalkulator harga penyedia cloud pilihan Anda. Hitung biaya bulanan untuk satu server kecil, disk 20 GB, dan 100 GB lalu lintas keluar. Bandingkan dengan VPS lokal, lalu tulis kapan masing-masing masuk akal."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Aplikasi berjalan di mesin virtual cloud. Siapa yang memperbarui sistem operasinya?",
+          "options": [
+            "Penyedia cloud",
+            "Anda",
+            "Tidak perlu diperbarui",
+            "Pembuat aplikasi browser"
+          ],
+          "answer": 1,
+          "explanation": "Pada mesin virtual, penyedia mengurus perangkat keras dan hypervisor. Sistem operasi ke atas adalah tanggung jawab Anda."
+        },
+        {
+          "prompt": "Aplikasi hanya perlu membaca file dari satu bucket. Izin mana yang tepat?",
+          "options": [
+            "Semua aksi pada semua sumber daya",
+            "Semua aksi pada bucket itu",
+            "Membaca objek di bucket itu saja",
+            "Akses administrator sementara"
+          ],
+          "answer": 2,
+          "explanation": "Berikan izin sesempit kebutuhan. Bila aplikasinya dibobol, kerusakan yang bisa terjadi ikut terbatas."
+        },
+        {
+          "prompt": "Mengapa role dengan kredensial sementara lebih baik daripada access key tetap?",
+          "options": [
+            "Lebih murah",
+            "Bisa dibagikan ke semua orang",
+            "Tidak perlu IAM",
+            "Bila bocor, masa berlakunya terbatas"
+          ],
+          "answer": 3,
+          "explanation": "Access key tetap berlaku sampai dicabut, sedangkan kredensial sementara kedaluwarsa sendiri."
+        }
+      ],
+      "sources": [
+        {
+          "name": "WA Cyber Security Unit",
+          "topic": "DevSecOps Induction: Cloud Platform Essentials",
+          "url": "https://soc.cyber.wa.gov.au/training/devsecops-induction/"
+        },
+        {
+          "name": "Linux Foundation",
+          "topic": "Introduction to DevOps and Site Reliability Engineering (LFS162)",
+          "url": "https://training.linuxfoundation.org/training/introduction-to-devops-and-site-reliability-engineering-lfs162/"
+        },
+        {
+          "name": "roadmap.sh",
+          "topic": "Cloud Security, Identity Basics",
+          "url": "https://roadmap.sh/devsecops"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "title": "Kubernetes tanpa bingung istilah",
+      "module": "Cloud dan operasional",
+      "summary": "Pod, Deployment, dan Service serta cara mencari penyebab error",
+      "minutes": 23,
+      "sections": [
+        {
+          "heading": "Menyatakan keadaan yang diinginkan",
+          "body": "Di Kubernetes Anda tidak memerintahkan \"jalankan container ini\". Anda menyatakan \"harus ada tiga salinan\", dan Kubernetes terus menjaga agar kenyataannya sama. Kalau satu salinan mati, ia membuat penggantinya."
+        },
+        {
+          "heading": "Tiga objek dasar",
+          "body": "Pod adalah unit terkecil, berisi satu atau beberapa container. Deployment menjaga jumlah Pod dan mengatur pembaruan versi. Service memberi alamat tetap, karena alamat IP Pod berubah setiap kali dibuat ulang.",
+          "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: toko-api\nspec:\n  replicas: 3\n  selector:\n    matchLabels: { app: toko-api }\n  template:\n    metadata:\n      labels: { app: toko-api }\n    spec:\n      containers:\n        - name: api\n          image: toko-api:1.4\n          ports:\n            - containerPort: 8080"
+        },
+        {
+          "heading": "Mencari penyebab error",
+          "body": "Mulai dari status Pod, lalu kejadian, lalu log. `CrashLoopBackOff` berarti container terus mati setelah dijalankan, jadi lihat log percobaan sebelumnya. `ImagePullBackOff` berarti image tidak bisa diunduh, biasanya karena salah nama atau tidak punya akses.",
+          "code": "kubectl get pods\nkubectl describe pod toko-api-7d9f\nkubectl logs toko-api-7d9f --previous\nkubectl rollout undo deployment/toko-api"
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Pertanyaan pertama bukan bagaimana memakai Kubernetes, melainkan apakah perlu. Untuk satu aplikasi dan satu tim kecil, satu server sering cukup.\n\nBila memang perlu, tiga hal ini wajib ada sebelum produksi: `requests` dan batas memori, readiness probe, dan lebih dari satu replika. Tanpa `requests`, penjadwal menempatkan Pod tanpa tahu kebutuhannya."
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Praktik 5 membuat klaster di laptop. Setelah klasternya ada, hapus satu Pod dan perhatikan penggantinya muncul. Deployment menjaga jumlahnya, bukan Pod tertentu.",
+          "code": "kubectl -n toko-produksi get pods --watch\n\n# di terminal lain\nkubectl -n toko-produksi delete pod <nama salah satu pod>"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Mengapa aplikasi lain sebaiknya menghubungi Service, bukan IP Pod?",
+          "options": [
+            "Service lebih murah",
+            "IP Pod berubah saat Pod dibuat ulang",
+            "Pod tidak punya alamat IP",
+            "Service menyimpan data"
+          ],
+          "answer": 1,
+          "explanation": "Pod bisa diganti kapan saja dan mendapat IP baru. Service memberi alamat yang tetap."
+        },
+        {
+          "prompt": "Pod berstatus CrashLoopBackOff. Perintah mana yang paling membantu?",
+          "options": [
+            "kubectl get nodes",
+            "docker pull",
+            "kubectl scale --replicas=10",
+            "kubectl logs <pod> --previous"
+          ],
+          "answer": 3,
+          "explanation": "Container mati berulang kali. Opsi --previous menampilkan log dari container yang mati sebelumnya."
+        },
+        {
+          "prompt": "Deployment diatur replicas: 3 dan satu Pod dihapus. Apa yang terjadi?",
+          "options": [
+            "Tersisa dua Pod sampai deploy berikutnya",
+            "Seluruh Deployment berhenti",
+            "Kubernetes membuat Pod pengganti",
+            "Service ikut terhapus"
+          ],
+          "answer": 2,
+          "explanation": "Deployment terus membandingkan keadaan nyata dengan yang diinginkan, lalu menutup selisihnya."
+        }
+      ],
+      "sources": [
+        {
+          "name": "KodeKloud",
+          "topic": "Kubernetes for the Absolute Beginners",
+          "url": "https://kodekloud.com/courses/kubernetes-for-the-absolute-beginners-hands-on/"
+        },
+        {
+          "name": "Linux Foundation",
+          "topic": "Introduction to Kubernetes",
+          "url": "https://training.linuxfoundation.org/training/introduction-to-kubernetes/"
+        },
+        {
+          "name": "devops-resources",
+          "topic": "Kubernetes",
+          "url": "https://github.com/bregman-arie/devops-resources/blob/master/resources/kubernetes.md"
+        }
+      ]
+    },
+    {
+      "id": "praktik-kubernetes",
+      "title": "Praktik 5: toko-api di Kubernetes",
+      "module": "Cloud dan operasional",
+      "summary": "Klaster di laptop, dua lingkungan, dan rilis tanpa satu pun permintaan gagal",
+      "minutes": 90,
+      "sections": [
+        {
+          "heading": "Tujuan",
+          "body": "Anda memindahkan `toko-api` ke klaster dengan lingkungan staging dan produksi. Ukurannya jelas: versi baru dirilis saat aplikasi sedang dibebani, dan tidak ada permintaan yang gagal."
+        },
+        {
+          "heading": "Buat klaster",
+          "body": "`kind` menjalankan Kubernetes di dalam container. Pasang `kind` dan `kubectl`, lalu matikan stack Compose dengan `make down` agar memori lega.\n\nVersi node dikunci dengan digest, supaya klaster semua orang di tim sama.",
+          "files": [
+            "k8s/kind.yaml"
+          ],
+          "code": "mkdir -p k8s/base k8s/overlays/{staging,produksi} k8s/argocd\nkind create cluster --config k8s/kind.yaml\nkubectl get nodes"
+        },
+        {
+          "heading": "Manifest dasar",
+          "body": "Ini file terpanjang di proyek. Bacalah sambil mencari jawaban atas pertanyaan berikut:",
+          "files": [
+            "k8s/base/kustomization.yaml",
+            "k8s/base/api.yaml"
+          ],
+          "list": [
+            "Mengapa ada `preStop` tidur 5 detik? Service butuh waktu untuk berhenti mengirim lalu lintas ke Pod yang akan mati",
+            "Mengapa memori diberi `limits`, tetapi CPU tidak? Kehabisan memori merusak node, sedangkan batas CPU membuat aplikasi tersendat walaupun node sedang longgar",
+            "Mengapa migrasi ada di `initContainers`? Agar versi baru tidak melayani sebelum skemanya siap. Kunci di `migrate.js` membuat replika bergantian"
+          ]
+        },
+        {
+          "heading": "Basis data dan jaringan",
+          "body": "Basis data di dalam klaster cukup untuk latihan. Untuk produksi, pakai layanan terkelola kecuali Anda punya orang yang siap mengurusnya.\n\nNetworkPolicy membuat Postgres hanya bisa dihubungi oleh Pod `toko-api`.",
+          "files": [
+            "k8s/base/db.yaml",
+            "k8s/base/jaringan.yaml"
+          ]
+        },
+        {
+          "heading": "Staging dan produksi",
+          "body": "Yang berbeda hanya jumlah replika, versi, dan cara diakses. Buat juga `namespace.yaml` di folder staging dengan nama `toko-staging`.",
+          "files": [
+            "k8s/overlays/staging/kustomization.yaml",
+            "k8s/overlays/produksi/namespace.yaml",
+            "k8s/overlays/produksi/kustomization.yaml"
+          ],
+          "code": "kubectl kustomize k8s/overlays/produksi | less   # lihat hasilnya dulu"
+        },
+        {
+          "heading": "Deploy",
+          "body": "Secret dibuat langsung di klaster dan tidak pernah masuk Git. Tiap lingkungan mendapat kata sandi sendiri.",
+          "code": "kind load docker-image toko-api:1.0.0 toko-api:1.0.1 --name toko\n\nfor env in staging produksi; do\n  kubectl apply -f k8s/overlays/$env/namespace.yaml\n  kubectl -n toko-$env create secret generic toko-db \\\n    --from-literal=password=\"$(openssl rand -hex 16)\"\n  kubectl apply -k k8s/overlays/$env\n  kubectl -n toko-$env rollout status deploy/toko-api\ndone\n\n./scripts/smoke.sh http://localhost:8081",
+          "output": "deployment \"toko-api\" successfully rolled out\nOK: http://localhost:8081 siap, 3 produk"
+        },
+        {
+          "heading": "Rilis di bawah beban",
+          "body": "Jalankan k6 di satu terminal, lalu ganti versi di terminal lain saat beban sedang berjalan. Di uji coba proyek ini, 2.580 permintaan terkirim selama rilis dan tidak ada yang gagal.\n\nUlangi setelah menghapus blok `lifecycle` dari `api.yaml`, dan bandingkan hasilnya.",
+          "files": [
+            "k6/beban.js"
+          ],
+          "code": "docker run --rm --network host -v \"$PWD/k6:/k6:ro\" \\\n  -e URL=http://localhost:8081 grafana/k6:2.4.0 run /k6/beban.js\n\n# di terminal lain, setelah sekitar 10 detik\nkubectl -n toko-produksi set image deploy/toko-api \\\n  api=toko-api:1.0.1 migrasi=toko-api:1.0.1\nkubectl -n toko-produksi rollout status deploy/toko-api",
+          "output": "✓ 'p(95)<300' p(95)=10.4ms\nhttp_req_failed: 0.00%  0 out of 2580"
+        },
+        {
+          "heading": "Buktikan pengamanannya bekerja",
+          "body": "Pengaman yang tidak pernah diuji sering ternyata tidak aktif. Perintah pertama meminta hak penuh dan harus ditolak klaster.",
+          "code": "kubectl -n toko-staging run nakal --image=postgres:18-alpine --privileged",
+          "output": "Error from server (Forbidden): pods \"nakal\" is forbidden:\nviolates PodSecurity \"restricted:latest\": privileged ..."
+        },
+        {
+          "heading": "Kalau macet",
+          "body": "Mulai selalu dari tiga perintah ini, sebelum menebak apa pun.",
+          "code": "kubectl -n toko-produksi get pods\nkubectl -n toko-produksi describe pod <nama>      # baca bagian Events\nkubectl -n toko-produksi logs <nama> -c migrasi   # log initContainer",
+          "list": [
+            "`ErrImagePull`: image belum dimuat dengan `kind load`, atau tag-nya salah ketik",
+            "`CreateContainerConfigError`: Secret `toko-db` belum dibuat di namespace itu",
+            "Perintah `docker run --network host` di macOS perlu host networking diaktifkan di Docker Desktop"
+          ]
+        },
+        {
+          "heading": "Selesai bila",
+          "body": "Simpan perubahan ke Git, karena praktik berikutnya membacanya dari sana.",
+          "list": [
+            "Rilis 1.0.0 ke 1.0.1 di bawah beban menghasilkan 0 kegagalan",
+            "Pod dengan hak berlebih ditolak",
+            "Anda bisa menjelaskan fungsi setiap blok di `api.yaml`"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Saat rilis, sebagian kecil permintaan gagal walaupun ada tiga replika. Apa yang paling mungkin kurang?",
+          "options": [
+            "Lebih banyak node",
+            "NetworkPolicy",
+            "Penutupan yang rapi: preStop dan penanganan SIGTERM",
+            "Limit CPU"
+          ],
+          "answer": 2,
+          "explanation": "Pod lama dimatikan saat Service masih mengirim lalu lintas kepadanya. Jeda sebelum mati memberi waktu daftar tujuannya diperbarui."
+        },
+        {
+          "prompt": "Pod berstatus CreateContainerConfigError. Apa yang diperiksa lebih dulu?",
+          "options": [
+            "Apakah Secret atau ConfigMap yang dirujuk ada di namespace itu",
+            "Apakah DNS bekerja",
+            "Apakah node kehabisan memori",
+            "Apakah image-nya terlalu besar"
+          ],
+          "answer": 0,
+          "explanation": "Container belum sempat dibuat karena konfigurasinya tidak bisa disusun, biasanya karena Secret yang dirujuk tidak ada."
+        },
+        {
+          "prompt": "Mengapa basis data produksi sebaiknya tidak dijalankan sendiri di klaster oleh tim kecil?",
+          "options": [
+            "Postgres tidak bisa berjalan di container",
+            "Lebih lambat",
+            "Kubernetes melarangnya",
+            "Backup, pembaruan, dan failover menjadi tanggungan tim"
+          ],
+          "answer": 3,
+          "explanation": "Bisa dilakukan, tetapi butuh keahlian dan waktu terus-menerus. Layanan terkelola mengambil alih beban itu."
+        }
+      ],
+      "sources": [
+        {
+          "name": "KodeKloud",
+          "topic": "Kubernetes for the Absolute Beginners",
+          "url": "https://kodekloud.com/courses/kubernetes-for-the-absolute-beginners-hands-on/"
+        },
+        {
+          "name": "WA Cyber Security Unit",
+          "topic": "DevSecOps Induction: Kubectl dan Kustomize",
+          "url": "https://soc.cyber.wa.gov.au/training/devsecops-induction/"
+        }
+      ]
+    },
+    {
+      "id": "gitops",
+      "title": "GitOps dengan Kustomize dan Argo CD",
+      "module": "Cloud dan operasional",
+      "summary": "Git sebagai satu-satunya acuan isi klaster",
+      "minutes": 19,
+      "sections": [
+        {
+          "heading": "Git menentukan isi klaster",
+          "body": "Pada GitOps, keadaan yang diinginkan disimpan di Git. Sebuah agen di dalam klaster menarik isi Git dan menyamakan klaster dengannya. Tidak ada orang yang menjalankan `kubectl apply` ke produksi dari laptop.\n\nHasilnya, setiap perubahan punya penulis, peninjau, dan catatan waktu. Membatalkan rilis cukup dengan `git revert`."
+        },
+        {
+          "heading": "Satu dasar, beberapa lingkungan",
+          "body": "Kustomize menyimpan manifest dasar satu kali, lalu menambahkan perbedaan tiap lingkungan sebagai overlay. Tidak perlu menyalin seluruh file untuk staging dan produksi.",
+          "code": "# overlays/produksi/kustomization.yaml\nnamespace: toko-produksi\nresources:\n  - ../../base\nreplicas:\n  - name: toko-api\n    count: 5\nimages:\n  - name: toko-api\n    newTag: \"1.4\""
+        },
+        {
+          "heading": "Argo CD",
+          "body": "Argo CD membandingkan Git dengan klaster terus-menerus. Dengan `selfHeal`, perubahan manual di klaster dikembalikan ke isi Git. Dengan `prune`, objek yang dihapus dari Git ikut dihapus dari klaster, jadi aktifkan dengan sadar.",
+          "code": "apiVersion: argoproj.io/v1alpha1\nkind: Application\nmetadata:\n  name: toko\n  namespace: argocd\nspec:\n  project: default\n  source:\n    repoURL: https://git.toko.example/infra.git\n    targetRevision: main\n    path: overlays/produksi\n  destination:\n    server: https://kubernetes.default.svc\n    namespace: toko-produksi\n  syncPolicy:\n    automated: { prune: true, selfHeal: true }"
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Pisahkan repositori kode dan repositori manifest begitu tim lebih dari beberapa orang. Bila digabung, commit yang mengubah versi image bisa memicu pipeline membangun image lagi.\n\n`prune` menghapus objek yang hilang dari Git, termasuk yang tidak sengaja terhapus. Lindungi volume dan namespace penting dengan anotasi `argocd.argoproj.io/sync-options: Prune=false`."
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Lihat selisih antara Git dan klaster tanpa Argo CD. Inilah yang dihitung agen GitOps terus-menerus.",
+          "code": "kubectl diff -k k8s/overlays/produksi"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "selfHeal aktif dan seseorang mengubah jumlah replika langsung lewat kubectl. Apa yang terjadi?",
+          "options": [
+            "Git ikut berubah",
+            "Argo CD mengembalikannya sesuai Git",
+            "Klaster berhenti",
+            "Tidak terjadi apa-apa selamanya"
+          ],
+          "answer": 1,
+          "explanation": "Git adalah acuannya. Untuk mengubah jumlah replika, ubah di Git."
+        },
+        {
+          "prompt": "Rilis terakhir bermasalah. Cara membatalkannya dalam GitOps?",
+          "options": [
+            "Mengedit Pod satu per satu",
+            "Menghapus klaster",
+            "Mematikan Argo CD",
+            "git revert pada perubahan itu"
+          ],
+          "answer": 3,
+          "explanation": "Setelah Git kembali ke keadaan sebelumnya, agen menyamakan klaster dengannya."
+        },
+        {
+          "prompt": "Apa kegunaan overlay di Kustomize?",
+          "options": [
+            "Menyimpan perbedaan tiap lingkungan tanpa menyalin semua manifest",
+            "Mengenkripsi manifest",
+            "Mempercepat jaringan",
+            "Mengganti Dockerfile"
+          ],
+          "answer": 0,
+          "explanation": "Manifest dasar ditulis sekali, dan overlay hanya memuat bedanya."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Linux Foundation",
+          "topic": "DevOps and Workflow Management with Argo (LFS256)",
+          "url": "https://training.linuxfoundation.org/training/devops-and-workflow-management-with-argo-lfs256/"
+        },
+        {
+          "name": "WA Cyber Security Unit",
+          "topic": "DevSecOps Induction: Kubectl dan Kustomize",
+          "url": "https://soc.cyber.wa.gov.au/training/devsecops-induction/"
+        },
+        {
+          "name": "roadmap.sh",
+          "topic": "GitOps",
+          "url": "https://roadmap.sh/devops"
+        }
+      ]
+    },
+    {
+      "id": "praktik-gitops",
+      "title": "Praktik 6: rilis lewat Git dengan Argo CD",
+      "module": "Cloud dan operasional",
+      "summary": "Merge berarti rilis, revert berarti rollback",
+      "minutes": 60,
+      "sections": [
+        {
+          "heading": "Tujuan",
+          "body": "Setelah praktik ini, tidak ada lagi yang menjalankan `kubectl apply` ke produksi. Klaster membaca keadaan yang diinginkan dari repositori Anda."
+        },
+        {
+          "heading": "Buat image bisa diambil klaster",
+          "body": "Sampai sekarang image dimuat manual. Mulai sekarang klaster mengambilnya dari registry.\n\nDi halaman paket `toko-api` pada GitHub, ubah visibilitasnya menjadi publik, atau buat `imagePullSecrets` bila harus privat. Lalu arahkan overlay produksi ke image hasil Praktik 3 dan dorong ke `main`.",
+          "code": "# k8s/overlays/produksi/kustomization.yaml\nimages:\n  - name: toko-api\n    newName: ghcr.io/USER/toko-api\n    newTag: sha-<commit dari Praktik 3>"
+        },
+        {
+          "heading": "Pasang Argo CD",
+          "body": "Versinya dikunci. Memakai alamat `stable` berarti hasil pemasangan bisa berbeda setiap minggu.\n\nBila ada Pod yang lama berstatus `ErrImagePull`, tunggu. Kubernetes mencoba lagi sendiri.",
+          "code": "kubectl create namespace argocd\nkubectl apply -n argocd --server-side --force-conflicts -f \\\n  https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml\nkubectl -n argocd wait --for=condition=Available deploy --all --timeout=300s\n\nkubectl -n argocd get secret argocd-initial-admin-secret \\\n  -o jsonpath='{.data.password}' | base64 -d; echo\nkubectl -n argocd port-forward svc/argocd-server 8443:443"
+        },
+        {
+          "heading": "Daftarkan aplikasinya",
+          "body": "Buka https://localhost:8443, masuk sebagai `admin`, dan lihat aplikasi berubah menjadi Synced dan Healthy. Browser memperingatkan soal sertifikat karena Argo CD membuatnya sendiri.\n\nRepositori privat perlu didaftarkan dulu di Settings, Repositories.",
+          "files": [
+            "k8s/argocd/toko-produksi.yaml"
+          ],
+          "code": "kubectl apply -f k8s/argocd/toko-produksi.yaml\nkubectl -n argocd get app toko-produksi"
+        },
+        {
+          "heading": "Coba curang",
+          "body": "Ubah jumlah replika langsung di klaster. Dalam beberapa detik Argo CD mengembalikannya menjadi tiga.\n\nPerbaikan darurat pun harus lewat Git. Bila tidak, perubahan Anda hilang tanpa pemberitahuan.",
+          "code": "kubectl -n toko-produksi scale deploy/toko-api --replicas=1\nkubectl -n toko-produksi get deploy toko-api --watch"
+        },
+        {
+          "heading": "Rilis dan rollback",
+          "body": "Argo CD memeriksa Git setiap beberapa menit. Tekan Refresh di UI bila tidak mau menunggu.\n\nBandingkan dengan Praktik 4: siapa yang merilis, kapan, dan siapa yang menyetujui kini tercatat di riwayat Git.",
+          "code": "git switch -c rilis\n# ubah newTag ke image terbaru\ngit commit -am \"Rilis: perbaiki pesan error pesanan\"\ngit push -u origin rilis     # buka PR, tinjau, lalu merge\n\n# rollback\ngit switch main && git pull\ngit revert --no-edit HEAD    # merge commit perlu tambahan -m 1\ngit push                     # atau lewat PR bila main dilindungi"
+        },
+        {
+          "heading": "Latihan merusak",
+          "body": "Rilis tag yang tidak ada, misalnya `sha-salah`. Aplikasi menjadi Degraded, tetapi pengguna tidak merasakan apa pun, karena `maxUnavailable: 0` menahan Pod lama sampai Pod baru siap.\n\nKembalikan dengan `git revert`, bukan dengan `kubectl`."
+        },
+        {
+          "heading": "Selesai bila",
+          "body": "Secret `toko-db` masih dibuat dengan tangan. Itu utang yang disengaja. Untuk tim sungguhan, lanjutkan dengan External Secrets Operator atau SOPS.",
+          "list": [
+            "Merge ke `main` mengubah klaster tanpa perintah manual",
+            "Perubahan manual di klaster dikembalikan otomatis",
+            "Rollback dilakukan lewat `git revert`"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Produksi bermasalah dan rekan Anda memperbaikinya dengan kubectl edit. Lima menit kemudian masalahnya kembali. Mengapa?",
+          "options": [
+            "Argo CD mengembalikan klaster sesuai isi Git",
+            "Pod kehabisan memori",
+            "kubectl edit hanya berlaku lima menit",
+            "Klaster di-restart"
+          ],
+          "answer": 0,
+          "explanation": "Dengan selfHeal, Git selalu menang. Perbaikannya harus di-commit."
+        },
+        {
+          "prompt": "Tag image yang dirilis salah ketik, tetapi pengguna tidak terganggu. Apa yang melindungi mereka?",
+          "options": [
+            "NetworkPolicy",
+            "Secret",
+            "prune: true",
+            "maxUnavailable: 0 dan readiness probe"
+          ],
+          "answer": 3,
+          "explanation": "Pod lama baru dimatikan setelah Pod baru siap. Pod dengan image yang tidak ada tidak pernah siap."
+        },
+        {
+          "prompt": "Apa manfaat GitOps saat audit?",
+          "options": [
+            "Klaster lebih cepat",
+            "Setiap perubahan produksi punya penulis, peninjau, dan waktu di Git",
+            "Tidak perlu lagi backup",
+            "Image otomatis aman"
+          ],
+          "answer": 1,
+          "explanation": "Riwayat Git menjadi catatan perubahan produksi, tanpa perlu mengumpulkan bukti terpisah."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Linux Foundation",
+          "topic": "DevOps and Workflow Management with Argo (LFS256)",
+          "url": "https://training.linuxfoundation.org/training/devops-and-workflow-management-with-argo-lfs256/"
+        },
+        {
+          "name": "roadmap.sh",
+          "topic": "GitOps",
+          "url": "https://roadmap.sh/devops"
+        }
       ]
     },
     {
       "id": "monitoring",
       "title": "Memantau dan menangani insiden",
+      "module": "Cloud dan operasional",
       "summary": "Metrik, log, trace, serta alert yang memang perlu ditindak",
-      "minutes": 11,
+      "minutes": 21,
       "sections": [
-        { "heading": "Metrik, log, dan trace", "body": "Metrik adalah angka dari waktu ke waktu dan menjawab \"apakah ada masalah\". Trace mengikuti satu permintaan melewati banyak layanan dan menjawab \"di mana masalahnya\". Log mencatat kejadian rinci dan menjawab \"mengapa\"." },
-        { "heading": "Empat sinyal utama", "body": "Untuk layanan yang dipakai pengguna, mulai dari empat sinyal: latensi, jumlah permintaan, tingkat error, dan kejenuhan sumber daya.\n\nUntuk latensi, lihat persentil, bukan rata-rata. Rata-rata 200 ms bisa menyembunyikan 1% pengguna yang menunggu 5 detik.", "code": "# persentase permintaan yang gagal, 5 menit terakhir (PromQL)\nsum(rate(http_requests_total{status=~\"5..\"}[5m]))\n  / sum(rate(http_requests_total[5m])) * 100" },
-        { "heading": "Alert dan postmortem", "body": "Alert yang baik menandakan pengguna terdampak dan ada tindakan yang bisa dilakukan. Alert yang selalu diabaikan sebaiknya dihapus.\n\nSetelah insiden, tulis postmortem tanpa mencari siapa yang salah. Fokusnya pada urutan kejadian, penyebab, dan perbaikan agar tidak terulang." }
+        {
+          "heading": "Metrik, log, dan trace",
+          "body": "Metrik adalah angka dari waktu ke waktu dan menjawab \"apakah ada masalah\". Trace mengikuti satu permintaan melewati banyak layanan dan menjawab \"di mana masalahnya\". Log mencatat kejadian rinci dan menjawab \"mengapa\"."
+        },
+        {
+          "heading": "Empat sinyal utama",
+          "body": "Untuk layanan yang dipakai pengguna, mulai dari empat sinyal: latensi, jumlah permintaan, tingkat error, dan kejenuhan sumber daya.\n\nUntuk latensi, lihat persentil, bukan rata-rata. Rata-rata 200 ms bisa menyembunyikan 1% pengguna yang menunggu 5 detik.",
+          "code": "# persentase permintaan yang gagal, 5 menit terakhir (PromQL)\nsum(rate(http_requests_total{status=~\"5..\"}[5m]))\n  / sum(rate(http_requests_total[5m])) * 100"
+        },
+        {
+          "heading": "Alert dan postmortem",
+          "body": "Alert yang baik menandakan pengguna terdampak dan ada tindakan yang bisa dilakukan. Alert yang selalu diabaikan sebaiknya dihapus.\n\nSetelah insiden, tulis postmortem tanpa mencari siapa yang salah. Fokusnya pada urutan kejadian, penyebab, dan perbaikan agar tidak terulang."
+        },
+        {
+          "heading": "SLO dan error budget",
+          "body": "SLO adalah target keandalan yang disepakati, misalnya 99,9% permintaan berhasil dalam 30 hari. Sisanya, 0,1%, adalah error budget.\n\nSelama masih ada sisa, tim bebas merilis fitur. Bila habis, prioritas pindah ke kestabilan. Perdebatan antara cepat dan stabil jadi punya angka."
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Sebelum menambah alert, tanyakan: apa yang akan dilakukan orang yang menerimanya jam tiga pagi? Bila jawabannya menunggu sampai besok, itu tiket, bukan alert.\n\nPantau juga dari luar jaringan Anda. Prometheus yang berada di server yang sama ikut mati bersama aplikasinya, dan tidak ada yang memberi tahu."
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Hitung error budget. Dengan target 99,9% selama 30 hari, aplikasi boleh gagal sekitar 43 menit. Hitung untuk 99,5% dan 99,99%, lalu putuskan mana yang sanggup dijaga satu orang.",
+          "code": "python3 -c \"print(30*24*60 * (1 - 0.999))\"",
+          "output": "43.2"
+        }
       ],
       "quiz": [
-        { "prompt": "Permintaan melewati enam layanan dan terasa lambat. Data mana yang menunjukkan layanan penyebabnya?", "options": ["Log satu server", "Tagihan cloud", "Trace", "Rata-rata CPU"], "answer": 2, "explanation": "Trace mencatat berapa lama permintaan berada di tiap layanan." },
-        { "prompt": "Mengapa latensi p99 lebih berguna daripada rata-rata?", "options": ["Lebih mudah dihitung", "Menunjukkan pengalaman pengguna yang paling lambat", "Nilainya selalu lebih kecil", "Tidak terpengaruh jumlah pengguna"], "answer": 1, "explanation": "p99 berarti 99% permintaan selesai dalam waktu itu atau kurang, sehingga kasus lambat tidak tersembunyi." },
-        { "prompt": "Apa fokus postmortem yang baik?", "options": ["Menentukan siapa yang bersalah", "Menghapus alert", "Membandingkan tim", "Mencari penyebab dan mencegah terulang"], "answer": 3, "explanation": "Jika orang takut disalahkan, informasi penting tidak akan muncul dan perbaikannya meleset." }
+        {
+          "prompt": "Permintaan melewati enam layanan dan terasa lambat. Data mana yang menunjukkan layanan penyebabnya?",
+          "options": [
+            "Log satu server",
+            "Tagihan cloud",
+            "Trace",
+            "Rata-rata CPU"
+          ],
+          "answer": 2,
+          "explanation": "Trace mencatat berapa lama permintaan berada di tiap layanan."
+        },
+        {
+          "prompt": "Mengapa latensi p99 lebih berguna daripada rata-rata?",
+          "options": [
+            "Lebih mudah dihitung",
+            "Menunjukkan pengalaman pengguna yang paling lambat",
+            "Nilainya selalu lebih kecil",
+            "Tidak terpengaruh jumlah pengguna"
+          ],
+          "answer": 1,
+          "explanation": "p99 berarti 99% permintaan selesai dalam waktu itu atau kurang, sehingga kasus lambat tidak tersembunyi."
+        },
+        {
+          "prompt": "Apa fokus postmortem yang baik?",
+          "options": [
+            "Menentukan siapa yang bersalah",
+            "Menghapus alert",
+            "Membandingkan tim",
+            "Mencari penyebab dan mencegah terulang"
+          ],
+          "answer": 3,
+          "explanation": "Jika orang takut disalahkan, informasi penting tidak akan muncul dan perbaikannya meleset."
+        }
+      ],
+      "sources": [
+        {
+          "name": "KodeKloud",
+          "topic": "Prometheus Certified Associate",
+          "url": "https://kodekloud.com/courses/prometheus-certified-associate-pca/"
+        },
+        {
+          "name": "devops-resources",
+          "topic": "Prometheus",
+          "url": "https://github.com/bregman-arie/devops-resources/blob/master/resources/prometheus.md"
+        },
+        {
+          "name": "roadmap.sh",
+          "topic": "Observability",
+          "url": "https://roadmap.sh/devops"
+        }
+      ]
+    },
+    {
+      "id": "praktik-monitoring",
+      "title": "Praktik 7: pemantauan dan alert",
+      "module": "Cloud dan operasional",
+      "summary": "Dashboard, alert yang bisa ditindak, dan insiden pertama yang Anda tangani sendiri",
+      "minutes": 75,
+      "sections": [
+        {
+          "heading": "Tujuan",
+          "body": "Anda harus tahu ada masalah sebelum pengguna memberi tahu. Di akhir praktik ini, Anda memicu gangguan sungguhan, menunggu alert menyala, lalu mencari penyebabnya memakai runbook.\n\nPraktik ini memakai Compose agar ringan. Metrik, alert, dan kuerinya sama saja bila nanti dipasang di klaster."
+        },
+        {
+          "heading": "Kumpulkan metrik",
+          "body": "Aplikasi sudah menyediakan `/metrics` sejak Praktik 1. Prometheus mengambilnya tiap lima detik.\n\nTambahkan `GRAFANA_PASSWORD` ke `.env`. Prometheus dan Grafana hanya dibuka ke laptop Anda, karena Prometheus tidak punya login bawaan.",
+          "files": [
+            "compose.monitoring.yaml",
+            "monitoring/prometheus.yml"
+          ],
+          "code": "mkdir -p monitoring/grafana/{dashboards,provisioning/{datasources,dashboards}}\necho \"GRAFANA_PASSWORD=$(openssl rand -hex 12)\" >> .env"
+        },
+        {
+          "heading": "Alert yang layak membangunkan orang",
+          "body": "Ketiganya mengukur apa yang dirasakan pengguna: tidak bisa diakses, gagal, atau lambat. Tidak ada alert untuk CPU tinggi, karena CPU 90% dengan pengguna yang puas bukan insiden.\n\n`for` mencegah alert menyala karena gangguan sesaat. Setiap alert menunjuk ke runbook.",
+          "files": [
+            "monitoring/alerts.yml"
+          ]
+        },
+        {
+          "heading": "Dashboard sebagai kode",
+          "body": "Dashboard yang dibuat dengan klik akan hilang bersama servernya. Simpan sebagai file. Cara tercepat membuatnya: susun di Grafana, lalu ekspor JSON-nya.",
+          "files": [
+            "monitoring/grafana/provisioning/datasources/prometheus.yml",
+            "monitoring/grafana/provisioning/dashboards/toko.yml",
+            "monitoring/grafana/dashboards/toko.json"
+          ]
+        },
+        {
+          "heading": "Nyalakan dan beri beban",
+          "body": "Buka Grafana di http://localhost:3001 sebagai `admin`, dan Prometheus di http://localhost:9091/alerts.\n\nCatat angka p95 saat sehat. Tanpa angka ini, Anda tidak akan tahu apa artinya lambat.",
+          "code": "docker compose -f compose.yaml -f compose.monitoring.yaml up -d --build\n\ndocker run --rm --network host -v \"$PWD/k6:/k6:ro\" \\\n  grafana/k6:2.4.0 run /k6/beban.js",
+          "output": "✓ 'p(95)<300' p(95)=13.43ms\n✓ 'rate<0.01' rate=0.00%"
+        },
+        {
+          "heading": "Tulis runbook",
+          "body": "Runbook dibaca oleh orang yang baru bangun tidur. Tulis perintah yang bisa disalin, bukan penjelasan.",
+          "files": [
+            "docs/runbook.md"
+          ]
+        },
+        {
+          "heading": "Insiden pertama",
+          "body": "Perintah kedua mengunci tabel `produk` selama 75 detik. Hal yang sama terjadi di dunia nyata saat seseorang menjalankan `ALTER TABLE` di jam sibuk.\n\nJangan langsung memperbaikinya. Tunggu alert menyala, lalu ikuti runbook dari bagian BanyakPermintaanGagal sampai Anda menemukan PID yang memblokir.",
+          "code": "# terminal 1: beban selama 2 menit\ndocker run --rm --network host -v \"$PWD/k6:/k6:ro\" \\\n  -e LAMA=120s grafana/k6:2.4.0 run /k6/beban.js\n\n# terminal 2: gangguannya\ndocker compose exec db psql -U toko -c \\\n  \"BEGIN; LOCK TABLE produk IN ACCESS EXCLUSIVE MODE; SELECT pg_sleep(75); COMMIT;\"",
+          "output": "BanyakPermintaanGagal   firing\nApiLambat               firing\n\n✗ 'p(95)<300' p(95)=3.01s\n✗ 'rate<0.01' rate=15.84%"
+        },
+        {
+          "heading": "Baca buktinya",
+          "body": "Perhatikan p95 berhenti di sekitar 3 detik. Itu `statement_timeout` dari Praktik 1. Tanpa batas itu, permintaan akan menggantung selama 75 detik.\n\nSelama kunci berlangsung, `/readyz` tetap sehat karena `SELECT 1` tidak menyentuh tabel `produk`. Pemeriksaan kesehatan saja tidak cukup. Metrik dari lalu lintas nyata yang menangkapnya."
+        },
+        {
+          "heading": "Selesai bila",
+          "body": "Tulis postmortem satu halaman untuk insiden tadi memakai templat ini. Isi kronologinya dari data Grafana, bukan dari ingatan.",
+          "files": [
+            "docs/postmortem.md"
+          ],
+          "code": "docker compose -f compose.yaml -f compose.monitoring.yaml down",
+          "list": [
+            "Alert menyala tanpa Anda memeriksa dashboard",
+            "Anda menemukan PID yang memblokir lewat runbook",
+            "Postmortem punya minimal satu tindak lanjut yang mencegah kejadian serupa"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Selama tabel terkunci, /readyz tetap 200 tetapi pengguna mendapat error. Pelajarannya?",
+          "options": [
+            "/readyz harus dihapus",
+            "Alert perlu mengukur lalu lintas nyata, bukan hanya health check",
+            "Prometheus terlalu lambat",
+            "Kunci tabel tidak berbahaya"
+          ],
+          "answer": 1,
+          "explanation": "Health check hanya menguji satu jalur sederhana. Persentase gagal dari permintaan nyata menunjukkan apa yang dialami pengguna."
+        },
+        {
+          "prompt": "Tim mendapat 60 alert per malam dan mulai mengabaikannya. Perbaikan yang tepat?",
+          "options": [
+            "Menambah orang jaga",
+            "Mengirim alert ke lebih banyak kanal",
+            "Menghapus alert yang tidak butuh tindakan manusia segera",
+            "Mematikan semua alert di malam hari"
+          ],
+          "answer": 2,
+          "explanation": "Alert yang tidak ditindak melatih orang untuk mengabaikan alert. Sisakan yang berdampak ke pengguna dan butuh tindakan."
+        },
+        {
+          "prompt": "Mengapa label metrik tidak boleh memuat path mentah seperti /pesanan/918273?",
+          "options": [
+            "Tiap nilai baru membuat deret data baru, sampai Prometheus kehabisan memori",
+            "Path terlalu panjang",
+            "Grafana tidak bisa menampilkannya",
+            "Melanggar format HTTP"
+          ],
+          "answer": 0,
+          "explanation": "Kombinasi label yang tak terbatas adalah penyebab umum Prometheus tumbang. Pakai pola rute, bukan nilai aslinya."
+        }
+      ],
+      "sources": [
+        {
+          "name": "KodeKloud",
+          "topic": "Prometheus Certified Associate",
+          "url": "https://kodekloud.com/courses/prometheus-certified-associate-pca/"
+        },
+        {
+          "name": "devops-resources",
+          "topic": "Prometheus",
+          "url": "https://github.com/bregman-arie/devops-resources/blob/master/resources/prometheus.md"
+        }
+      ]
+    },
+    {
+      "id": "threat-modeling",
+      "title": "DevSecOps dan threat modeling",
+      "module": "DevSecOps",
+      "summary": "Memasukkan keamanan sejak awal dan memikirkan serangan sebelum menulis kode",
+      "minutes": 20,
+      "sections": [
+        {
+          "heading": "Menggeser keamanan ke kiri",
+          "body": "Pada cara lama, tim keamanan memeriksa aplikasi menjelang rilis, saat perbaikan sudah mahal. DevSecOps memasang pemeriksaan di setiap tahap: sebelum commit, saat build, saat deploy, dan saat berjalan.\n\nTujuannya menurut panduan OWASP adalah menemukan masalah keamanan secepat mungkin."
+        },
+        {
+          "heading": "Empat istilah",
+          "body": "Weakness adalah cacat, misalnya kolom email tidak divalidasi. Vulnerability adalah cacat yang bisa dimanfaatkan, misalnya kolom itu bisa disisipi SQL. Attack surface adalah semua bagian yang bisa disentuh penyerang. Risk adalah dampak dikali kemungkinan.\n\nRumus terakhir membantu mengurutkan pekerjaan: perbaiki dulu yang dampaknya besar dan mudah terjadi."
+        },
+        {
+          "heading": "STRIDE",
+          "body": "Gambar aliran data aplikasi Anda, lalu ajukan enam pertanyaan STRIDE pada tiap bagiannya.",
+          "code": "S  Spoofing                 bisakah menyamar sebagai orang lain?\nT  Tampering                bisakah data diubah?\nR  Repudiation              bisakah pelaku menyangkal perbuatannya?\nI  Information disclosure   bisakah data bocor?\nD  Denial of service        bisakah layanan dilumpuhkan?\nE  Elevation of privilege   bisakah mendapat hak lebih tinggi?"
+        },
+        {
+          "heading": "Contoh singkat",
+          "body": "Fitur unggah foto profil: penyerang bisa mengunggah file raksasa sampai penyimpanan penuh (denial of service) atau file HTML berisi skrip (tampering). Persyaratannya menjadi jelas: batasi ukuran, periksa jenis file, dan sajikan dari domain terpisah.\n\nHasil sesi ini adalah diagram, daftar ancaman, dan persyaratan keamanan. Simpan di repositori dan perbarui saat desain berubah."
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Sesi yang berguna cukup satu jam, dengan orang yang menulis kode dan orang yang menjalankannya. Mulai dari data yang paling merugikan bila bocor, bukan dari daftar serangan.\n\nTulis juga risiko yang diterima dan siapa yang menerimanya. Tanpa catatan itu, tidak ada yang ingat bahwa hal tersebut pernah menjadi keputusan."
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Ambil fitur lupa kata sandi pada aplikasi yang Anda kenal. Temukan minimal satu ancaman untuk tiap huruf STRIDE. Petunjuk untuk memulai: apakah pesannya membocorkan email mana yang terdaftar?"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Apa beda weakness dan vulnerability?",
+          "options": [
+            "Tidak ada bedanya",
+            "Vulnerability adalah weakness yang bisa dimanfaatkan penyerang",
+            "Weakness selalu lebih berbahaya",
+            "Vulnerability hanya ada di jaringan"
+          ],
+          "answer": 1,
+          "explanation": "Weakness adalah cacatnya. Ia menjadi vulnerability bila ada cara untuk memanfaatkannya."
+        },
+        {
+          "prompt": "Pengguna bisa mengubah parameter URL dan melihat pesanan orang lain. Termasuk huruf STRIDE yang mana?",
+          "options": [
+            "Repudiation",
+            "Denial of service",
+            "Information disclosure",
+            "Spoofing"
+          ],
+          "answer": 2,
+          "explanation": "Data milik orang lain terbuka kepada yang tidak berhak."
+        },
+        {
+          "prompt": "Kapan threat modeling paling murah dilakukan?",
+          "options": [
+            "Saat desain, sebelum kode ditulis",
+            "Setelah insiden",
+            "Sehari sebelum rilis",
+            "Setahun sekali"
+          ],
+          "answer": 0,
+          "explanation": "Mengubah gambar rancangan jauh lebih mudah daripada mengubah sistem yang sudah berjalan."
+        }
+      ],
+      "sources": [
+        {
+          "name": "OWASP DevSecOps Guideline",
+          "topic": "Threat Modeling",
+          "url": "https://owasp.org/www-project-devsecops-guideline/latest/00b-Threat-modeling"
+        },
+        {
+          "name": "Linux Foundation",
+          "topic": "Implementing DevSecOps (LFS262)",
+          "url": "https://training.linuxfoundation.org/training/implementing-devsecops-lfs262/"
+        },
+        {
+          "name": "roadmap.sh",
+          "topic": "Threat Modeling",
+          "url": "https://roadmap.sh/devsecops"
+        }
+      ]
+    },
+    {
+      "id": "rahasia",
+      "title": "Menjaga rahasia sebelum commit",
+      "module": "DevSecOps",
+      "summary": "Hook pre-commit, linting, dan tempat menyimpan rahasia yang benar",
+      "minutes": 18,
+      "sections": [
+        {
+          "heading": "Cegah sebelum masuk Git",
+          "body": "Rahasia yang sudah masuk Git tetap ada di riwayat walaupun filenya dihapus. Tempat terbaik untuk mencegahnya adalah sebelum commit terjadi.\n\nKerangka `pre-commit` menjalankan pemeriksaan di laptop developer setiap kali commit. Di contoh ini `gitleaks` mencari rahasia dan `shellcheck` memeriksa skrip.",
+          "code": "# .pre-commit-config.yaml\nrepos:\n  - repo: https://github.com/gitleaks/gitleaks\n    rev: v8.30.1\n    hooks:\n      - id: gitleaks\n  - repo: https://github.com/shellcheck-py/shellcheck-py\n    rev: v0.12.0.1\n    hooks:\n      - id: shellcheck\n\n# aktifkan sekali di tiap laptop\n# pre-commit install"
+        },
+        {
+          "heading": "Periksa lagi di pipeline",
+          "body": "Hook lokal bisa dilewati dengan `git commit --no-verify`, jadi jalankan pemeriksaan yang sama di CI. Pemeriksaan lokal memberi umpan balik cepat, pemeriksaan di CI yang menjadi penjaganya."
+        },
+        {
+          "heading": "Di mana rahasia seharusnya disimpan",
+          "body": "Simpan di pengelola rahasia seperti Vault atau layanan milik penyedia cloud, lalu berikan ke aplikasi saat berjalan. Untuk GitOps, SOPS atau Sealed Secrets memungkinkan rahasia disimpan di Git dalam keadaan terenkripsi.\n\nSecret bawaan Kubernetes hanya dikodekan dengan base64, bukan dienkripsi. Siapa pun yang boleh membacanya bisa melihat isinya."
+        },
+        {
+          "heading": "Bila sudah terlanjur bocor",
+          "body": "Cabut dan ganti rahasianya lebih dulu. Setelah itu periksa log apakah sempat dipakai orang lain, baru bersihkan riwayat Git."
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Kebocoran jarang terjadi lewat file `.env`. Yang lebih sering: tercetak di log pipeline, terbawa di tangkapan layar, tertempel di obrolan tim, atau tertinggal di riwayat shell.\n\nRotasi yang belum pernah dilatih akan gagal saat darurat. Coba ganti satu kata sandi produksi bulan ini, saat tidak ada tekanan."
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Pindai seluruh riwayat repositori Anda sekarang. Bila ada temuan, cabut rahasianya sebelum melakukan hal lain.",
+          "code": "docker run --rm -v \"$PWD:/src\" ghcr.io/gitleaks/gitleaks:v8.30.1 git /src --redact"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Mengapa pemeriksaan rahasia tetap dijalankan di CI walaupun sudah ada hook pre-commit?",
+          "options": [
+            "Hook lokal bisa dilewati",
+            "CI lebih murah",
+            "Hook hanya berjalan di Windows",
+            "Git mewajibkannya"
+          ],
+          "answer": 0,
+          "explanation": "Developer bisa memakai --no-verify atau lupa memasang hook. CI berlaku untuk semua orang."
+        },
+        {
+          "prompt": "Secret bawaan Kubernetes berisi teks base64. Artinya?",
+          "options": [
+            "Aman disimpan di repositori publik",
+            "Hanya bisa dibaca admin",
+            "Sudah terenkripsi kuat",
+            "Mudah dikembalikan ke teks asli"
+          ],
+          "answer": 3,
+          "explanation": "Base64 adalah pengodean, bukan enkripsi. Perintah base64 -d langsung menampilkan isinya."
+        },
+        {
+          "prompt": "Kata sandi basis data ditemukan di commit bulan lalu. Langkah pertama?",
+          "options": [
+            "Menghapus barisnya",
+            "Menambah .gitignore",
+            "Mengganti kata sandinya",
+            "Mengubah nama repositori"
+          ],
+          "answer": 2,
+          "explanation": "Anggap rahasia itu sudah diketahui orang. Menghapus baris tidak menghapusnya dari riwayat."
+        }
+      ],
+      "sources": [
+        {
+          "name": "OWASP DevSecOps Guideline",
+          "topic": "Secrets Management",
+          "url": "https://owasp.org/www-project-devsecops-guideline/latest/01a-Secrets-Management"
+        },
+        {
+          "name": "OWASP DevSecOps Guideline",
+          "topic": "Linting Code",
+          "url": "https://owasp.org/www-project-devsecops-guideline/latest/01b-Linting-Code"
+        },
+        {
+          "name": "Linux Foundation",
+          "topic": "Implementing DevSecOps (LFS262)",
+          "url": "https://training.linuxfoundation.org/training/implementing-devsecops-lfs262/"
+        },
+        {
+          "name": "roadmap.sh",
+          "topic": "Secret Management",
+          "url": "https://roadmap.sh/devops"
+        }
+      ]
+    },
+    {
+      "id": "uji-keamanan",
+      "title": "SAST, SCA, DAST, dan IAST",
+      "module": "DevSecOps",
+      "summary": "Empat cara menguji keamanan aplikasi dan kapan memakainya",
+      "minutes": 21,
+      "sections": [
+        {
+          "heading": "Dari dalam dan dari luar",
+          "body": "SAST membaca kode sumber tanpa menjalankannya, sehingga bisa menunjuk baris yang bermasalah. DAST menyerang aplikasi yang sedang berjalan dari luar, tanpa melihat kodenya. IAST memasang sensor di dalam aplikasi dan mengamati saat aplikasi diuji.\n\nSCA berbeda: ia memeriksa pustaka pihak ketiga yang Anda pakai dan mencocokkannya dengan daftar kerentanan yang sudah diketahui, sekaligus lisensinya."
+        },
+        {
+          "heading": "Menempatkannya di pipeline",
+          "body": "Jalankan yang cepat lebih dulu. SCA dan SAST berjalan pada setiap pull request. DAST butuh aplikasi yang hidup, jadi jalankan terhadap staging, misalnya setiap malam.\n\nHanya pindai sistem milik Anda atau yang sudah memberi izin tertulis.",
+          "code": "# SCA: pustaka yang rentan\ntrivy fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 .\n\n# SAST: pola berbahaya di kode\nsemgrep scan --config auto --error\n\n# DAST: pemindaian pasif terhadap staging\ndocker run -t ghcr.io/zaproxy/zaproxy:stable \\\n  zap-baseline.py -t https://staging.toko.example"
+        },
+        {
+          "heading": "Contoh temuan SAST",
+          "body": "Kode pertama menyusun SQL dari teks, sehingga masukan pengguna bisa mengubah perintahnya. Kode kedua memisahkan perintah dari datanya.",
+          "code": "// rentan\nstmt.executeQuery(\"SELECT * FROM users WHERE email = '\" + email + \"'\");\n\n// aman\nvar ps = conn.prepareStatement(\"SELECT * FROM users WHERE email = ?\");\nps.setString(1, email);"
+        },
+        {
+          "heading": "Mengelola temuan",
+          "body": "Alat baru pada proyek lama bisa menghasilkan ratusan temuan. Mulai dengan menggagalkan build hanya untuk temuan baru yang tingkatnya tinggi, lalu cicil sisanya. Temuan yang keliru dicatat beserta alasannya, bukan dimatikan aturannya."
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Memasang semua alat sekaligus dengan mode memblokir adalah cara tercepat membuat tim membencinya. Urutan yang lebih berhasil: rahasia dulu karena hampir tidak ada salah tuduh, lalu SCA, lalu SAST dengan aturan sedikit, terakhir DAST.\n\nUkur keberhasilannya dari lama temuan diperbaiki, bukan dari jumlah temuan."
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Simpan kode rentan ini sebagai `uji.js`, lalu pindai. Perbaiki sampai temuannya hilang.",
+          "code": "// uji.js\nconst { exec } = require('child_process')\nrequire('http').createServer((req, res) => {\n  const host = new URL(req.url, 'http://x').searchParams.get('host')\n  exec('ping -c 1 ' + host, (err, out) => res.end(out))\n}).listen(3000)\n\n// docker run --rm -v \"$PWD:/src\" -w /src semgrep/semgrep:1.190.0 \\\n//   semgrep scan --config p/default --metrics off uji.js"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Alat mana yang menemukan bahwa versi pustaka logging Anda punya kerentanan yang sudah dipublikasikan?",
+          "options": [
+            "DAST",
+            "SCA",
+            "Linter",
+            "Load test"
+          ],
+          "answer": 1,
+          "explanation": "SCA mencocokkan pustaka dan versinya dengan basis data kerentanan."
+        },
+        {
+          "prompt": "Mengapa DAST tidak dijalankan pada tahap sebelum build?",
+          "options": [
+            "Terlalu mahal",
+            "Hanya untuk aplikasi mobile",
+            "Butuh kode sumber",
+            "Butuh aplikasi yang sedang berjalan"
+          ],
+          "answer": 3,
+          "explanation": "DAST menguji dari luar dengan mengirim permintaan ke aplikasi yang hidup."
+        },
+        {
+          "prompt": "SAST pertama kali dipasang dan muncul 400 temuan. Langkah yang masuk akal?",
+          "options": [
+            "Menahan temuan baru yang berisiko tinggi, lalu mencicil sisanya",
+            "Mematikan alatnya",
+            "Menghentikan semua rilis sampai nol",
+            "Mengabaikan semuanya"
+          ],
+          "answer": 0,
+          "explanation": "Dengan begitu keadaannya tidak memburuk dan tim tetap bisa bekerja."
+        }
+      ],
+      "sources": [
+        {
+          "name": "OWASP DevSecOps Guideline",
+          "topic": "Vulnerability Scanning",
+          "url": "https://owasp.org/www-project-devsecops-guideline/latest/02-Vulnerability-Scanning"
+        },
+        {
+          "name": "WA Cyber Security Unit",
+          "topic": "DevSecOps Induction: Software and code security",
+          "url": "https://soc.cyber.wa.gov.au/training/devsecops-induction/"
+        },
+        {
+          "name": "Linux Foundation",
+          "topic": "Implementing DevSecOps (LFS262)",
+          "url": "https://training.linuxfoundation.org/training/implementing-devsecops-lfs262/"
+        }
+      ]
+    },
+    {
+      "id": "keamanan-container",
+      "title": "Mengamankan container dan infrastruktur",
+      "module": "DevSecOps",
+      "summary": "Memindai image dan IaC, lalu membatasi hak saat berjalan",
+      "minutes": 20,
+      "sections": [
+        {
+          "heading": "Memindai image",
+          "body": "Image membawa paket sistem operasi dan pustaka yang bisa saja usang. Pindai saat build, lalu pindai ulang image di registry secara berkala, karena kerentanan baru ditemukan setelah image dibuat.\n\nImage dasar yang kecil punya lebih sedikit isi untuk diserang dan diperbarui.",
+          "code": "trivy image --severity HIGH,CRITICAL --exit-code 1 toko-api:1.4"
+        },
+        {
+          "heading": "Memindai IaC",
+          "body": "Banyak kebocoran berasal dari salah konfigurasi, bukan dari kode. Terraform dan manifest Kubernetes bisa diperiksa sebelum diterapkan, misalnya bucket yang terbuka untuk umum atau port SSH yang terbuka ke seluruh internet.",
+          "code": "trivy config ./infra\ncheckov -d ./infra"
+        },
+        {
+          "heading": "Membatasi hak saat berjalan",
+          "body": "Anggap suatu saat aplikasi akan dibobol, lalu kecilkan yang bisa dilakukan penyerang. Jangan berjalan sebagai root, jangan izinkan penambahan hak, dan buat sistem filenya hanya bisa dibaca.",
+          "code": "securityContext:\n  runAsNonRoot: true\n  runAsUser: 1000\n  allowPrivilegeEscalation: false\n  readOnlyRootFilesystem: true\n  capabilities:\n    drop: [\"ALL\"]"
+        },
+        {
+          "heading": "Memindai server",
+          "body": "Pemindaian dengan kredensial masuk ke server dan melihat versi paket yang sebenarnya, sehingga hasilnya lebih akurat. Pemindaian tanpa kredensial hanya melihat dari luar dan lebih banyak keliru, tetapi menunjukkan apa yang terlihat oleh penyerang."
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Memasang `readOnlyRootFilesystem` pada aplikasi lama hampir selalu merusak sesuatu, karena ada yang menulis ke `/tmp` atau folder cache. Coba di staging, cari folder yang dibutuhkan, dan beri `emptyDir` khusus untuk folder itu.\n\nJangan memasang `/var/run/docker.sock` ke container aplikasi. Siapa pun yang menguasai container itu menguasai host-nya."
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Bandingkan jumlah celah pada tiga image dasar. Perhatikan seberapa besar pengaruh satu baris `FROM`.",
+          "code": "for image in node:26 node:26-slim node:26-alpine; do\n  echo \"$image\"\n  docker run --rm -v trivy-cache:/root/.cache aquasec/trivy:0.77.0 \\\n    image -q --scanners vuln --severity HIGH,CRITICAL \"$image\" | grep Total\ndone"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Image lolos pemindaian bulan lalu. Mengapa perlu dipindai lagi?",
+          "options": [
+            "Image berubah sendiri",
+            "Kerentanan baru bisa ditemukan setelah image dibuat",
+            "Registry menghapus hasil lama",
+            "Docker mewajibkannya"
+          ],
+          "answer": 1,
+          "explanation": "Isi image tetap sama, tetapi pengetahuan tentang kerentanannya bertambah."
+        },
+        {
+          "prompt": "Apa yang dicegah runAsNonRoot: true?",
+          "options": [
+            "Pod memakai jaringan",
+            "Image diunduh",
+            "Container berjalan sebagai root",
+            "Log ditulis"
+          ],
+          "answer": 2,
+          "explanation": "Kubernetes menolak menjalankan container yang prosesnya berjalan sebagai root."
+        },
+        {
+          "prompt": "Alat mana yang bisa menemukan bucket terbuka untuk umum sebelum dibuat?",
+          "options": [
+            "Pemindai IaC",
+            "Load balancer",
+            "Linter Bash",
+            "Pemantau latensi"
+          ],
+          "answer": 0,
+          "explanation": "Pemindai IaC membaca file Terraform sebelum diterapkan."
+        }
+      ],
+      "sources": [
+        {
+          "name": "OWASP DevSecOps Guideline",
+          "topic": "Container Vulnerability Scanning",
+          "url": "https://owasp.org/www-project-devsecops-guideline/latest/02f-Container-Vulnerability-Scanning"
+        },
+        {
+          "name": "OWASP DevSecOps Guideline",
+          "topic": "Infrastructure Vulnerability Scanning",
+          "url": "https://owasp.org/www-project-devsecops-guideline/latest/02e-Infrastructure-Vulnerability-Scanning"
+        },
+        {
+          "name": "Linux Foundation",
+          "topic": "Kubernetes Security Essentials (LFS260)",
+          "url": "https://training.linuxfoundation.org/training/kubernetes-security-essentials-lfs260/"
+        },
+        {
+          "name": "WA Cyber Security Unit",
+          "topic": "DevSecOps Induction: Software and code security",
+          "url": "https://soc.cyber.wa.gov.au/training/devsecops-induction/"
+        }
+      ]
+    },
+    {
+      "id": "praktik-keamanan",
+      "title": "Praktik 8: gerbang keamanan di pipeline",
+      "module": "DevSecOps",
+      "summary": "Pemindaian otomatis, temuan sungguhan di proyek ini, dan cara memutuskannya",
+      "minutes": 75,
+      "sections": [
+        {
+          "heading": "Tujuan",
+          "body": "Setiap pull request diperiksa otomatis: rahasia, kode, pustaka, dan konfigurasi. Yang lebih penting, Anda belajar memutuskan apa yang dilakukan dengan temuannya."
+        },
+        {
+          "heading": "Threat model dulu",
+          "body": "Alat hanya menemukan hal yang bisa dicari alat. Tidak ada pemindai yang memberi tahu bahwa siapa pun bisa membuat pesanan tanpa login.\n\nTulis tabel seperti ini untuk proyek Anda. Dua baris yang belum ditangani sengaja dibiarkan terlihat, karena risiko yang tertulis lebih baik daripada risiko yang tidak disadari.",
+          "files": [
+            "docs/ancaman.md"
+          ]
+        },
+        {
+          "heading": "Cegah di laptop",
+          "body": "Pasang dengan `pipx install pre-commit`, lalu coba commit token palsu. Commit harus ditolak.",
+          "files": [
+            ".pre-commit-config.yaml"
+          ],
+          "code": "pre-commit install\n\nprintf 'const token = \"ghp_%s\"\\n' \\\n  \"$(tr -dc A-Za-z0-9 </dev/urandom | head -c 36)\" > src/bocor.js\ngit add src/bocor.js\ngit commit -m \"uji\"\ngit rm -qf --cached src/bocor.js && rm src/bocor.js",
+          "output": "WRN leaks found: 1"
+        },
+        {
+          "heading": "Pindai di pipeline",
+          "body": "Semua alat dijalankan lewat container dengan versi terkunci, jadi perintah yang sama bisa dicoba di laptop. ZAP hanya berjalan tiap malam karena lambat, dan hanya ke aplikasi yang dinyalakan di dalam pipeline itu sendiri.",
+          "files": [
+            ".github/workflows/keamanan.yml",
+            ".trivyignore.yaml"
+          ]
+        },
+        {
+          "heading": "Temuan nyata dari proyek ini",
+          "body": "Semua ini muncul saat proyek ini pertama kali dipindai. Pada Desember 2026:",
+          "list": [
+            "Image: `CVE-2026-124747` di busybox, tingkat HIGH, sudah ada perbaikannya. Diperbaiki dengan `apk upgrade` di Dockerfile",
+            "Kubernetes: sistem file Postgres masih bisa ditulis. Diperbaiki dengan `readOnlyRootFilesystem` dan `emptyDir` untuk folder sementara",
+            "Dependabot: tidak ada jeda untuk rilis baru. Diperbaiki dengan `cooldown` tujuh hari",
+            "Terraform: server boleh menghubungi seluruh internet. Diterima, karena server perlu mengunduh paket. Alasannya ditulis di `.trivyignore.yaml`",
+            "Server latihan berjalan sebagai root. Diterima, karena tidak pernah dipakai di produksi"
+          ]
+        },
+        {
+          "heading": "Cara memutuskan temuan",
+          "body": "Tanyakan berurutan: apakah kode yang rentan benar-benar dijalankan, apakah bisa dijangkau dari luar, dan apakah sudah ada perbaikannya.\n\nBusybox di atas sebenarnya sulit dijangkau, karena aplikasi tidak memanggil `wget`. Tetap diperbaiki karena biayanya satu baris. Bandingkan dengan celah yang belum ada perbaikannya: `--ignore-unfixed` menyembunyikannya dari gerbang, sebab memblokir rilis tidak akan membuatnya hilang."
+        },
+        {
+          "heading": "Pembaruan rutin",
+          "body": "Celah lama di pustaka lama adalah pintu masuk yang umum. Dependabot membuka pull request pembaruan tiap minggu, dan pipeline Anda yang menilai apakah aman digabung.",
+          "files": [
+            ".github/dependabot.yml"
+          ]
+        },
+        {
+          "heading": "Latihan merusak",
+          "body": "Coba tiga perubahan ini di branch terpisah. Catat alat mana yang menangkapnya, dan mana yang lolos.",
+          "list": [
+            "Hapus `readOnlyRootFilesystem` dari `k8s/base/db.yaml`",
+            "Ganti image dasar ke `node:18-alpine`",
+            "Hapus pemeriksaan `jumlah > 100` di `src/app.js`. Tidak ada pemindai yang peduli, karena ini aturan bisnis. Hanya tes yang bisa menjaganya, jadi tulis tesnya"
+          ]
+        },
+        {
+          "heading": "Selesai bila",
+          "body": "Anda boleh menerima risiko, asalkan tertulis.",
+          "list": [
+            "Commit berisi token ditolak di laptop",
+            "Workflow `keamanan` hijau di `main`",
+            "Setiap baris di `.trivyignore.yaml` punya alasan"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Pemindai melaporkan celah HIGH tanpa perbaikan yang tersedia di image dasar. Apa yang masuk akal?",
+          "options": [
+            "Menghentikan semua rilis tanpa batas waktu",
+            "Menilai apakah bisa dijangkau, mencatatnya, dan memeriksa ulang secara berkala",
+            "Menghapus pemindainya",
+            "Mengabaikannya tanpa catatan"
+          ],
+          "answer": 1,
+          "explanation": "Memblokir rilis tidak menghilangkan celahnya. Nilai risikonya, kurangi paparannya bila bisa, dan pasang tenggat untuk melihat lagi."
+        },
+        {
+          "prompt": "API menerima pesanan tanpa login. Alat mana yang menemukannya?",
+          "options": [
+            "Gitleaks",
+            "Trivy",
+            "Semgrep",
+            "Tidak satu pun; ini ditemukan lewat threat modeling"
+          ],
+          "answer": 3,
+          "explanation": "Pemindai tidak tahu siapa yang seharusnya boleh memesan. Itu harus dipikirkan manusia."
+        },
+        {
+          "prompt": "Mengapa Dependabot diberi jeda tujuh hari?",
+          "options": [
+            "Agar PR lebih sedikit",
+            "Agar image lebih kecil",
+            "Rilis yang disusupi biasanya ketahuan dan ditarik dalam beberapa hari",
+            "Karena GitHub mewajibkannya"
+          ],
+          "answer": 2,
+          "explanation": "Memasang rilis baru dalam hitungan menit menjadikan Anda korban pertama bila akun pembuat pustakanya dibobol. Perbaikan keamanan mendesak tetap bisa dipasang manual."
+        }
+      ],
+      "sources": [
+        {
+          "name": "OWASP DevSecOps Guideline",
+          "topic": "Vulnerability Scanning",
+          "url": "https://owasp.org/www-project-devsecops-guideline/latest/02-Vulnerability-Scanning"
+        },
+        {
+          "name": "Linux Foundation",
+          "topic": "Implementing DevSecOps (LFS262)",
+          "url": "https://training.linuxfoundation.org/training/implementing-devsecops-lfs262/"
+        }
+      ]
+    },
+    {
+      "id": "rantai-pasok",
+      "title": "Rantai pasok, privasi, dan kepatuhan",
+      "module": "DevSecOps",
+      "summary": "SBOM, tanda tangan image, data pribadi, dan bukti untuk audit",
+      "minutes": 20,
+      "sections": [
+        {
+          "heading": "Anda juga menjalankan kode orang lain",
+          "body": "Sebagian besar aplikasi terdiri dari pustaka, image dasar, dan action CI buatan orang lain. Penyerang bisa menyusup lewat salah satunya.\n\nKunci versi lewat lockfile. Untuk action pihak ketiga, tunjuk commit SHA, bukan tag, karena tag bisa dipindahkan ke kode lain."
+        },
+        {
+          "heading": "SBOM dan tanda tangan",
+          "body": "SBOM adalah daftar isi perangkat lunak Anda. Saat ada kerentanan baru yang ramai dibicarakan, Anda bisa langsung mencari aplikasi mana yang memakainya.\n\nTanda tangan membuktikan image berasal dari pipeline Anda dan tidak diganti di tengah jalan.",
+          "code": "syft toko-api:1.4 -o cyclonedx-json > sbom.json\ngrype sbom:sbom.json\n\ncosign sign registry.toko.example/toko-api@sha256:<digest>"
+        },
+        {
+          "heading": "Data pribadi",
+          "body": "Nama, email, nomor identitas, lokasi, dan alamat IP termasuk data pribadi. Di Indonesia pengolahannya diatur UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.\n\nKumpulkan seperlunya, jangan tulis ke log, dan jangan salin data produksi ke staging tanpa menyamarkannya."
+        },
+        {
+          "heading": "Kepatuhan sebagai hasil samping",
+          "body": "Kerangka seperti ISO 27001, SOC 2, dan NIST meminta bukti bahwa kendali keamanan benar-benar berjalan. Pipeline yang baik sudah menghasilkannya: siapa meninjau perubahan, tes apa yang lolos, dan kapan dirilis.\n\nKumpulkan temuan dari semua alat di satu tempat, dengan penanggung jawab dan tenggat menurut tingkat risikonya."
+        },
+        {
+          "heading": "Di lapangan",
+          "body": "Setiap pustaka baru adalah orang asing yang mendapat akses ke produksi. Sebelum menambahkannya, lihat kapan terakhir dirawat, berapa pustaka lain yang ikut terbawa, dan apakah cukup ditulis sendiri dalam 20 baris.\n\nUntuk data pribadi, yang paling aman adalah tidak menyimpannya. Tanyakan untuk apa tiap kolom dikumpulkan, dan hapus yang tidak ada jawabannya."
+        },
+        {
+          "heading": "Coba sendiri",
+          "body": "Hitung berapa pustaka yang sebenarnya terpasang di satu proyek Node.js, dibandingkan dengan yang tertulis di `package.json`.",
+          "code": "jq '.dependencies | length' package.json\nnpm ls --all --parseable | wc -l"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Kerentanan besar diumumkan pada sebuah pustaka. Apa yang paling cepat menjawab aplikasi mana yang terdampak?",
+          "options": [
+            "Log akses",
+            "Diagram jaringan",
+            "Jadwal rilis",
+            "SBOM"
+          ],
+          "answer": 3,
+          "explanation": "SBOM mencatat pustaka dan versi yang ada di tiap aplikasi, sehingga tinggal dicari."
+        },
+        {
+          "prompt": "Mengapa action CI pihak ketiga sebaiknya ditunjuk dengan commit SHA?",
+          "options": [
+            "Lebih pendek",
+            "Tag bisa dipindahkan ke kode lain",
+            "SHA lebih cepat diunduh",
+            "Tag tidak didukung"
+          ],
+          "answer": 1,
+          "explanation": "Commit SHA menunjuk isi yang tetap. Penyerang yang menguasai repositori bisa memindahkan tag."
+        },
+        {
+          "prompt": "Tim butuh data realistis di staging. Cara yang tepat?",
+          "options": [
+            "Menyalin basis data produksi apa adanya",
+            "Meminta pelanggan mengisi ulang",
+            "Memakai data yang sudah disamarkan",
+            "Membuka akses produksi ke semua orang"
+          ],
+          "answer": 2,
+          "explanation": "Staging biasanya lebih longgar pengamanannya, jadi data pribadi asli tidak boleh ada di sana."
+        }
+      ],
+      "sources": [
+        {
+          "name": "OWASP DevSecOps Guideline",
+          "topic": "Software Composition Analysis",
+          "url": "https://owasp.org/www-project-devsecops-guideline/latest/02d-Software-Composition-Analysis"
+        },
+        {
+          "name": "OWASP DevSecOps Guideline",
+          "topic": "Privacy",
+          "url": "https://owasp.org/www-project-devsecops-guideline/latest/02g-Privacy"
+        },
+        {
+          "name": "roadmap.sh",
+          "topic": "Supply Chain Security, Audit & Compliance Mapping",
+          "url": "https://roadmap.sh/devsecops"
+        }
+      ]
+    },
+    {
+      "id": "praktik-rilis",
+      "title": "Praktik 9: rilis bertanda tangan",
+      "module": "DevSecOps",
+      "summary": "Versi resmi yang isinya bisa ditelusuri dan keasliannya bisa diperiksa",
+      "minutes": 45,
+      "sections": [
+        {
+          "heading": "Tujuan",
+          "body": "Siapa pun yang memakai image Anda bisa menjawab dua pertanyaan: apa isinya, dan apakah benar berasal dari pipeline Anda."
+        },
+        {
+          "heading": "Workflow rilis",
+          "body": "Rilis dipicu oleh tag Git. Perhatikan bahwa tidak ada langkah build. Image yang sudah lolos di Praktik 3 hanya diberi nama versi.\n\n`id-token: write` memberi pipeline identitas sementara dari GitHub. Cosign memakainya untuk menandatangani, jadi tidak ada kunci privat yang harus disimpan atau bisa bocor.",
+          "files": [
+            ".github/workflows/rilis.yml"
+          ]
+        },
+        {
+          "heading": "Rilis versi pertama",
+          "body": "Tunggu CI di `main` selesai lebih dulu, karena workflow rilis mengambil image hasil CI. Bila didahului, langkah `docker pull` akan gagal.\n\nAngka versi mengikuti arti perubahannya: angka pertama naik bila ada yang tidak lagi cocok, kedua untuk fitur, ketiga untuk perbaikan.",
+          "code": "git switch main && git pull\ngit tag -a v1.1.0 -m \"Kunci sistem file dan perbarui Alpine\"\ngit push origin v1.1.0"
+        },
+        {
+          "heading": "Periksa dari luar",
+          "body": "Lakukan sebagai orang yang tidak percaya pada Anda. Bagian terpenting adalah `--certificate-identity`: tanpa itu Anda hanya tahu image ditandatangani seseorang, bukan oleh siapa.",
+          "code": "IMAGE=ghcr.io/USER/toko-api:1.1.0\n\ncosign verify \"$IMAGE\" \\\n  --certificate-oidc-issuer https://token.actions.githubusercontent.com \\\n  --certificate-identity \\\n  \"https://github.com/USER/toko-api/.github/workflows/rilis.yml@refs/tags/v1.1.0\""
+        },
+        {
+          "heading": "Pakai SBOM-nya",
+          "body": "Bayangkan pagi ini ada kabar celah di sebuah pustaka. Dengan SBOM, jawabannya butuh beberapa detik.",
+          "code": "docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \\\n  anchore/syft:v1.58.0 docker:toko-api:dev -o cyclonedx-json > sbom.json\n\njq '.components | length' sbom.json\njq -r '.components[] | select(.name==\"pg\") | .name + \" \" + .version' sbom.json",
+          "output": "142\npg 8.23.1"
+        },
+        {
+          "heading": "Rilis ke produksi",
+          "body": "Ubah `newTag` di overlay produksi menjadi `1.1.0`, buka pull request, dan biarkan Argo CD bekerja. Rantainya kini utuh: commit, tes, pindai, tanda tangan, tinjau, rilis."
+        },
+        {
+          "heading": "Batasannya",
+          "body": "Tanda tangan membuktikan asal, bukan keamanan. Image yang ditandatangani tetap bisa punya celah.\n\nKlaster Anda juga belum menolak image tanpa tanda tangan. Untuk itu perlu pengendali seperti Kyverno atau Sigstore Policy Controller."
+        },
+        {
+          "heading": "Selesai bila",
+          "body": "Coba juga jalankan `cosign verify` dengan nama workflow yang salah, dan pastikan hasilnya gagal.",
+          "list": [
+            "`cosign verify` berhasil untuk versi yang Anda rilis",
+            "Verifikasi gagal bila identitasnya diubah",
+            "Anda bisa menyebut versi `pg` di produksi tanpa membuka kode"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Mengapa workflow rilis tidak membangun ulang image?",
+          "options": [
+            "Agar yang dirilis persis sama dengan yang sudah diuji",
+            "Karena build tidak didukung pada tag",
+            "Agar versi lama terhapus",
+            "Karena cosign melarangnya"
+          ],
+          "answer": 0,
+          "explanation": "Build kedua bisa mengambil paket yang berbeda. Memberi nama versi pada image yang sudah lolos menjamin isinya sama."
+        },
+        {
+          "prompt": "cosign verify dijalankan tanpa memeriksa identitas penanda tangan. Apa masalahnya?",
+          "options": [
+            "Tidak ada",
+            "Verifikasi menjadi lambat",
+            "Siapa pun bisa menandatangani, jadi tidak terbukti berasal dari Anda",
+            "SBOM ikut hilang"
+          ],
+          "answer": 2,
+          "explanation": "Penyerang juga bisa menandatangani image-nya sendiri. Yang harus dicocokkan adalah repositori dan workflow yang menandatangani."
+        },
+        {
+          "prompt": "Image sudah ditandatangani dan terverifikasi. Apakah pasti bebas celah?",
+          "options": [
+            "Ya, tanda tangan menjamin keamanan",
+            "Ya, bila ada SBOM",
+            "Hanya bila versinya 1.0 ke atas",
+            "Tidak, tanda tangan hanya membuktikan asal dan keutuhan"
+          ],
+          "answer": 3,
+          "explanation": "Pemindaian dan tanda tangan menjawab pertanyaan yang berbeda, jadi keduanya dibutuhkan."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Linux Foundation",
+          "topic": "Automating Supply Chain Security (LFEL1007)",
+          "url": "https://training.linuxfoundation.org/express-learning/automating-supply-chain-security-sboms-and-signatures-lfel1007/"
+        },
+        {
+          "name": "roadmap.sh",
+          "topic": "Supply Chain Security",
+          "url": "https://roadmap.sh/devsecops"
+        }
+      ]
+    },
+    {
+      "id": "praktik-insiden",
+      "title": "Praktik 10: simulasi insiden",
+      "module": "Proyek akhir",
+      "summary": "Lima gangguan di klaster, diselesaikan dengan membaca gejalanya",
+      "minutes": 90,
+      "sections": [
+        {
+          "heading": "Aturan main",
+          "body": "Minta teman menjalankan salah satu skenario tanpa memberi tahu yang mana. Bila sendirian, kerjakan acak dan jangan baca pembahasannya dulu. Pasang batas 15 menit per skenario.\n\nSemua dilakukan di staging. Bila Anda memasang Argo CD untuk staging, matikan `selfHeal` lebih dulu."
+        },
+        {
+          "heading": "Urutan berpikir",
+          "body": "Lakukan dalam urutan ini, terutama saat panik:",
+          "list": [
+            "Apa yang dirasakan pengguna, dan sejak kapan?",
+            "Apa yang terakhir berubah? Sebagian besar insiden berawal dari perubahan",
+            "Bisakah dikembalikan sekarang juga? Pulihkan dulu, cari sebabnya kemudian",
+            "Catat setiap perintah dan jamnya, untuk postmortem"
+          ]
+        },
+        {
+          "heading": "Skenario 1: versi yang tidak ada",
+          "body": "Gejala: `ErrImagePull`. Pod lama tetap melayani, jadi pengguna belum terdampak. Cari di bagian Events, lalu kembalikan.",
+          "code": "alias ks='kubectl -n toko-staging'\nks set image deploy/toko-api api=toko-api:9.9.9\n\n# diagnosis\nks get pods\nks get events --field-selector reason=Failed\n\n# pemulihan\nks rollout undo deploy/toko-api"
+        },
+        {
+          "heading": "Skenario 2: kehabisan memori",
+          "body": "Gejala: `CrashLoopBackOff` dengan log yang kosong atau terpotong. Proses dimatikan kernel, jadi tidak sempat menulis pesan. Petunjuknya ada di `Last State`.\n\nMenaikkan batas memori memulihkan layanan. Setelah itu tetap cari tahu mengapa pemakaiannya naik.",
+          "code": "ks set resources deploy/toko-api -c api --limits=memory=20Mi --requests=memory=20Mi\n\n# diagnosis\nks describe pod -l app=toko-api | grep -A4 'Last State'\n\n# pemulihan\nks rollout undo deploy/toko-api",
+          "output": "    Last State:     Terminated\n      Reason:       OOMKilled\n      Exit Code:    137"
+        },
+        {
+          "heading": "Skenario 3: kata sandi berganti",
+          "body": "Gejala: `Init:Error`. Pod lama masih berjalan karena kata sandi dibaca saat start, sehingga masalahnya baru muncul pada rilis berikutnya. Inilah sebabnya rotasi rahasia harus selalu diikuti restart yang diawasi.\n\nPostgres hanya membaca `POSTGRES_PASSWORD` saat datanya pertama kali dibuat. Mengubah Secret saja tidak mengubah kata sandi di basis data.",
+          "code": "ks get secret toko-db -o jsonpath='{.data.password}' | base64 -d > /tmp/sandi-lama\nks create secret generic toko-db --from-literal=password=salah \\\n  --dry-run=client -o yaml | ks apply -f -\nks rollout restart deploy/toko-api\n\n# diagnosis: log milik initContainer, bukan container utama\nks get pods\nks logs <pod yang Init:Error> -c migrasi\n\n# pemulihan\nks create secret generic toko-db --from-file=password=/tmp/sandi-lama \\\n  --dry-run=client -o yaml | ks apply -f -\nks rollout restart deploy/toko-api\nrm /tmp/sandi-lama"
+        },
+        {
+          "heading": "Skenario 4: basis data hilang",
+          "body": "Gejala: semua Pod `Running`, tetapi `0/1` siap, dan jumlah restart tetap nol. Service tidak punya tujuan, jadi koneksi ditolak.\n\nRestart yang tetap nol adalah hasil keputusan memisahkan `/healthz` dan `/readyz` di Praktik 1. Begitu basis data kembali, aplikasi pulih sendiri.",
+          "code": "ks scale sts/toko-db --replicas=0\n\n# diagnosis\nks get pods\nks get endpointslices\nks logs deploy/toko-api --tail=5\n\n# pemulihan\nks scale sts/toko-db --replicas=1",
+          "output": "NAME                       READY   STATUS    RESTARTS\ntoko-api-c6d488858-5sfff   0/1     Running   0"
+        },
+        {
+          "heading": "Skenario 5: data terhapus",
+          "body": "Ini satu-satunya skenario yang tidak bisa diperbaiki dengan rollback. Kerjakan di Compose, dan ikuti bagian terakhir runbook.\n\nSebelum mulai, tulis dua angka: berapa banyak data yang boleh hilang, dan berapa lama boleh mati. Setelah selesai, bandingkan dengan kenyataannya. Bila backup hanya tiap malam, jawabannya bisa sampai 24 jam data.",
+          "code": "./scripts/backup.sh\ndocker compose exec db psql -U toko -c 'DELETE FROM pesanan; DELETE FROM produk'\n./scripts/smoke.sh http://localhost:8088\n\n# pulihkan mengikuti docs/runbook.md, bagian \"Memulihkan basis data\"",
+          "output": "GAGAL: daftar produk kosong"
+        },
+        {
+          "heading": "Selesai bila",
+          "body": "Latih juga menyampaikannya dalam bahasa Inggris. Materi Melaporkan insiden di jalur Komunikasi Inggris memakai situasi seperti ini.",
+          "list": [
+            "Kelima skenario selesai tanpa melihat pembahasan",
+            "Pemulihan data berhasil dan Anda tahu berapa lama waktunya",
+            "Satu postmortem lengkap tersimpan di `docs`",
+            "Runbook diperbarui dengan hal yang tadi Anda cari-cari"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Pod CrashLoopBackOff, log-nya kosong, kode keluar 137. Dugaan pertama?",
+          "options": [
+            "Image salah",
+            "Kata sandi salah",
+            "Dihentikan karena melewati batas memori",
+            "DNS gagal"
+          ],
+          "answer": 2,
+          "explanation": "137 berarti proses dihentikan paksa. Periksa Last State, dan bila alasannya OOMKilled, batas memorinya terlampaui."
+        },
+        {
+          "prompt": "Lima menit setelah rilis, error naik tajam. Penyebabnya belum jelas. Langkah pertama?",
+          "options": [
+            "Rollback, lalu selidiki",
+            "Membaca seluruh kode yang berubah",
+            "Menambah replika",
+            "Menunggu sampai penyebabnya pasti"
+          ],
+          "answer": 0,
+          "explanation": "Rilis adalah perubahan terakhir. Kembalikan layanan dulu, lalu selidiki tanpa tekanan waktu."
+        },
+        {
+          "prompt": "Backup berjalan tiap pukul 02.15. Data terhapus pukul 20.00. Berapa data yang hilang?",
+          "options": [
+            "Tidak ada",
+            "Sekitar 15 menit",
+            "Tepat satu jam",
+            "Hampir 18 jam"
+          ],
+          "answer": 3,
+          "explanation": "Semua perubahan sejak backup terakhir hilang. Bila itu tidak bisa diterima, Anda butuh backup lebih sering atau pencatatan WAL berkelanjutan."
+        }
+      ],
+      "sources": [
+        {
+          "name": "devops-resources",
+          "topic": "Kubernetes",
+          "url": "https://github.com/bregman-arie/devops-resources/blob/master/resources/kubernetes.md"
+        },
+        {
+          "name": "Linux Foundation",
+          "topic": "Introduction to DevOps and Site Reliability Engineering (LFS162)",
+          "url": "https://training.linuxfoundation.org/training/introduction-to-devops-and-site-reliability-engineering-lfs162/"
+        }
+      ]
+    },
+    {
+      "id": "proyek-akhir",
+      "title": "Proyek akhir: sistem Anda sendiri",
+      "module": "Proyek akhir",
+      "summary": "Terapkan semuanya pada aplikasi pilihan Anda, lalu tunjukkan ke orang lain",
+      "minutes": 600,
+      "sections": [
+        {
+          "heading": "Tugasnya",
+          "body": "Pilih aplikasi yang benar-benar akan dipakai orang, walaupun hanya lima orang: pencatat kas RT, jadwal piket, pemesanan lapangan, atau aplikasi yang sudah Anda punya. Bawa sampai berjalan di internet dengan cara yang Anda pelajari.\n\nJangan mulai dari Kubernetes. Untuk sebagian besar aplikasi kecil, satu server dengan Compose dari Praktik 4 sudah cukup, lebih murah, dan lebih mudah dirawat. Memilih yang sederhana dan bisa menjelaskan alasannya justru menunjukkan kematangan."
+        },
+        {
+          "heading": "Tahap 1: rancang",
+          "body": "Tulis satu halaman sebelum membuat apa pun. Kira-kira satu hari.",
+          "list": [
+            "Siapa penggunanya, dan apa akibatnya bila mati satu jam",
+            "Berapa data yang boleh hilang dan berapa lama boleh mati",
+            "Diagram aliran data dan threat model seperti `docs/ancaman.md`",
+            "Perkiraan biaya per bulan, dan batas anggarannya"
+          ]
+        },
+        {
+          "heading": "Tahap 2: berjalan dari ujung ke ujung",
+          "body": "Rilis versi yang hampir kosong sampai ke produksi, baru tambahkan fitur. Masalah tersulit biasanya ada di sambungan antar bagian, jadi temukan lebih awal. Kira-kira tiga hari.",
+          "list": [
+            "`make up smoke` jalan dari repositori yang baru di-clone",
+            "Pipeline wajib lolos sebelum merge",
+            "Server dibuat dengan Terraform dan Ansible, HTTPS aktif",
+            "Rilis dan rollback masing-masing satu perintah atau satu merge"
+          ]
+        },
+        {
+          "heading": "Tahap 3: siap dijaga",
+          "body": "Bagian ini yang membedakan proyek belajar dari sistem produksi. Kira-kira tiga hari.",
+          "list": [
+            "Alert sampai ke ponsel Anda. Tambahkan Alertmanager atau layanan pemantau dari luar",
+            "Backup tersimpan di luar server, dan pernah dipulihkan dari sana",
+            "Runbook untuk setiap alert",
+            "Login dan pembatasan laju, dua hal yang sengaja belum ada di `toko-api`"
+          ]
+        },
+        {
+          "heading": "Tahap 4: buktikan",
+          "body": "Jalankan simulasi insiden pada sistem Anda sendiri. Hancurkan servernya, lalu bangun lagi dari repositori dan backup. Catat waktunya dengan jujur, termasuk bila gagal."
+        },
+        {
+          "heading": "Yang ditulis di README",
+          "body": "Perekrut membaca README kurang dari satu menit. Mulai dari hasil, bukan daftar alat.",
+          "list": [
+            "Satu kalimat: untuk siapa dan menyelesaikan apa",
+            "Tautan ke aplikasi yang hidup dan diagram arsitekturnya",
+            "Tiga keputusan beserta alternatif yang Anda tolak dan alasannya",
+            "Hasil uji beban dan waktu pemulihan yang benar-benar Anda ukur",
+            "Yang belum aman atau belum selesai"
+          ]
+        },
+        {
+          "heading": "Penilaian mandiri",
+          "body": "Beri nilai 0, 1, atau 2 untuk tiap baris: belum ada, ada, atau ada dan pernah diuji. Mulai cari pengguna bila nilainya 12 ke atas dan tidak ada angka nol pada tiga baris pertama.",
+          "list": [
+            "Backup dipulihkan dari luar server",
+            "Tidak ada rahasia di Git, termasuk di riwayatnya",
+            "Rollback",
+            "Server bisa dibangun ulang dari nol",
+            "Alert menyala sebelum pengguna mengeluh",
+            "Pipeline menolak perubahan yang rusak",
+            "Pemindaian keamanan dengan pengecualian yang beralasan",
+            "Orang lain bisa menjalankannya hanya dari README"
+          ]
+        },
+        {
+          "heading": "Setelah ini",
+          "body": "Minta satu orang menjalankan proyek Anda dari README tanpa bantuan, dan perbaiki setiap tempat ia berhenti.\n\nLalu latih menceritakannya dalam bahasa Inggris. Materi Wawancara kerja di jalur Komunikasi Inggris bisa langsung memakai proyek ini sebagai bahan."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Aplikasi untuk 20 pengguna, dirawat satu orang. Pilihan awal yang paling masuk akal?",
+          "options": [
+            "Klaster Kubernetes tiga wilayah",
+            "Satu server dengan Compose, backup di luar server, dan alert",
+            "Service mesh",
+            "Menunda rilis sampai punya tim"
+          ],
+          "answer": 1,
+          "explanation": "Setiap komponen tambahan harus dirawat. Mulai sederhana, dan pindah saat ada kebutuhan yang bisa ditunjukkan."
+        },
+        {
+          "prompt": "Mengapa versi hampir kosong dirilis ke produksi lebih dulu?",
+          "options": [
+            "Agar terlihat sibuk",
+            "Agar pengguna cepat datang",
+            "Karena fitur tidak penting",
+            "Masalah sambungan antar bagian ditemukan saat masih murah diperbaiki"
+          ],
+          "answer": 3,
+          "explanation": "DNS, sertifikat, izin, dan pipeline sering menyimpan kejutan. Lebih baik muncul di hari pertama daripada sehari sebelum peluncuran."
+        },
+        {
+          "prompt": "Apa yang paling meyakinkan di README portofolio?",
+          "options": [
+            "Hasil pengukuran dan alasan di balik keputusan",
+            "Daftar 20 logo teknologi",
+            "Jumlah baris YAML",
+            "Tangkapan layar terminal"
+          ],
+          "answer": 0,
+          "explanation": "Siapa pun bisa menempel logo. Angka yang diukur sendiri dan alternatif yang ditolak menunjukkan Anda paham yang Anda bangun."
+        }
+      ],
+      "sources": [
+        {
+          "name": "devops-resources",
+          "topic": "DevOps Roadmap",
+          "url": "https://github.com/bregman-arie/devops-resources"
+        },
+        {
+          "name": "roadmap.sh",
+          "topic": "DevOps",
+          "url": "https://roadmap.sh/devops"
+        },
+        {
+          "name": "WA Cyber Security Unit",
+          "topic": "DevSecOps Induction: Learning Journey",
+          "url": "https://soc.cyber.wa.gov.au/training/devsecops-induction/"
+        }
       ]
     }
   ]

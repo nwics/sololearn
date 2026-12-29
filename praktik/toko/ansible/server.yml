@@ -1,0 +1,93 @@
+- name: Siapkan server dan jalankan toko-api
+  hosts: web
+  become: true
+  vars:
+    toko_dir: /opt/toko
+    # Isi dengan nama domain, misalnya toko.contoh.id, agar Caddy mengurus HTTPS
+    toko_alamat: ":80"
+  vars_files:
+    - rahasia.yml
+
+  pre_tasks:
+    - name: Pastikan versi image disebutkan
+      ansible.builtin.assert:
+        that: toko_image is defined
+        fail_msg: "Tambahkan -e toko_image=<image>:<versi>"
+
+  tasks:
+    - name: Pasang paket
+      ansible.builtin.apt:
+        name: [docker.io, docker-compose-v2, unattended-upgrades]
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Larang login SSH dengan kata sandi
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/10-toko.conf
+        content: |
+          PasswordAuthentication no
+          PermitRootLogin no
+        mode: "0644"
+      notify: Muat ulang ssh
+
+    - name: Jalankan Docker
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Buat folder aplikasi
+      ansible.builtin.file:
+        path: "{{ toko_dir }}/scripts"
+        state: directory
+        mode: "0750"
+
+    - name: Salin berkas aplikasi
+      ansible.builtin.copy:
+        src: "../{{ item.nama }}"
+        dest: "{{ toko_dir }}/{{ item.nama }}"
+        mode: "{{ item.mode }}"
+      loop:
+        - { nama: compose.yaml, mode: "0644" }
+        - { nama: Caddyfile, mode: "0644" }
+        - { nama: scripts/backup.sh, mode: "0750" }
+
+    - name: Tulis .env
+      ansible.builtin.template:
+        src: env.j2
+        dest: "{{ toko_dir }}/.env"
+        mode: "0600"
+
+    - name: Jalankan versi yang diminta
+      ansible.builtin.command:
+        cmd: docker compose up -d --no-build --wait web
+        chdir: "{{ toko_dir }}"
+      register: hasil
+      changed_when: "'Created' in hasil.stderr or 'Recreated' in hasil.stderr"
+      until: hasil is succeeded # unduhan image bisa gagal sesaat
+      retries: 3
+      delay: 10
+
+    - name: Pastikan aplikasi melayani
+      ansible.builtin.uri:
+        url: http://127.0.0.1/readyz
+        follow_redirects: none
+        status_code: [200, 308]
+      register: siap
+      until: siap is succeeded
+      retries: 10
+      delay: 3
+
+    - name: Jadwalkan backup tiap malam
+      ansible.builtin.cron:
+        name: backup toko
+        hour: "2"
+        minute: "15"
+        job: "{{ toko_dir }}/scripts/backup.sh 2>&1 | logger -t toko-backup"
+
+  handlers:
+    - name: Muat ulang ssh
+      ansible.builtin.service:
+        name: ssh
+        state: reloaded

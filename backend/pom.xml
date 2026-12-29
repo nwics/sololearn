@@ -26,6 +26,24 @@
   </dependencies>
   <build>
     <finalName>titian</finalName>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+      </resource>
+      <resource>
+        <directory>../praktik/toko</directory>
+        <targetPath>praktik</targetPath>
+        <excludes>
+          <exclude>node_modules/**</exclude>
+          <exclude>**/.terraform/**</exclude>
+          <exclude>**/*.tfstate*</exclude>
+          <exclude>backup/**</exclude>
+          <exclude>.env</exclude>
+          <exclude>ansible/rahasia.yml</exclude>
+          <exclude>latihan/server/toko.pub</exclude>
+        </excludes>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>org.springframework.boot</groupId>

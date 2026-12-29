@@ -1,0 +1,29 @@
+groups:
+  - name: toko
+    rules:
+      - alert: ApiMati
+        expr: up{job="toko-api"} == 0
+        for: 30s
+        labels: { tingkat: darurat }
+        annotations:
+          ringkasan: Prometheus tidak bisa menjangkau toko-api
+          runbook: docs/runbook.md#apimati
+
+      - alert: BanyakPermintaanGagal
+        expr: |
+          sum(rate(http_request_duration_seconds_count{route=~"/produk|/pesanan",status=~"5.."}[1m]))
+            / sum(rate(http_request_duration_seconds_count{route=~"/produk|/pesanan"}[1m])) > 0.05
+        for: 30s
+        labels: { tingkat: darurat }
+        annotations:
+          ringkasan: Lebih dari 5% permintaan gagal
+          runbook: docs/runbook.md#banyakpermintaangagal
+
+      - alert: ApiLambat
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{route=~"/produk|/pesanan"}[1m]))) > 0.5
+        for: 1m
+        labels: { tingkat: peringatan }
+        annotations:
+          ringkasan: Persentil 95 di atas 500 ms
+          runbook: docs/runbook.md#apilambat

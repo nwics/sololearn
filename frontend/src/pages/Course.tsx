@@ -11,6 +11,7 @@ export function CoursePage({ courses, progress }: { courses: Course[]; progress:
   const isDone = (id: string) => progress.done.includes(`${course.id}/${id}`)
   const doneCount = course.lessons.filter((l) => isDone(l.id)).length
   const next = course.lessons.find((l) => !isDone(l.id))
+  const modules = [...new Set(course.lessons.map((l) => l.module))]
 
   return (
     <div className="rail page course">
@@ -31,20 +32,27 @@ export function CoursePage({ courses, progress }: { courses: Course[]; progress:
         )}
         {course.id === 'toefl' && <Link to="/simulasi" className="button">Buka simulasi</Link>}
       </aside>
-      <ol className="lesson-list">
-        {course.lessons.map((l) => (
-          <li key={l.id}>
-            <Link to={`/${course.id}/${l.id}`}>
-              <span className="node" data-on={isDone(l.id)} />
-              <span className="lesson-text">
-                <strong>{l.title}</strong>
-                <span className="secondary">{l.summary}</span>
-              </span>
-              <span className="mono muted">{isDone(l.id) ? 'Selesai' : `${l.minutes} menit`}</span>
-            </Link>
-          </li>
+      <div className="modules">
+        {modules.map((module) => (
+          <section key={module ?? course.id}>
+            {module && <h2>{module}</h2>}
+            <ol className="lesson-list">
+              {course.lessons.filter((l) => l.module === module).map((l) => (
+                <li key={l.id}>
+                  <Link to={`/${course.id}/${l.id}`}>
+                    <span className="node" data-on={isDone(l.id)} />
+                    <span className="lesson-text">
+                      <strong>{l.title}</strong>
+                      <span className="secondary">{l.summary}</span>
+                    </span>
+                    <span className="mono muted">{isDone(l.id) ? 'Selesai' : `${l.minutes} menit`}</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </section>
         ))}
-      </ol>
+      </div>
     </div>
   )
 }

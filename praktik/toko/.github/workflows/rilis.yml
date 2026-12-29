@@ -1,0 +1,43 @@
+name: rilis
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  rilis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+      id-token: write # identitas untuk menandatangani tanpa menyimpan kunci
+    env:
+      REPO: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Masuk ke registry
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Beri versi pada image yang sudah lolos CI
+        id: image
+        run: |
+          # Tidak membangun ulang. Yang dirilis persis sama dengan yang diuji.
+          docker pull "$REPO:sha-$GITHUB_SHA"
+          docker tag "$REPO:sha-$GITHUB_SHA" "$REPO:${GITHUB_REF_NAME#v}"
+          docker push "$REPO:${GITHUB_REF_NAME#v}"
+          ref="$(docker inspect --format '{{index .RepoDigests 0}}' "$REPO:${GITHUB_REF_NAME#v}")"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - name: Buat SBOM
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            anchore/syft:v1.58.0 "docker:$REPO:${GITHUB_REF_NAME#v}" -o cyclonedx-json > sbom.json
+      - name: Tanda tangani image dan lampirkan SBOM
+        env:
+          REF: ${{ steps.image.outputs.ref }}
+        run: |
+          cosign sign --yes "$REF"
+          cosign attest --yes --type cyclonedx --predicate sbom.json "$REF"

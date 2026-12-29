@@ -1,9 +1,11 @@
 package id.titian;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonProperty.Access;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
@@ -19,12 +21,24 @@ public class Content {
             @JsonProperty(access = Access.WRITE_ONLY) int answer,
             @JsonProperty(access = Access.WRITE_ONLY) String explanation) {}
 
-    public record Section(String heading, String body, String code) {}
+    // Di JSON cukup ditulis path-nya. Isinya diambil dari praktik/toko, jadi materi selalu sama dengan proyek yang diuji.
+    public record ProjectFile(String path, String content) {
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        static ProjectFile load(String path) throws IOException {
+            return new ProjectFile(path,
+                    new ClassPathResource("praktik/" + path).getContentAsString(StandardCharsets.UTF_8));
+        }
+    }
+
+    public record Section(String heading, String body, List<ProjectFile> files, String code, String output,
+                          List<String> list) {}
 
     public record Line(String speaker, boolean you, String text, String translation) {}
 
-    public record Lesson(String id, String title, String summary, int minutes,
-                         List<Section> sections, List<Line> dialog, List<Question> quiz) {}
+    public record Source(String name, String topic, String url) {}
+
+    public record Lesson(String id, String title, String module, String summary, int minutes,
+                         List<Section> sections, List<Line> dialog, List<Source> sources, List<Question> quiz) {}
 
     public record Course(String id, String title, String tagline, List<Lesson> lessons) {}
 

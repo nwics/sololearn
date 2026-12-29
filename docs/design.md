@@ -58,6 +58,19 @@ Simulasi bergaya TOEFL ITP: 6 Listening, 8 Structure, 6 Reading. Peserta boleh p
 
 Tidak diambil: nomor versi konten dan respons 409. Sesi hanya hidup di satu tab selama 20 menit.
 
+## Kurikulum DevOps
+
+29 materi dalam 5 modul: 18 teori, 10 praktik, dan 1 proyek akhir. Tiap materi menautkan sumber yang topiknya diikuti.
+
+- Urutan modul mengikuti KodeKloud dan roadmap.sh. Isi modul DevSecOps mengikuti OWASP DevSecOps Guideline, LFS262, dan WA Induction.
+- Teks ditulis sendiri. Sumber hanya ditautkan, karena sebagian berbayar atau tidak mencantumkan lisensi.
+- Bab Compliance Auditing di panduan OWASP masih kosong, jadi tidak dipakai sebagai rujukan.
+- `id` materi lama tidak diubah agar progres tersimpan tetap berlaku.
+- Semua praktik memakai satu proyek, `praktik/toko`, yang tumbuh dari repositori kosong sampai Kubernetes. Tiap file langsung dalam bentuk akhirnya, jadi peserta tidak perlu menambal file lama.
+- Isi file dibaca dari proyek itu, tidak disalin ke JSON, supaya materi tidak pernah berbeda dari yang diuji.
+- Jalur tanpa biaya selalu ada: server tiruan, `terraform test` dengan provider tiruan, dan kind.
+- Sidebar materi hanya menampilkan modul yang sedang dibuka. Beranda menampilkan 6 materi pertama tiap jalur.
+
 ## Tidak dibangun
 
 Akun, database, pembayaran, sertifikat, panel admin, komentar. Tidak diminta.

@@ -1,0 +1,59 @@
+name: toko
+
+x-api: &api
+  image: ${IMAGE:-toko-api:dev}
+  build: .
+  environment:
+    DATABASE_URL: postgres://toko:${POSTGRES_PASSWORD:?isi di .env}@db:5432/toko
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: toko
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?isi di .env}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "toko", "-h", "127.0.0.1"]
+      interval: 3s
+      retries: 20
+
+  migrasi:
+    <<: *api
+    command: ["node", "src/migrate.js"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *api
+    restart: unless-stopped
+    mem_limit: 256m
+    depends_on:
+      migrasi: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/readyz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      retries: 10
+
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "${BIND:-127.0.0.1:8088}:80"
+      - "${BIND_TLS:-127.0.0.1:8443}:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  db:
+  caddy:

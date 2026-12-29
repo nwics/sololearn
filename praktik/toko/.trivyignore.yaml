@@ -1,0 +1,8 @@
+# Setiap pengecualian harus punya alasan yang bisa dipertanggungjawabkan.
+misconfigurations:
+  - id: AWS-0104
+    paths: ["infra/terraform/main.tf"]
+    statement: Server perlu mengunduh paket dan image dari internet.
+  - id: DS-0002
+    paths: ["latihan/server/Dockerfile"]
+    statement: Server tiruan untuk latihan. systemd harus berjalan sebagai root.
