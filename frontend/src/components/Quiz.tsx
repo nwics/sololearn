@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { gradeLesson, type Answers, type Grade, type Lesson } from '../api.ts'
-import { Choices } from './Choices.tsx'
+import { QuestionList } from './QuestionList.tsx'
 
 const PASS = 0.6
 
@@ -27,24 +27,19 @@ export function Quiz({ courseId, lesson, onPass }: { courseId: string; lesson: L
   return (
     <form className="quiz" onSubmit={submit}>
       <h2>Uji pemahaman</h2>
-      {lesson.quiz.map((q, i) => (
-        <Choices
-          key={i}
-          name={`q${i}`}
-          number={i + 1}
-          question={q}
-          value={answers[i]}
-          result={grade?.results[i]}
-          disabled={status === 'sending'}
-          onChange={(v) => setAnswers(answers.with(i, v))}
-        />
-      ))}
+      <QuestionList
+        questions={lesson.quiz}
+        answers={answers}
+        results={grade?.results}
+        disabled={status === 'sending'}
+        onChange={(i, v) => setAnswers(answers.with(i, v))}
+      />
       <div className="quiz-foot" role="status">
         {grade ? (
           <>
             <p>
               {grade.correct} dari {grade.total} benar.{' '}
-              {passed ? 'Materi ini selesai.' : 'Butuh minimal 2 jawaban benar untuk menyelesaikan materi.'}
+              {passed ? 'Materi ini selesai.' : `Butuh minimal ${Math.ceil(lesson.quiz.length * PASS)} jawaban benar untuk menyelesaikan materi.`}
             </p>
             <button
               key="reset"
@@ -60,7 +55,7 @@ export function Quiz({ courseId, lesson, onPass }: { courseId: string; lesson: L
           </>
         ) : (
           <>
-            <p>{status === 'failed' ? 'Jawaban gagal dikirim. Pilihan Anda masih tersimpan, coba lagi.' : 'Pilih satu jawaban untuk tiap soal'}</p>
+            <p>{status === 'failed' ? 'Jawaban gagal dikirim. Pilihan Anda masih tersimpan, coba lagi.' : `${answers.filter((a) => a !== null).length} dari ${answers.length} soal terjawab`}</p>
             <button key="submit" className="button primary" disabled={status === 'sending' || answers.includes(null)}>
               {status === 'sending' ? 'Memeriksa' : 'Periksa jawaban'}
             </button>

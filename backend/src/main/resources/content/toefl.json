@@ -1,70 +1,2704 @@
 {
   "id": "toefl",
   "title": "TOEFL",
-  "tagline": "Pola soal ITP, strategi tiap seksi, dan simulasi berwaktu",
+  "tagline": "Latihan per topik dengan pembahasan tiap pilihan, dan simulasi berwaktu",
   "lessons": [
     {
       "id": "kenali-format",
       "title": "Mengenal format TOEFL ITP",
+      "module": "Dasar dan strategi",
       "summary": "Tiga seksi, waktu, dan cara skornya dihitung",
       "minutes": 7,
       "sections": [
-        { "heading": "ITP dan iBT", "body": "TOEFL ITP dipakai banyak kampus dan lembaga di Indonesia untuk syarat kelulusan atau penempatan. TOEFL iBT dipakai untuk mendaftar kuliah di luar negeri dan juga menguji berbicara serta menulis.\n\nTanyakan dulu ke lembaga tujuan Anda, tes mana yang diterima. Materi di jalur ini mengikuti pola ITP." },
-        { "heading": "Tiga seksi ITP Level 1", "body": "Listening Comprehension: 50 soal, sekitar 35 menit.\n\nStructure and Written Expression: 40 soal, 25 menit.\n\nReading Comprehension: 50 soal, 55 menit.\n\nSkor total berkisar dari 310 sampai 677." },
-        { "heading": "Tidak ada pengurangan nilai", "body": "Skor dihitung dari jumlah jawaban benar. Jawaban salah tidak mengurangi nilai, jadi jangan tinggalkan soal kosong. Bila waktu hampir habis, isi semua yang tersisa." }
+        {
+          "heading": "ITP dan iBT",
+          "body": "TOEFL ITP dipakai banyak kampus dan lembaga di Indonesia untuk syarat kelulusan atau penempatan. TOEFL iBT dipakai untuk mendaftar kuliah di luar negeri dan juga menguji berbicara serta menulis.\n\nTanyakan dulu ke lembaga tujuan Anda, tes mana yang diterima. Materi di jalur ini mengikuti pola ITP."
+        },
+        {
+          "heading": "Tiga seksi ITP Level 1",
+          "body": "Listening Comprehension: 50 soal, sekitar 35 menit.\n\nStructure and Written Expression: 40 soal, 25 menit.\n\nReading Comprehension: 50 soal, 55 menit.\n\nSkor total berkisar dari 310 sampai 677."
+        },
+        {
+          "heading": "Tidak ada pengurangan nilai",
+          "body": "Skor dihitung dari jumlah jawaban benar. Jawaban salah tidak mengurangi nilai, jadi jangan tinggalkan soal kosong. Bila waktu hampir habis, isi semua yang tersisa."
+        }
       ],
       "quiz": [
-        { "prompt": "Waktu tersisa 30 detik dan masih ada 4 soal kosong. Apa yang sebaiknya dilakukan?", "options": ["Biarkan kosong agar tidak dikurangi", "Isi semuanya", "Isi satu yang paling yakin saja", "Periksa ulang soal pertama"], "answer": 1, "explanation": "Tidak ada pengurangan nilai untuk jawaban salah, jadi menebak selalu lebih baik daripada kosong." },
-        { "prompt": "Seksi mana yang tidak ada di TOEFL ITP Level 1 standar?", "options": ["Listening", "Structure", "Reading", "Speaking"], "answer": 3, "explanation": "Tiga seksi ITP standar adalah Listening, Structure and Written Expression, dan Reading." },
-        { "prompt": "Berapa rentang skor total TOEFL ITP Level 1?", "options": ["310 sampai 677", "0 sampai 120", "10 sampai 990", "0 sampai 9"], "answer": 0, "explanation": "0 sampai 120 adalah skala lama iBT, 10 sampai 990 adalah TOEIC, dan 0 sampai 9 adalah IELTS." }
-      ]
-    },
-    {
-      "id": "structure",
-      "title": "Structure: cari subjek dan verba dulu",
-      "summary": "Satu kebiasaan yang membantu pada sebagian besar soal melengkapi kalimat",
-      "minutes": 12,
-      "sections": [
-        { "heading": "Satu klausa, satu subjek, satu verba utama", "body": "Sebelum membaca pilihan jawaban, tandai subjek dan verba kalimatnya. Kalau salah satunya hilang, itulah yang harus diisi. Kalau keduanya sudah ada, bagian kosong hanya boleh berisi keterangan atau klausa tambahan.", "code": "The committee ______ its final report last week.\n\nSubjek : The committee\nVerba  : belum ada\nJawaban: published" },
-        { "heading": "Awas frasa penyela", "body": "Frasa di antara subjek dan verba sering menjebak. Verba mengikuti subjek, bukan kata benda terdekat.", "code": "The quality of the samples was poor.\n     |                       |\n  subjek (tunggal)       verba tunggal" },
-        { "heading": "Dua klausa butuh penghubung", "body": "Bila ada dua verba utama, harus ada penghubung seperti `because`, `although`, `which`, atau `and`. Koma saja tidak cukup. Sebaliknya, satu klausa tidak boleh diberi penghubung yang menggantung." }
-      ],
-      "quiz": [
-        { "prompt": "The number of students applying for scholarships ______ every year.", "options": ["increase", "increasing", "increases", "have increased"], "answer": 2, "explanation": "Subjeknya \"the number\", tunggal. \"Students applying for scholarships\" hanya penjelas." },
-        { "prompt": "______ the experiment failed, the team learned a great deal from it.", "options": ["Although", "Despite", "However", "But"], "answer": 0, "explanation": "Setelah bagian kosong ada klausa lengkap, jadi diperlukan penghubung klausa. \"Despite\" diikuti kata benda." },
-        { "prompt": "Copper, ______ conducts electricity well, is widely used in wiring.", "options": ["it", "that", "what", "which"], "answer": 3, "explanation": "Klausa penjelas di antara koma memakai \"which\". \"That\" tidak dipakai setelah koma pada klausa seperti ini." }
-      ]
-    },
-    {
-      "id": "written-expression",
-      "title": "Written Expression: menemukan yang salah",
-      "summary": "Lima pola kesalahan yang paling sering muncul",
-      "minutes": 11,
-      "sections": [
-        { "heading": "Periksa lima hal ini", "body": "Pada bagian ini Anda mencari satu bagian yang salah. Periksa berurutan: kesesuaian subjek dan verba, tunggal atau jamak, bentuk kata, struktur sejajar, lalu perbandingan." },
-        { "heading": "Struktur sejajar", "body": "Unsur yang dihubungkan `and`, `or`, atau `but` harus berbentuk sama.", "code": "Salah : She enjoys reading, swimming, and to cook.\nBenar : She enjoys reading, swimming, and cooking." },
-        { "heading": "Bentuk kata dan jumlah", "body": "Kata sifat menjelaskan kata benda, kata keterangan menjelaskan verba. `Many` untuk benda yang bisa dihitung, `much` untuk yang tidak bisa. `Information`, `equipment`, dan `advice` tidak punya bentuk jamak.", "code": "Salah : The engine runs smooth.\nBenar : The engine runs smoothly.\n\nSalah : many equipments\nBenar : much equipment" }
-      ],
-      "quiz": [
-        { "prompt": "Bagian mana yang salah? \"The new system is (A) faster, (B) cheaper, and (C) more reliably (D) than the old one.\"", "options": ["A: faster", "B: cheaper", "C: more reliably", "D: than"], "answer": 2, "explanation": "Harus sejajar dengan kata sifat \"faster\" dan \"cheaper\", jadi \"more reliable\"." },
-        { "prompt": "Bagian mana yang salah? \"(A) Many informations (B) about the planet (C) was collected (D) by the probe.\"", "options": ["A: Many informations", "B: about the planet", "C: was collected", "D: by the probe"], "answer": 0, "explanation": "\"Information\" tidak bisa dihitung: \"Much information\". Verba tunggal \"was\" sudah tepat." },
-        { "prompt": "Pilih kalimat yang benar.", "options": ["He is more taller than me.", "She speaks French fluently.", "They works in a laboratory.", "Each of the students have a book."], "answer": 1, "explanation": "\"More taller\" ganda, \"they\" memakai \"work\", dan \"each\" memakai \"has\"." }
+        {
+          "prompt": "Waktu tersisa 30 detik dan masih ada 4 soal kosong. Apa yang sebaiknya dilakukan?",
+          "options": [
+            "Biarkan kosong agar tidak dikurangi",
+            "Isi satu yang paling yakin saja",
+            "Isi semuanya",
+            "Periksa ulang soal pertama"
+          ],
+          "notes": [
+            "Tidak ada pengurangan nilai di ITP",
+            "Tiga soal lain jadi pasti salah",
+            null,
+            "Soal kosong lebih mendesak"
+          ],
+          "answer": 2,
+          "explanation": "Tidak ada pengurangan nilai untuk jawaban salah, jadi menebak selalu lebih baik daripada kosong."
+        },
+        {
+          "prompt": "Seksi mana yang tidak ada di TOEFL ITP Level 1 standar?",
+          "options": [
+            "Speaking",
+            "Listening",
+            "Structure",
+            "Reading"
+          ],
+          "notes": [
+            null,
+            "Seksi 1, 50 soal",
+            "Seksi 2, 40 soal",
+            "Seksi 3, 50 soal"
+          ],
+          "answer": 0,
+          "explanation": "Tiga seksi ITP standar adalah Listening, Structure and Written Expression, dan Reading. Berbicara diuji di iBT."
+        },
+        {
+          "prompt": "Berapa rentang skor total TOEFL ITP Level 1?",
+          "options": [
+            "0 sampai 120",
+            "310 sampai 677",
+            "10 sampai 990",
+            "0 sampai 9"
+          ],
+          "notes": [
+            "Skala lama TOEFL iBT",
+            null,
+            "Skala TOEIC Listening and Reading",
+            "Skala IELTS"
+          ],
+          "answer": 1,
+          "explanation": "Tiap seksi diberi skor sendiri, lalu digabung menjadi skor total 310 sampai 677."
+        },
+        {
+          "prompt": "Seksi Structure and Written Expression berisi 40 soal dalam 25 menit. Kira-kira berapa waktu untuk tiap soal?",
+          "options": [
+            "Sekitar 10 detik",
+            "Sekitar 1 menit",
+            "Sekitar 90 detik",
+            "Sekitar 37 detik"
+          ],
+          "notes": [
+            "Terlalu cepat, sisa waktunya banyak",
+            "Butuh 40 menit untuk 40 soal",
+            "Butuh satu jam untuk 40 soal",
+            null
+          ],
+          "answer": 3,
+          "explanation": "25 menit sama dengan 1.500 detik. Dibagi 40 soal hasilnya 37,5 detik. Soal yang tidak ketemu dalam satu menit sebaiknya ditebak dulu dan ditandai."
+        },
+        {
+          "prompt": "Kampus Anda meminta sertifikat TOEFL. Apa langkah pertama yang paling tepat?",
+          "options": [
+            "Tanyakan jenis tes dan skor minimal yang diterima",
+            "Langsung daftar tes yang paling murah",
+            "Kerjakan simulasi sampai nilainya sempurna",
+            "Pilih iBT karena pasti berlaku di mana saja"
+          ],
+          "notes": [
+            null,
+            "Belum tentu diterima",
+            "Target skornya belum diketahui",
+            "Tiap lembaga punya aturan sendiri"
+          ],
+          "answer": 0,
+          "explanation": "Ada lembaga yang menerima ITP, ada yang hanya menerima iBT atau tes buatan sendiri. Skor minimalnya juga berbeda."
+        }
       ]
     },
     {
       "id": "listening-reading",
       "title": "Strategi Listening dan Reading",
+      "module": "Dasar dan strategi",
       "summary": "Menangkap maksud pembicara dan membaca tanpa kehabisan waktu",
       "minutes": 10,
       "sections": [
-        { "heading": "Listening: fokus pada pembicara kedua", "body": "Pada percakapan pendek, jawabannya biasanya ada di kalimat pembicara kedua. Dengarkan maksudnya, bukan kata per kata.\n\nHati-hati dengan pilihan yang mengulang kata yang sama persis atau bunyinya mirip. Jawaban benar lebih sering memakai kata lain dengan arti yang sama." },
-        { "heading": "Ungkapan yang sering muncul", "body": "Ungkapan sehari-hari berikut sering menentukan jawaban.", "code": "I couldn't agree more.    = sangat setuju\nYou can say that again.   = sangat setuju\nI'm afraid not.           = tidak\nIt slipped my mind.       = lupa\nIt's up to you.           = terserah Anda" },
-        { "heading": "Reading: baca soalnya dulu", "body": "Baca kalimat pertama tiap paragraf untuk mendapat gambaran, lalu lihat soal, lalu cari bagian teks yang relevan.\n\nUntuk soal kosakata, ganti kata itu dengan tiap pilihan di dalam kalimatnya. Untuk soal \"NOT\" atau \"EXCEPT\", cari tiga pilihan yang disebut di teks, sisanya adalah jawaban." }
+        {
+          "heading": "Listening: fokus pada pembicara kedua",
+          "body": "Pada percakapan pendek, jawabannya biasanya ada di kalimat pembicara kedua. Dengarkan maksudnya, bukan kata per kata.\n\nHati-hati dengan pilihan yang mengulang kata yang sama persis atau bunyinya mirip. Jawaban benar lebih sering memakai kata lain dengan arti yang sama."
+        },
+        {
+          "heading": "Ungkapan yang sering muncul",
+          "body": "Ungkapan sehari-hari berikut sering menentukan jawaban.",
+          "code": "I couldn't agree more.    = sangat setuju\nYou can say that again.   = sangat setuju\nI'm afraid not.           = tidak\nIt slipped my mind.       = lupa\nIt's up to you.           = terserah Anda"
+        },
+        {
+          "heading": "Reading: baca soalnya dulu",
+          "body": "Baca kalimat pertama tiap paragraf untuk mendapat gambaran, lalu lihat soal, lalu cari bagian teks yang relevan.\n\nUntuk soal kosakata, ganti kata itu dengan tiap pilihan di dalam kalimatnya. Untuk soal \"NOT\" atau \"EXCEPT\", cari tiga pilihan yang disebut di teks, sisanya adalah jawaban."
+        }
       ],
       "quiz": [
-        { "prompt": "Man: \"This assignment is really difficult.\" Woman: \"You can say that again.\" Apa maksud si perempuan?", "options": ["Ia meminta kalimatnya diulang", "Ia tidak mendengar", "Ia menganggap tugasnya mudah", "Ia sangat setuju"], "answer": 3, "explanation": "\"You can say that again\" adalah ungkapan setuju, bukan permintaan mengulang." },
-        { "prompt": "Pada soal \"All of the following are mentioned EXCEPT\", apa yang dicari?", "options": ["Pilihan yang tidak ada di teks", "Pilihan yang paling panjang", "Gagasan utama", "Pilihan yang disebut pertama"], "answer": 0, "explanation": "Tiga pilihan disebut di teks. Yang tidak disebut adalah jawabannya." },
-        { "prompt": "Pilihan jawaban Listening mengulang kata yang persis sama dengan rekaman. Sikap yang tepat?", "options": ["Langsung pilih", "Curigai, lalu cocokkan artinya", "Lewati seluruh soal", "Pilih yang paling pendek"], "answer": 1, "explanation": "Pengulangan kata sering dipakai sebagai pengecoh. Yang dicari adalah kesamaan arti." }
+        {
+          "prompt": "What does the woman mean?",
+          "audio": [
+            "This assignment is really difficult.",
+            "You can say that again."
+          ],
+          "options": [
+            "She wants the man to repeat himself.",
+            "She did not hear the man.",
+            "She thinks the assignment is easy.",
+            "She completely agrees with the man."
+          ],
+          "notes": [
+            "Ini arti harfiahnya, pengecoh yang umum",
+            "Ia justru menanggapi isi kalimatnya",
+            "Kebalikan dari maksudnya",
+            null
+          ],
+          "answer": 3,
+          "explanation": "\"You can say that again\" adalah ungkapan setuju, bukan permintaan mengulang."
+        },
+        {
+          "prompt": "Pada soal \"All of the following are mentioned EXCEPT\", apa yang dicari?",
+          "options": [
+            "Pilihan yang paling panjang",
+            "Gagasan utama teks",
+            "Pilihan yang tidak ada di teks",
+            "Pilihan yang disebut pertama"
+          ],
+          "notes": [
+            "Panjang pilihan tidak berarti apa-apa",
+            "Itu jenis soal lain",
+            null,
+            "Yang disebut di teks justru dicoret"
+          ],
+          "answer": 2,
+          "explanation": "Tiga pilihan disebut di teks. Yang tidak disebut adalah jawabannya."
+        },
+        {
+          "prompt": "Pilihan jawaban Listening mengulang kata yang persis sama dengan rekaman. Sikap yang tepat?",
+          "options": [
+            "Langsung pilih",
+            "Curigai, lalu cocokkan artinya",
+            "Lewati seluruh soal",
+            "Pilih yang paling pendek"
+          ],
+          "notes": [
+            "Pengecoh sering dibuat dari kata yang sama",
+            null,
+            "Soalnya tetap bisa dijawab dari artinya",
+            "Panjang pilihan bukan petunjuk"
+          ],
+          "answer": 1,
+          "explanation": "Pengulangan kata sering dipakai sebagai pengecoh. Yang dicari adalah kesamaan arti."
+        },
+        {
+          "prompt": "Anda menemui kata yang tidak dikenal pada soal kosakata Reading. Langkah terbaik?",
+          "options": [
+            "Pilih kata yang ejaannya paling mirip",
+            "Lewati karena mustahil dijawab",
+            "Ganti kata itu dengan tiap pilihan di dalam kalimatnya",
+            "Baca ulang seluruh teks dari awal"
+          ],
+          "notes": [
+            "Kemiripan ejaan sering menjebak",
+            "Konteks kalimat biasanya cukup membantu",
+            null,
+            "Terlalu lama, cukup kalimat sekitarnya"
+          ],
+          "answer": 2,
+          "explanation": "Pilihan yang membuat arti kalimatnya tetap masuk akal adalah jawaban yang paling mungkin."
+        },
+        {
+          "prompt": "Di mana gagasan utama sebuah paragraf akademik paling sering ditemukan?",
+          "options": [
+            "Di dalam tanda kurung",
+            "Di contoh yang paling rinci",
+            "Di angka dan tahun",
+            "Di kalimat awal paragraf"
+          ],
+          "notes": [
+            "Biasanya hanya keterangan tambahan",
+            "Contoh mendukung gagasan, bukan gagasannya",
+            "Angka adalah detail",
+            null
+          ],
+          "answer": 3,
+          "explanation": "Paragraf akademik umumnya dibuka dengan kalimat topik. Kadang letaknya di akhir, jadi periksa keduanya bila kalimat pertama hanya pengantar."
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "title": "Structure: cari subjek dan verba dulu",
+      "module": "Structure",
+      "summary": "Satu kebiasaan yang membantu pada sebagian besar soal melengkapi kalimat",
+      "minutes": 20,
+      "sections": [
+        {
+          "heading": "Satu klausa, satu subjek, satu verba utama",
+          "body": "Sebelum membaca pilihan jawaban, tandai subjek dan verba kalimatnya. Kalau salah satunya hilang, itulah yang harus diisi. Kalau keduanya sudah ada, bagian kosong hanya boleh berisi keterangan atau klausa tambahan.",
+          "code": "The committee ______ its final report last week.\n\nSubjek : The committee\nVerba  : belum ada\nJawaban: published"
+        },
+        {
+          "heading": "Awas frasa penyela",
+          "body": "Frasa di antara subjek dan verba sering menjebak. Verba mengikuti subjek, bukan kata benda terdekat.",
+          "code": "The quality of the samples was poor.\n     |                       |\n  subjek (tunggal)       verba tunggal"
+        },
+        {
+          "heading": "Dua klausa butuh penghubung",
+          "body": "Bila ada dua verba utama, harus ada penghubung seperti `because`, `although`, `which`, atau `and`. Koma saja tidak cukup. Sebaliknya, satu klausa tidak boleh diberi penghubung yang menggantung."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "The number of students applying for scholarships ______ every year.",
+          "options": [
+            "increases",
+            "increase",
+            "increasing",
+            "have increased"
+          ],
+          "notes": [
+            null,
+            "Bentuk jamak, padahal subjeknya \"the number\"",
+            "Bukan verba utama tanpa \"is\"",
+            "Bentuk jamak"
+          ],
+          "answer": 0,
+          "explanation": "Subjeknya \"the number\", tunggal. \"Students applying for scholarships\" hanya penjelas.\n\nArti: Jumlah mahasiswa yang melamar beasiswa bertambah setiap tahun."
+        },
+        {
+          "prompt": "The discovery of gold in California in 1848 ______ thousands of settlers to the region.",
+          "options": [
+            "attracting",
+            "attracted",
+            "which attracted",
+            "attraction"
+          ],
+          "notes": [
+            "Partisip, tidak bisa menjadi verba utama sendirian",
+            null,
+            "Membuat klausa penjelas, kalimatnya tetap tanpa verba utama",
+            "Kata benda"
+          ],
+          "answer": 1,
+          "explanation": "Subjeknya \"the discovery\" dan verbanya belum ada. Kejadiannya pada 1848, jadi dipakai bentuk lampau.\n\nArti: Penemuan emas di California pada 1848 menarik ribuan pemukim ke wilayah itu."
+        },
+        {
+          "prompt": "______ in the deep ocean produce their own light.",
+          "options": [
+            "Many fish that",
+            "Many fish",
+            "There are many fish",
+            "Because many fish"
+          ],
+          "notes": [
+            "\"That\" menuntut verba tambahan untuk klausanya",
+            null,
+            "Menambah verba kedua tanpa penghubung",
+            "Membuat klausa bawahan yang menggantung"
+          ],
+          "answer": 1,
+          "explanation": "Verbanya sudah ada, yaitu \"produce\". Yang hilang hanya subjek.\n\nArti: Banyak ikan di laut dalam menghasilkan cahayanya sendiri."
+        },
+        {
+          "prompt": "The moon ______ no atmosphere to protect its surface from meteoroids.",
+          "options": [
+            "has",
+            "having",
+            "it has",
+            "have"
+          ],
+          "notes": [
+            null,
+            "Bukan verba utama",
+            "Subjeknya jadi ganda",
+            "Bentuk jamak, \"the moon\" tunggal"
+          ],
+          "answer": 0,
+          "explanation": "Satu subjek tunggal membutuhkan satu verba tunggal.\n\nArti: Bulan tidak punya atmosfer yang melindungi permukaannya dari meteoroid."
+        },
+        {
+          "prompt": "______ the largest desert in the world outside the polar regions.",
+          "options": [
+            "The Sahara,",
+            "Is the Sahara",
+            "The Sahara is",
+            "That the Sahara is"
+          ],
+          "notes": [
+            "Masih belum ada verba",
+            "Susunan kalimat tanya, padahal diakhiri titik",
+            null,
+            "Menjadi klausa benda tanpa verba utama"
+          ],
+          "answer": 2,
+          "explanation": "Setelah bagian kosong hanya ada frasa benda, jadi subjek dan verbanya harus diisi sekaligus.\n\nArti: Sahara adalah gurun terluas di dunia di luar wilayah kutub."
+        },
+        {
+          "prompt": "A collection of rare maps from the sixteenth century ______ now on display at the museum.",
+          "options": [
+            "are",
+            "being",
+            "were",
+            "is"
+          ],
+          "notes": [
+            "Mengikuti \"maps\", padahal itu bukan subjeknya",
+            "Bukan verba utama",
+            "Jamak dan lampau, tidak cocok dengan \"now\"",
+            null
+          ],
+          "answer": 3,
+          "explanation": "Kata benda sebelum \"of\" adalah subjeknya: \"a collection\", tunggal.\n\nArti: Sebuah koleksi peta langka dari abad keenam belas kini dipamerkan di museum itu."
+        },
+        {
+          "prompt": "Water ______ when it freezes, unlike most other liquids.",
+          "options": [
+            "expanding",
+            "is expand",
+            "expand",
+            "expands"
+          ],
+          "notes": [
+            "Bukan verba utama",
+            "\"Is\" tidak diikuti verba dasar",
+            "Bentuk jamak, \"water\" dianggap tunggal",
+            null
+          ],
+          "answer": 3,
+          "explanation": "Fakta umum memakai present tense. \"Water\" tidak bisa dihitung, jadi verbanya tunggal.\n\nArti: Air mengembang saat membeku, tidak seperti kebanyakan cairan lain."
+        },
+        {
+          "prompt": "The leaves of the plant ______ used for centuries to treat fever.",
+          "options": [
+            "has been",
+            "have been",
+            "having been",
+            "been"
+          ],
+          "notes": [
+            "Bentuk tunggal, \"leaves\" jamak",
+            null,
+            "Bukan verba utama",
+            "Butuh \"have\" di depannya"
+          ],
+          "answer": 1,
+          "explanation": "\"For centuries\" menandai present perfect, dan subjeknya \"the leaves\", jamak.\n\nArti: Daun tanaman itu sudah dipakai selama berabad-abad untuk mengobati demam."
+        },
+        {
+          "prompt": "Each of the paintings in the two galleries ______ by a curator before the exhibition opened.",
+          "options": [
+            "was examined",
+            "were examined",
+            "examining",
+            "have examined"
+          ],
+          "notes": [
+            null,
+            "\"Each\" selalu tunggal",
+            "Bukan verba utama",
+            "Jamak dan aktif, padahal lukisan itu diperiksa"
+          ],
+          "answer": 0,
+          "explanation": "\"Each of\" diikuti benda jamak, tetapi verbanya tetap tunggal. Lukisan menerima tindakan, jadi pasif.\n\nArti: Tiap lukisan di kedua galeri diperiksa oleh kurator sebelum pameran dibuka."
+        },
+        {
+          "prompt": "Coffee, together with tea and cocoa, ______ a certain amount of caffeine.",
+          "options": [
+            "contain",
+            "containing",
+            "contains",
+            "which contains"
+          ],
+          "notes": [
+            "\"Together with\" tidak membuat subjek menjadi jamak",
+            "Bukan verba utama",
+            null,
+            "Membuat klausa penjelas, verba utamanya tetap hilang"
+          ],
+          "answer": 2,
+          "explanation": "Frasa yang diapit koma bukan bagian subjek. Subjeknya tetap \"coffee\". Hal yang sama berlaku untuk \"along with\" dan \"as well as\".\n\nArti: Kopi, bersama teh dan kakao, mengandung sejumlah kafein."
+        }
+      ]
+    },
+    {
+      "id": "structure-klausa",
+      "title": "Penghubung dan klausa",
+      "module": "Structure",
+      "summary": "Memilih antara because, because of, which, that, dan whose",
+      "minutes": 20,
+      "sections": [
+        {
+          "heading": "Kenali isi setelah bagian kosong",
+          "body": "Banyak soal penghubung bisa dijawab tanpa mengerti artinya. Lihat apa yang ada setelah bagian kosong: klausa (punya subjek dan verba) atau hanya frasa benda.",
+          "code": "Diikuti klausa      : because, although, when, while, if\nDiikuti frasa benda : because of, despite, during, due to\n\nbecause it rained\nbecause of the rain"
+        },
+        {
+          "heading": "Klausa penjelas",
+          "body": "`Who` untuk orang, `which` untuk benda, `that` untuk keduanya, dan `whose` untuk kepemilikan. `That` tidak dipakai pada klausa tambahan yang diapit koma dan tidak dipakai tepat setelah preposisi.",
+          "code": "The scientist who discovered it ...\nThe scientist whose work changed it ...\nThe tool with which he worked ..."
+        },
+        {
+          "heading": "Klausa sebagai benda",
+          "body": "Satu klausa utuh bisa menjadi subjek atau objek. Pembukanya `that`, atau kata tanya seperti `what`, `why`, dan `how`. Bila klausanya sudah lengkap pakai `that` atau `why`. Bila klausanya kurang subjek atau objek, pakai `what`.",
+          "code": "That the earth moves is certain.   klausa lengkap\nWhat he said was true.             \"said\" kurang objek"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "______ the experiment failed, the team learned a great deal from it.",
+          "options": [
+            "Despite",
+            "Although",
+            "However",
+            "But"
+          ],
+          "notes": [
+            "Diikuti frasa benda, bukan klausa",
+            null,
+            "Tidak menggabungkan dua klausa dengan cara ini",
+            "Tidak dipakai di awal untuk menggabungkan dua klausa"
+          ],
+          "answer": 1,
+          "explanation": "Setelah bagian kosong ada klausa lengkap yang isinya bertentangan dengan klausa utama.\n\nArti: Meskipun percobaannya gagal, tim itu belajar banyak darinya."
+        },
+        {
+          "prompt": "Copper, ______ conducts electricity well, is widely used in wiring.",
+          "options": [
+            "which",
+            "it",
+            "that",
+            "what"
+          ],
+          "notes": [
+            null,
+            "Menambah subjek baru tanpa penghubung",
+            "Tidak dipakai pada klausa tambahan yang diapit koma",
+            "Tidak bisa menjelaskan kata benda di depannya"
+          ],
+          "answer": 0,
+          "explanation": "Klausa penjelas di antara koma memakai \"which\" untuk benda.\n\nArti: Tembaga, yang menghantarkan listrik dengan baik, banyak dipakai untuk kabel."
+        },
+        {
+          "prompt": "______ was the first woman to win a Nobel Prize is widely known.",
+          "options": [
+            "Marie Curie",
+            "Because Marie Curie",
+            "It is Marie Curie",
+            "That Marie Curie"
+          ],
+          "notes": [
+            "Menghasilkan dua verba utama, \"was\" dan \"is\"",
+            "Klausa sebab tidak bisa menjadi subjek \"is\"",
+            "Menambah verba ketiga",
+            null
+          ],
+          "answer": 3,
+          "explanation": "Seluruh bagian sebelum \"is\" adalah subjek berupa klausa benda. Klausa seperti ini dibuka dengan \"that\".\n\nArti: Bahwa Marie Curie adalah perempuan pertama yang meraih Nobel sudah banyak diketahui."
+        },
+        {
+          "prompt": "Scientists are still trying to determine ______ the ancient city was abandoned.",
+          "options": [
+            "what",
+            "which",
+            "why",
+            "that it"
+          ],
+          "notes": [
+            "\"What\" harus menjadi subjek atau objek klausanya",
+            "Butuh kata benda setelahnya, misalnya \"which year\"",
+            null,
+            "Subjeknya jadi ganda"
+          ],
+          "answer": 2,
+          "explanation": "Klausa \"the ancient city was abandoned\" sudah lengkap, jadi hanya kurang kata tanya keterangan.\n\nArti: Ilmuwan masih berusaha memastikan mengapa kota kuno itu ditinggalkan."
+        },
+        {
+          "prompt": "The author ______ novels were translated into forty languages died last year.",
+          "options": [
+            "whose",
+            "who",
+            "whom",
+            "which"
+          ],
+          "notes": [
+            null,
+            "Harus langsung diikuti verba",
+            "Untuk objek, bukan kepemilikan",
+            "Untuk benda, bukan orang"
+          ],
+          "answer": 0,
+          "explanation": "Novel itu milik si penulis. Kepemilikan dalam klausa penjelas memakai \"whose\" yang langsung diikuti kata benda.\n\nArti: Penulis yang novelnya diterjemahkan ke empat puluh bahasa itu meninggal tahun lalu."
+        },
+        {
+          "prompt": "Hurricanes lose strength ______ they move over land.",
+          "options": [
+            "during",
+            "because of",
+            "when",
+            "despite"
+          ],
+          "notes": [
+            "Diikuti frasa benda",
+            "Diikuti frasa benda",
+            null,
+            "Diikuti frasa benda"
+          ],
+          "answer": 2,
+          "explanation": "\"They move over land\" adalah klausa, jadi diperlukan penghubung klausa. Tiga pilihan lain adalah preposisi.\n\nArti: Badai kehilangan kekuatan ketika bergerak di atas daratan."
+        },
+        {
+          "prompt": "The telescope with ______ Galileo observed the moons of Jupiter is kept in Florence.",
+          "options": [
+            "that",
+            "whom",
+            "it",
+            "which"
+          ],
+          "notes": [
+            "Tidak bisa dipakai tepat setelah preposisi",
+            "Untuk orang",
+            "Tidak bisa menghubungkan klausa",
+            null
+          ],
+          "answer": 3,
+          "explanation": "Setelah preposisi, kata penghubung untuk benda hanya \"which\".\n\nArti: Teleskop yang dipakai Galileo untuk mengamati bulan-bulan Jupiter disimpan di Florence."
+        },
+        {
+          "prompt": "______ the price of oil rises, the cost of transportation usually increases as well.",
+          "options": [
+            "During",
+            "When",
+            "So",
+            "Therefore"
+          ],
+          "notes": [
+            "Preposisi, tidak diikuti klausa",
+            null,
+            "Menunjukkan akibat, bukan pembuka klausa waktu",
+            "Kata keterangan, tidak menggabungkan klausa"
+          ],
+          "answer": 1,
+          "explanation": "Ada dua klausa yang dipisahkan koma, jadi klausa pertama membutuhkan penghubung.\n\nArti: Ketika harga minyak naik, biaya transportasi biasanya ikut naik."
+        },
+        {
+          "prompt": "The roads were ______ icy that the school closed for the day.",
+          "options": [
+            "such",
+            "so",
+            "very",
+            "too"
+          ],
+          "notes": [
+            "Diikuti frasa benda, misalnya \"such icy roads\"",
+            null,
+            "Tidak berpasangan dengan \"that\"",
+            "Berpasangan dengan \"to\", bukan \"that\""
+          ],
+          "answer": 1,
+          "explanation": "Pola sebab akibatnya \"so\" + kata sifat + \"that\".\n\nArti: Jalanan begitu licin oleh es sehingga sekolah ditutup hari itu."
+        },
+        {
+          "prompt": "Lightning is seen before thunder is heard ______ light travels faster than sound.",
+          "options": [
+            "because of",
+            "so that",
+            "because",
+            "due to"
+          ],
+          "notes": [
+            "Diikuti frasa benda",
+            "Menunjukkan tujuan, artinya tidak cocok",
+            null,
+            "Diikuti frasa benda"
+          ],
+          "answer": 2,
+          "explanation": "\"Light travels faster than sound\" adalah klausa lengkap yang menjelaskan sebab.\n\nArti: Kilat terlihat sebelum guntur terdengar karena cahaya merambat lebih cepat daripada bunyi."
+        }
+      ]
+    },
+    {
+      "id": "structure-frasa",
+      "title": "Partisip, appositive, to, dan -ing",
+      "module": "Structure",
+      "summary": "Mengisi kalimat yang verbanya sudah ada",
+      "minutes": 20,
+      "sections": [
+        {
+          "heading": "Partisip: aktif atau pasif",
+          "body": "Bila kalimat dibuka frasa tanpa subjek, lihat subjek setelah koma. Kalau subjek itu melakukan tindakannya, pakai bentuk -ing. Kalau menerimanya, pakai V3.",
+          "code": "Climbing the tower, we saw the sea.     kita yang memanjat\nBuilt in 1900, the tower is still used.  menara dibangun"
+        },
+        {
+          "heading": "Frasa di antara dua koma",
+          "body": "Bagian yang diapit koma hanya keterangan. Isinya boleh frasa benda, partisip, atau klausa dengan `which` dan `who`, tetapi tidak boleh verba yang berdiri sendiri.\n\nCoba hapus bagian itu. Sisa kalimatnya harus tetap lengkap."
+        },
+        {
+          "heading": "To atau -ing",
+          "body": "Pilihan ini ditentukan oleh verba di depannya, jadi perlu dihafal sedikit demi sedikit. Setelah preposisi selalu bentuk -ing.",
+          "list": [
+            "Diikuti `to` + verba dasar: plan, decide, hope, agree, refuse, want",
+            "Diikuti -ing: avoid, enjoy, finish, consider, suggest, deny",
+            "Diikuti objek + verba dasar: let, make"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "______ by strong winds, the fire spread across the hillside within hours.",
+          "options": [
+            "Driven",
+            "Driving",
+            "It was driven",
+            "To drive"
+          ],
+          "notes": [
+            null,
+            "Aktif, padahal api didorong oleh angin",
+            "Klausa kedua tanpa penghubung",
+            "Menunjukkan tujuan, dan tidak cocok dengan \"by\""
+          ],
+          "answer": 0,
+          "explanation": "Subjek setelah koma adalah \"the fire\", yang menerima tindakan. Karena itu dipakai partisip pasif.\n\nArti: Terdorong angin kencang, api menjalar ke lereng bukit dalam hitungan jam."
+        },
+        {
+          "prompt": "Amelia Earhart, ______, disappeared over the Pacific in 1937.",
+          "options": [
+            "was a pioneering pilot",
+            "who a pioneering pilot",
+            "she was a pioneering pilot",
+            "a pioneering pilot"
+          ],
+          "notes": [
+            "Menambah verba tanpa penghubung",
+            "Setelah \"who\" harus ada verba",
+            "Klausa kedua tanpa penghubung",
+            null
+          ],
+          "answer": 3,
+          "explanation": "Frasa benda yang diapit koma menjelaskan nama di depannya. Ini disebut appositive dan tidak punya verba.\n\nArti: Amelia Earhart, seorang pilot perintis, hilang di atas Pasifik pada 1937."
+        },
+        {
+          "prompt": "After ______ the data, the researchers revised their hypothesis.",
+          "options": [
+            "analyzed",
+            "they analyzing",
+            "analyze",
+            "analyzing"
+          ],
+          "notes": [
+            "Setelah \"after\" harus ada subjek atau bentuk -ing",
+            "Klausa dengan subjek membutuhkan verba lengkap",
+            "Verba dasar tidak mengikuti preposisi",
+            null
+          ],
+          "answer": 3,
+          "explanation": "\"After\" tanpa subjek diikuti bentuk -ing. \"After they analyzed\" juga benar, tetapi tidak ada di pilihan.\n\nArti: Setelah menganalisis datanya, para peneliti merevisi hipotesis mereka."
+        },
+        {
+          "prompt": "The city plans ______ a new airport by the end of the decade.",
+          "options": [
+            "to build",
+            "building",
+            "build",
+            "for build"
+          ],
+          "notes": [
+            null,
+            "\"Plan\" tidak diikuti langsung oleh bentuk -ing",
+            "Dua verba berdampingan tanpa \"to\"",
+            "Preposisi tidak diikuti verba dasar"
+          ],
+          "answer": 0,
+          "explanation": "\"Plan\", \"decide\", \"hope\", dan \"agree\" diikuti to-infinitive.\n\nArti: Kota itu berencana membangun bandara baru sebelum dekade ini berakhir."
+        },
+        {
+          "prompt": "Commuters can avoid ______ in traffic by taking the early train.",
+          "options": [
+            "to get stuck",
+            "get stuck",
+            "getting stuck",
+            "got stuck"
+          ],
+          "notes": [
+            "\"Avoid\" tidak diikuti to-infinitive",
+            "Verba dasar tidak bisa menjadi objek",
+            null,
+            "Bentuk lampau tidak bisa menjadi objek"
+          ],
+          "answer": 2,
+          "explanation": "\"Avoid\", \"enjoy\", \"finish\", dan \"consider\" diikuti bentuk -ing.\n\nArti: Penglaju bisa menghindari macet dengan naik kereta pagi."
+        },
+        {
+          "prompt": "______ a second language well requires regular practice.",
+          "options": [
+            "Speak",
+            "Speaking",
+            "Spoken",
+            "Speaks"
+          ],
+          "notes": [
+            "Verba dasar menjadi perintah, tidak bisa menjadi subjek \"requires\"",
+            null,
+            "Kata sifat, tidak bisa membawa objek",
+            "Verba tanpa subjek"
+          ],
+          "answer": 1,
+          "explanation": "Subjek \"requires\" harus berupa benda. Bentuk -ing mengubah verba menjadi kata benda.\n\nArti: Menguasai percakapan dalam bahasa kedua membutuhkan latihan teratur."
+        },
+        {
+          "prompt": "The manuscript ______ in the cave is over two thousand years old.",
+          "options": [
+            "found",
+            "finding",
+            "was found",
+            "it found"
+          ],
+          "notes": [
+            null,
+            "Aktif, padahal naskahnya ditemukan",
+            "Menghasilkan dua verba utama",
+            "Subjek kedua tanpa penghubung"
+          ],
+          "answer": 0,
+          "explanation": "Verba utamanya \"is\". \"Found\" di sini singkatan dari \"which was found\".\n\nArti: Naskah yang ditemukan di gua itu berusia lebih dari dua ribu tahun."
+        },
+        {
+          "prompt": "The Nile, ______ through eleven countries, is one of the longest rivers in the world.",
+          "options": [
+            "flows",
+            "it flows",
+            "flowing",
+            "flowed"
+          ],
+          "notes": [
+            "Verba kedua tanpa penghubung",
+            "Klausa kedua tanpa penghubung",
+            null,
+            "Verba lampau kedua tanpa penghubung"
+          ],
+          "answer": 2,
+          "explanation": "Di antara koma hanya boleh ada keterangan. \"Flowing\" adalah singkatan dari \"which flows\".\n\nArti: Sungai Nil, yang mengalir melalui sebelas negara, adalah salah satu sungai terpanjang di dunia."
+        },
+        {
+          "prompt": "______ the summit, the climbers rested for an hour.",
+          "options": [
+            "Reached",
+            "They reached",
+            "Have reached",
+            "Having reached"
+          ],
+          "notes": [
+            "Bermakna pasif di posisi ini, padahal pendaki yang mencapai",
+            "Klausa kedua tanpa penghubung",
+            "Verba tanpa subjek",
+            null
+          ],
+          "answer": 3,
+          "explanation": "\"Having\" + V3 menandai tindakan yang selesai lebih dulu. Pelakunya sama dengan subjek setelah koma.\n\nArti: Setelah mencapai puncak, para pendaki beristirahat selama satu jam."
+        },
+        {
+          "prompt": "The new law makes it easier ______ small businesses to borrow money.",
+          "options": [
+            "to",
+            "for",
+            "that",
+            "of"
+          ],
+          "notes": [
+            "Menghasilkan \"to ... to borrow\" yang salah",
+            null,
+            "Harus diikuti klausa dengan verba lengkap",
+            "Tidak dipakai setelah \"easier\" untuk menyebut pelaku"
+          ],
+          "answer": 1,
+          "explanation": "Polanya \"easier for seseorang to melakukan sesuatu\".\n\nArti: Undang-undang baru itu memudahkan usaha kecil meminjam uang."
+        }
+      ]
+    },
+    {
+      "id": "structure-inversi",
+      "title": "Inversi, pengandaian, dan saran",
+      "module": "Structure",
+      "summary": "Tiga pola yang susunannya tidak biasa",
+      "minutes": 20,
+      "sections": [
+        {
+          "heading": "Kata negatif di awal",
+          "body": "Bila kalimat dibuka kata bermakna negatif atau pembatas, susunannya seperti kalimat tanya: kata bantu, subjek, verba.",
+          "code": "He rarely speaks in class.\nRarely does he speak in class.\n\nPemicunya: never, seldom, rarely, not only, not until,\n           only after, no sooner, hardly"
+        },
+        {
+          "heading": "Tiga pola pengandaian",
+          "body": "Cocokkan bagian `if` dengan bagian akibatnya. `Would` dan `will` tidak dipakai di bagian `if`.",
+          "code": "Fakta        : If you heat ice, it melts.\nTidak nyata  : If I had time, I would go.\nSudah lewat  : If I had had time, I would have gone.\n\nTanpa \"if\"   : Had I had time, I would have gone.\n               Should you need help, call me."
+        },
+        {
+          "heading": "Verba dasar setelah saran dan tuntutan",
+          "body": "Setelah `suggest`, `recommend`, `insist`, `require`, serta `it is essential` atau `important` + `that`, dipakai verba dasar untuk semua subjek. Tidak ada akhiran -s dan tidak ada bentuk lampau.",
+          "code": "They recommend that he see a doctor.\nIt is important that she be on time."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Seldom ______ in the southern part of the country.",
+          "options": [
+            "it snows",
+            "it does snow",
+            "does it snow",
+            "snows it"
+          ],
+          "notes": [
+            "Susunan biasa, padahal ada \"seldom\" di awal",
+            "Kata bantunya harus sebelum subjek",
+            null,
+            "Harus memakai kata bantu \"does\""
+          ],
+          "answer": 2,
+          "explanation": "Kata bermakna negatif di awal kalimat memaksa pembalikan: kata bantu, subjek, lalu verba dasar.\n\nArti: Jarang turun salju di bagian selatan negara itu."
+        },
+        {
+          "prompt": "______ the company known about the defect, it would have recalled the product.",
+          "options": [
+            "If",
+            "Had",
+            "Has",
+            "Should"
+          ],
+          "notes": [
+            "Harus \"if the company had known\"",
+            null,
+            "Tidak dipakai untuk pengandaian lampau",
+            "Diikuti verba dasar, bukan \"known\""
+          ],
+          "answer": 1,
+          "explanation": "\"Had the company known\" sama dengan \"if the company had known\". Bila \"if\" dihilangkan, \"had\" pindah ke depan.\n\nArti: Seandainya perusahaan itu tahu soal cacatnya, produk itu pasti sudah ditarik."
+        },
+        {
+          "prompt": "If water ______ to 100 degrees Celsius at sea level, it boils.",
+          "options": [
+            "is heated",
+            "heated",
+            "will be heated",
+            "were heated"
+          ],
+          "notes": [
+            null,
+            "Aktif dan tanpa pelaku, padahal air dipanaskan",
+            "\"Will\" tidak dipakai di bagian \"if\"",
+            "Untuk pengandaian, padahal ini fakta"
+          ],
+          "answer": 0,
+          "explanation": "Fakta umum memakai present tense di kedua bagian.\n\nArti: Bila air dipanaskan sampai 100 derajat Celsius di permukaan laut, air itu mendidih."
+        },
+        {
+          "prompt": "The doctor recommended that the patient ______ more water.",
+          "options": [
+            "drinks",
+            "drank",
+            "drinking",
+            "drink"
+          ],
+          "notes": [
+            "Tidak dipakai setelah \"recommend that\"",
+            "Tidak mengikuti waktu verba utamanya",
+            "Bukan verba lengkap untuk klausa",
+            null
+          ],
+          "answer": 3,
+          "explanation": "Setelah \"recommend\", \"suggest\", \"insist\", dan \"require\" + \"that\", dipakai verba dasar untuk semua subjek.\n\nArti: Dokter menyarankan agar pasien itu minum lebih banyak air."
+        },
+        {
+          "prompt": "On top of the hill ______ that dates from the twelfth century.",
+          "options": [
+            "stands a castle",
+            "it stands a castle",
+            "a castle standing",
+            "standing a castle"
+          ],
+          "notes": [
+            null,
+            "Subjeknya jadi ganda",
+            "Tidak ada verba utama",
+            "Tidak ada verba utama"
+          ],
+          "answer": 0,
+          "explanation": "Keterangan tempat di awal bisa diikuti verba lalu subjek. Di sini tidak perlu kata bantu.\n\nArti: Di atas bukit itu berdiri sebuah kastel dari abad kedua belas."
+        },
+        {
+          "prompt": "Not until 1920 ______ the right to vote throughout the United States.",
+          "options": [
+            "women gained",
+            "women did gain",
+            "did women gain",
+            "gained women"
+          ],
+          "notes": [
+            "Belum dibalik",
+            "Kata bantunya harus sebelum subjek",
+            null,
+            "Harus memakai kata bantu \"did\""
+          ],
+          "answer": 2,
+          "explanation": "\"Not until\" di awal memaksa pembalikan pada klausa utama.\n\nArti: Baru pada 1920 perempuan memperoleh hak pilih di seluruh Amerika Serikat."
+        },
+        {
+          "prompt": "If I ______ enough time, I would learn another language.",
+          "options": [
+            "have",
+            "had",
+            "would have",
+            "am having"
+          ],
+          "notes": [
+            "Berpasangan dengan \"will\", bukan \"would\"",
+            null,
+            "\"Would\" tidak dipakai di bagian \"if\"",
+            "Tidak cocok dengan \"would\" di akibatnya"
+          ],
+          "answer": 1,
+          "explanation": "Pengandaian masa kini: bentuk lampau di bagian \"if\", lalu \"would\" + verba dasar.\n\nArti: Seandainya punya cukup waktu, saya akan belajar satu bahasa lagi."
+        },
+        {
+          "prompt": "It is essential that every passenger ______ a seat belt.",
+          "options": [
+            "wears",
+            "wearing",
+            "to wear",
+            "wear"
+          ],
+          "notes": [
+            "Bentuk biasa, bukan subjunctive yang diuji di sini",
+            "Bukan verba lengkap",
+            "Tidak dipakai setelah \"that\" + subjek",
+            null
+          ],
+          "answer": 3,
+          "explanation": "\"It is essential / important / necessary that\" juga diikuti verba dasar.\n\nArti: Setiap penumpang wajib memakai sabuk pengaman."
+        },
+        {
+          "prompt": "Only after the storm had passed ______ to repair the damage.",
+          "options": [
+            "the crew began",
+            "did the crew begin",
+            "began the crew",
+            "the crew did begin"
+          ],
+          "notes": [
+            "Belum dibalik",
+            null,
+            "Harus memakai kata bantu \"did\"",
+            "Kata bantunya harus sebelum subjek"
+          ],
+          "answer": 1,
+          "explanation": "\"Only after\" di awal memaksa pembalikan. Yang dibalik klausa utamanya, bukan klausa setelah \"after\".\n\nArti: Baru setelah badai berlalu kru itu mulai memperbaiki kerusakan."
+        },
+        {
+          "prompt": "______ you need further information, please contact the registrar.",
+          "options": [
+            "Should",
+            "Would",
+            "Had",
+            "Do"
+          ],
+          "notes": [
+            null,
+            "Tidak dipakai untuk menggantikan \"if\"",
+            "Diikuti V3, bukan \"need\"",
+            "Membuat kalimat tanya"
+          ],
+          "answer": 0,
+          "explanation": "\"Should you need\" sama dengan \"if you should need\". Bentuk ini lazim di surat resmi.\n\nArti: Bila Anda membutuhkan informasi lebih lanjut, silakan hubungi bagian registrasi."
+        }
+      ]
+    },
+    {
+      "id": "written-expression",
+      "title": "Written Expression: menemukan yang salah",
+      "module": "Written Expression",
+      "summary": "Lima pola kesalahan yang paling sering muncul",
+      "minutes": 20,
+      "sections": [
+        {
+          "heading": "Periksa lima hal ini",
+          "body": "Pada bagian ini Anda mencari satu bagian yang salah. Periksa berurutan: kesesuaian subjek dan verba, tunggal atau jamak, bentuk kata, struktur sejajar, lalu perbandingan."
+        },
+        {
+          "heading": "Struktur sejajar",
+          "body": "Unsur yang dihubungkan `and`, `or`, atau `but` harus berbentuk sama.",
+          "code": "Salah : She enjoys reading, swimming, and to cook.\nBenar : She enjoys reading, swimming, and cooking."
+        },
+        {
+          "heading": "Bentuk kata dan jumlah",
+          "body": "Kata sifat menjelaskan kata benda, kata keterangan menjelaskan verba. `Many` untuk benda yang bisa dihitung, `much` untuk yang tidak bisa. `Information`, `equipment`, dan `advice` tidak punya bentuk jamak.",
+          "code": "Salah : The engine runs smooth.\nBenar : The engine runs smoothly.\n\nSalah : many equipments\nBenar : much equipment"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "The new system is [faster], [cheaper], and [more reliably] [than] the old one.",
+          "options": [
+            "A: faster",
+            "B: cheaper",
+            "C: more reliably",
+            "D: than"
+          ],
+          "answer": 2,
+          "explanation": "Seharusnya \"more reliable\". Harus sejajar dengan kata sifat \"faster\" dan \"cheaper\"."
+        },
+        {
+          "prompt": "Pilih kalimat yang benar.",
+          "options": [
+            "He is more taller than me.",
+            "They works in a laboratory.",
+            "She speaks French fluently.",
+            "Each of the students have a book."
+          ],
+          "notes": [
+            "Perbandingannya ganda, cukup \"taller\"",
+            "\"They\" memakai \"work\"",
+            null,
+            "\"Each\" memakai \"has\""
+          ],
+          "answer": 2,
+          "explanation": "Verbanya sesuai subjek, dan kata keterangan \"fluently\" menjelaskan verba \"speaks\"."
+        },
+        {
+          "prompt": "The students spent the afternoon [reading] articles, [taking] notes, and [to discuss] [their] findings.",
+          "options": [
+            "A: reading",
+            "B: taking",
+            "C: to discuss",
+            "D: their"
+          ],
+          "answer": 2,
+          "explanation": "Seharusnya \"discussing\". Tiga kegiatan dalam satu daftar harus berbentuk sama, dan dua yang pertama memakai -ing."
+        },
+        {
+          "prompt": "Mount Everest is [the most highest] [mountain] [above] [sea level].",
+          "options": [
+            "A: the most highest",
+            "B: mountain",
+            "C: above",
+            "D: sea level"
+          ],
+          "answer": 0,
+          "explanation": "Seharusnya \"the highest\". Kata sifat pendek memakai akhiran -est. \"Most\" dan \"-est\" tidak dipakai bersamaan."
+        },
+        {
+          "prompt": "The population of Tokyo is [larger] [than] [New York], [although] both cities are crowded.",
+          "options": [
+            "A: larger",
+            "B: than",
+            "C: New York",
+            "D: although"
+          ],
+          "answer": 2,
+          "explanation": "Seharusnya \"that of New York\". Yang dibandingkan harus setara: populasi dengan populasi, bukan populasi dengan kota."
+        },
+        {
+          "prompt": "[Gold] is [more heavier] [than] [most] other metals.",
+          "options": [
+            "A: Gold",
+            "B: more heavier",
+            "C: than",
+            "D: most"
+          ],
+          "answer": 1,
+          "explanation": "Seharusnya \"heavier\". \"More\" dan akhiran \"-er\" punya arti yang sama, jadi hanya boleh dipakai salah satu."
+        },
+        {
+          "prompt": "The lecture [was] both informative [or] [entertaining] [for] the audience.",
+          "options": [
+            "A: was",
+            "B: or",
+            "C: entertaining",
+            "D: for"
+          ],
+          "answer": 1,
+          "explanation": "Seharusnya \"and\". Pasangannya tetap: \"both ... and\", \"either ... or\", \"neither ... nor\", \"not only ... but also\"."
+        },
+        {
+          "prompt": "[Of] the two proposals, the second is [the least] expensive and [the] easier to [carry out].",
+          "options": [
+            "A: Of",
+            "B: the least",
+            "C: the",
+            "D: carry out"
+          ],
+          "answer": 1,
+          "explanation": "Seharusnya \"the less\". Untuk membandingkan dua hal dipakai \"less\" atau \"-er\". \"Least\" dan \"-est\" untuk tiga hal atau lebih."
+        },
+        {
+          "prompt": "The sculptor worked [slowly], [carefully], and [patient] [every day].",
+          "options": [
+            "A: slowly",
+            "B: carefully",
+            "C: patient",
+            "D: every day"
+          ],
+          "answer": 2,
+          "explanation": "Seharusnya \"patiently\". Ketiganya menjelaskan verba \"worked\", jadi semuanya harus kata keterangan."
+        },
+        {
+          "prompt": "The new engine [consumes] [as] much fuel [than] the older model [does].",
+          "options": [
+            "A: consumes",
+            "B: as",
+            "C: than",
+            "D: does"
+          ],
+          "answer": 2,
+          "explanation": "Seharusnya \"as\". Pola setaranya \"as much ... as\". \"Than\" hanya untuk bentuk \"more\", \"less\", atau \"-er\"."
+        }
+      ]
+    },
+    {
+      "id": "written-verba",
+      "title": "Verba dan kata ganti",
+      "module": "Written Expression",
+      "summary": "Kesesuaian jumlah, waktu, dan bentuk pasif",
+      "minutes": 18,
+      "sections": [
+        {
+          "heading": "Uji setiap verba dengan tiga pertanyaan",
+          "body": "Saat verba digarisbawahi, tanyakan berurutan.",
+          "list": [
+            "Siapa subjeknya, dan tunggal atau jamak?",
+            "Kapan terjadinya? Cari petunjuk seperti `in 1902`, `since`, atau `last week`",
+            "Subjeknya melakukan atau menerima tindakan?"
+          ]
+        },
+        {
+          "heading": "Petunjuk waktu",
+          "body": "Tahun atau waktu lampau yang pasti memakai simple past. `Since` dan `for` yang berlaku sampai sekarang memakai present perfect.",
+          "code": "The museum opened in 1902.\nThe museum has been open since 1902."
+        },
+        {
+          "heading": "Kata ganti",
+          "body": "Telusuri kata ganti ke kata benda yang diwakilinya, lalu cocokkan jumlah dan posisinya.",
+          "code": "Subjek       : I, he, she, they\nObjek        : me, him, her, them\nKepemilikan  : my, his, her, their, its\nDiri sendiri : myself, himself, herself, themselves"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "The results [of] the survey [was] published [in] a scientific journal [last] spring.",
+          "options": [
+            "A: of",
+            "B: was",
+            "C: in",
+            "D: last"
+          ],
+          "answer": 1,
+          "explanation": "Seharusnya \"were\". Subjeknya \"the results\", jamak. \"The survey\" hanya bagian dari frasa penjelas."
+        },
+        {
+          "prompt": "[Scientists] say that bees [has] been [known] to recognize [human] faces.",
+          "options": [
+            "A: Scientists",
+            "B: has",
+            "C: known",
+            "D: human"
+          ],
+          "answer": 1,
+          "explanation": "Seharusnya \"have\". \"Bees\" jamak, jadi kata bantunya \"have\"."
+        },
+        {
+          "prompt": "The museum, [designed] [by] a local architect, [has opened] [in] 1902.",
+          "options": [
+            "A: designed",
+            "B: by",
+            "C: has opened",
+            "D: in"
+          ],
+          "answer": 2,
+          "explanation": "Seharusnya \"opened\". Waktu lampau yang pasti, seperti \"in 1902\", memakai simple past, bukan present perfect."
+        },
+        {
+          "prompt": "The letter [displayed] [in] the lobby was [wrote] by a soldier [during] the war.",
+          "options": [
+            "A: displayed",
+            "B: in",
+            "C: wrote",
+            "D: during"
+          ],
+          "answer": 2,
+          "explanation": "Seharusnya \"written\". Bentuk pasif memakai \"was\" + V3. \"Wrote\" adalah V2."
+        },
+        {
+          "prompt": "[Whales] [breathe] air [through] [its] blowholes.",
+          "options": [
+            "A: Whales",
+            "B: breathe",
+            "C: through",
+            "D: its"
+          ],
+          "answer": 3,
+          "explanation": "Seharusnya \"their\". Kata ganti harus cocok dengan \"whales\" yang jamak."
+        },
+        {
+          "prompt": "[Before] the meeting, my colleague and [me] [were] asked [to present] the results.",
+          "options": [
+            "A: Before",
+            "B: me",
+            "C: were",
+            "D: to present"
+          ],
+          "answer": 1,
+          "explanation": "Seharusnya \"I\". Posisinya subjek, jadi \"I\". Cara cepat memeriksanya: hilangkan \"my colleague and\", lalu baca lagi."
+        },
+        {
+          "prompt": "Since 1990, the [population] [of] the town [grew] [rapidly].",
+          "options": [
+            "A: population",
+            "B: of",
+            "C: grew",
+            "D: rapidly"
+          ],
+          "answer": 2,
+          "explanation": "Seharusnya \"has grown\". \"Since\" + titik waktu berarti berlangsung sampai sekarang, jadi present perfect."
+        },
+        {
+          "prompt": "The farmers let the [fields] [to rest] [for] a year after [each] harvest.",
+          "options": [
+            "A: fields",
+            "B: to rest",
+            "C: for",
+            "D: each"
+          ],
+          "answer": 1,
+          "explanation": "Seharusnya \"rest\". \"Let\" dan \"make\" diikuti objek lalu verba dasar tanpa \"to\"."
+        },
+        {
+          "prompt": "The children [dressed] [themself] [before] [going] to school.",
+          "options": [
+            "A: dressed",
+            "B: themself",
+            "C: before",
+            "D: going"
+          ],
+          "answer": 1,
+          "explanation": "Seharusnya \"themselves\". \"Children\" jamak, jadi kata ganti refleksifnya \"themselves\"."
+        },
+        {
+          "prompt": "The visitors [who] arrived [late] [had to] [sat] in the last row.",
+          "options": [
+            "A: who",
+            "B: late",
+            "C: had to",
+            "D: sat"
+          ],
+          "answer": 3,
+          "explanation": "Seharusnya \"sit\". \"Have to\", \"must\", \"can\", dan kata bantu sejenis diikuti verba dasar."
+        }
+      ]
+    },
+    {
+      "id": "written-kata",
+      "title": "Bentuk kata, jumlah, dan preposisi",
+      "module": "Written Expression",
+      "summary": "Menemukan kesalahan dari posisi katanya",
+      "minutes": 18,
+      "sections": [
+        {
+          "heading": "Posisi menentukan bentuk kata",
+          "body": "Anda tidak perlu tahu arti katanya. Lihat posisinya di kalimat.",
+          "code": "the ______ of        kata benda        the strength of\n______ + kata benda  kata sifat        natural resources\nverba + ______       kata keterangan   works carefully\nis / seems ______    kata sifat        seems careful"
+        },
+        {
+          "heading": "Bisa dihitung atau tidak",
+          "body": "`Many`, `few`, dan `fewer` untuk benda yang bisa dihitung. `Much`, `little`, dan `less` untuk yang tidak.\n\nBeberapa kata yang sering diuji tidak punya bentuk jamak: `information`, `advice`, `equipment`, `furniture`, `knowledge`, `research`, dan `evidence`."
+        },
+        {
+          "heading": "Pasangan preposisi",
+          "body": "Preposisi sering tidak bisa diterjemahkan langsung. Hafalkan bersama kata depannya.",
+          "code": "consist of        differ from       depend on\nprefer A to B     capable of        interested in\nsimilar to        responsible for   known for"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "[Many informations] [about the planet] [was collected] [by the probe].",
+          "options": [
+            "A: Many informations",
+            "B: about the planet",
+            "C: was collected",
+            "D: by the probe"
+          ],
+          "answer": 0,
+          "explanation": "Seharusnya \"Much information\". \"Information\" tidak bisa dihitung, jadi tidak punya bentuk jamak. Verba tunggal \"was\" sudah tepat."
+        },
+        {
+          "prompt": "The chemist [handled] the acid [very] [careful] [while] wearing gloves.",
+          "options": [
+            "A: handled",
+            "B: very",
+            "C: careful",
+            "D: while"
+          ],
+          "answer": 2,
+          "explanation": "Seharusnya \"carefully\". Yang dijelaskan adalah verba \"handled\", jadi diperlukan kata keterangan."
+        },
+        {
+          "prompt": "The region [is] [rich] [in] [nature] resources.",
+          "options": [
+            "A: is",
+            "B: rich",
+            "C: in",
+            "D: nature"
+          ],
+          "answer": 3,
+          "explanation": "Seharusnya \"natural\". Kata di depan \"resources\" harus kata sifat."
+        },
+        {
+          "prompt": "There were [less] [visitors] [at] the park this year [than] last year.",
+          "options": [
+            "A: less",
+            "B: visitors",
+            "C: at",
+            "D: than"
+          ],
+          "answer": 0,
+          "explanation": "Seharusnya \"fewer\". \"Visitors\" bisa dihitung, jadi \"fewer\". \"Less\" untuk yang tidak bisa dihitung, seperti \"less water\"."
+        },
+        {
+          "prompt": "[The] bridge took five [year] [to build] and [cost] millions of dollars.",
+          "options": [
+            "A: The",
+            "B: year",
+            "C: to build",
+            "D: cost"
+          ],
+          "answer": 1,
+          "explanation": "Seharusnya \"years\". Angka lebih dari satu diikuti kata benda jamak."
+        },
+        {
+          "prompt": "He was [an] professor [of] history [at] the university [for] thirty years.",
+          "options": [
+            "A: an",
+            "B: of",
+            "C: at",
+            "D: for"
+          ],
+          "answer": 0,
+          "explanation": "Seharusnya \"a\". \"An\" dipakai sebelum bunyi vokal. \"Professor\" dimulai dengan bunyi konsonan."
+        },
+        {
+          "prompt": "The novel [differs] [than] the film [in] several [important] ways.",
+          "options": [
+            "A: differs",
+            "B: than",
+            "C: in",
+            "D: important"
+          ],
+          "answer": 1,
+          "explanation": "Seharusnya \"from\". Pasangannya \"differ from\" dan \"different from\"."
+        },
+        {
+          "prompt": "[Much] [of] the students [in] the class [speak] two languages.",
+          "options": [
+            "A: Much",
+            "B: of",
+            "C: in",
+            "D: speak"
+          ],
+          "answer": 0,
+          "explanation": "Seharusnya \"Many\". \"Students\" bisa dihitung. Verba \"speak\" juga menunjukkan subjeknya jamak."
+        },
+        {
+          "prompt": "[An] hour [of] exercise each day can [improve] your [healthy].",
+          "options": [
+            "A: An",
+            "B: of",
+            "C: improve",
+            "D: healthy"
+          ],
+          "answer": 3,
+          "explanation": "Seharusnya \"health\". Setelah \"your\" diperlukan kata benda. \"Healthy\" adalah kata sifat."
+        },
+        {
+          "prompt": "The invention of the telephone [changed] [the way] people [communicate] over long [distant].",
+          "options": [
+            "A: changed",
+            "B: the way",
+            "C: communicate",
+            "D: distant"
+          ],
+          "answer": 3,
+          "explanation": "Seharusnya \"distances\". Setelah kata sifat \"long\" diperlukan kata benda. \"Distant\" adalah kata sifat."
+        }
+      ]
+    },
+    {
+      "id": "listening-idiom",
+      "title": "Percakapan pendek: ungkapan",
+      "module": "Listening",
+      "summary": "Ungkapan sehari-hari yang menentukan jawaban",
+      "minutes": 18,
+      "sections": [
+        {
+          "heading": "Ungkapan tidak bisa diartikan per kata",
+          "body": "Di bagian percakapan pendek, satu ungkapan sering menentukan jawabannya. Pilihan yang mengambil arti harfiahnya hampir selalu pengecoh."
+        },
+        {
+          "heading": "Ungkapan menurut maksudnya",
+          "body": "Lebih mudah diingat bila dikelompokkan menurut fungsinya di percakapan.",
+          "code": "Setuju      : You can say that again. Tell me about it.\nMenolak     : I'd love to, but ... I'd better not.\nSaran       : Why don't you ... If I were you, ...\nRagu        : I've had second thoughts. I'd think twice.\nSibuk       : I'm tied up. I'm swamped.\nTerlupa     : It slipped my mind."
+        },
+        {
+          "heading": "Verba dengan partikel",
+          "body": "Partikel kecil mengubah arti seluruhnya.",
+          "code": "call off  membatalkan      put off   menunda\nturn in   menyerahkan      turn down menolak\nrun into  bertemu          run out   kehabisan\npick up   menjemput, membeli sambil lewat"
+        },
+        {
+          "heading": "Cara mengerjakan",
+          "body": "Putar tiap percakapan sekali saja, seperti di tes. Pilih jawaban, lalu baca transkripnya setelah semua soal diperiksa."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What does the woman mean?",
+          "audio": [
+            "Did you manage to get tickets for the concert?",
+            "By the skin of my teeth. They sold out right after me."
+          ],
+          "options": [
+            "She could not get any tickets.",
+            "She sold her tickets to someone.",
+            "She has to see a dentist.",
+            "She barely managed to get the tickets."
+          ],
+          "notes": [
+            "\"Right after me\" berarti ia masih kebagian",
+            "\"Sold out\" berarti habis terjual",
+            "Pengecoh dari kata \"teeth\"",
+            null
+          ],
+          "answer": 3,
+          "explanation": "\"By the skin of my teeth\" berarti nyaris gagal, tetapi berhasil."
+        },
+        {
+          "prompt": "What does the woman suggest the man do?",
+          "audio": [
+            "I've been trying to fix this printer all morning.",
+            "Why don't you give it a rest and call the technician?"
+          ],
+          "options": [
+            "Take a nap before continuing",
+            "Buy a new printer",
+            "Stop trying and ask an expert for help",
+            "Fix the printer in the afternoon"
+          ],
+          "notes": [
+            "Pengecoh dari kata \"rest\"",
+            "Tidak disebut",
+            null,
+            "Ia menyarankan memanggil teknisi"
+          ],
+          "answer": 2,
+          "explanation": "\"Give it a rest\" berarti berhenti dulu melakukan sesuatu. \"Why don't you\" adalah pembuka saran, bukan pertanyaan alasan."
+        },
+        {
+          "prompt": "What does the woman say about her roommate?",
+          "audio": [
+            "How are you getting along with your new roommate?",
+            "We really hit it off."
+          ],
+          "options": [
+            "They became friends quickly.",
+            "They had an argument.",
+            "They were in a small accident.",
+            "They rarely see each other."
+          ],
+          "notes": [
+            null,
+            "Pengecoh dari kata \"hit\"",
+            "Arti harfiah \"hit\"",
+            "Tidak disebut"
+          ],
+          "answer": 0,
+          "explanation": "\"Hit it off\" berarti langsung cocok sejak awal bertemu."
+        },
+        {
+          "prompt": "What does the woman mean?",
+          "audio": [
+            "Are you going to Professor Lane's party on Friday?",
+            "I wouldn't miss it for the world."
+          ],
+          "options": [
+            "She will be traveling on Friday.",
+            "She missed the last party.",
+            "She does not know the professor.",
+            "She will definitely go to the party."
+          ],
+          "notes": [
+            "Pengecoh dari kata \"world\"",
+            "\"Miss\" di sini berarti melewatkan, dan ia tidak akan melakukannya",
+            "Tidak disebut",
+            null
+          ],
+          "answer": 3,
+          "explanation": "\"I wouldn't miss it for the world\" berarti pasti datang, apa pun yang terjadi."
+        },
+        {
+          "prompt": "What does the woman mean?",
+          "audio": [
+            "Could you help me move on Saturday?",
+            "I'd love to, but I'm tied up all weekend."
+          ],
+          "options": [
+            "She will help on Sunday.",
+            "She is too busy to help.",
+            "She is moving too.",
+            "She needs some rope for the boxes."
+          ],
+          "notes": [
+            "\"All weekend\" mencakup Minggu",
+            null,
+            "Yang pindah si laki-laki",
+            "Pengecoh dari kata \"tied\""
+          ],
+          "answer": 1,
+          "explanation": "\"Tied up\" berarti sibuk. Kata \"but\" setelah \"I'd love to\" hampir selalu diikuti penolakan."
+        },
+        {
+          "prompt": "What can be said about the exam?",
+          "audio": [
+            "I thought the exam would be easy.",
+            "So did I, but boy, were we wrong!"
+          ],
+          "options": [
+            "It was difficult for both of them.",
+            "It was as easy as they expected.",
+            "Only the man found it hard.",
+            "They answered every question wrong."
+          ],
+          "notes": [
+            null,
+            "\"Were we wrong\" menyatakan sebaliknya",
+            "\"So did I\" dan \"we\" mencakup keduanya",
+            "Yang salah perkiraannya, bukan semua jawabannya"
+          ],
+          "answer": 0,
+          "explanation": "\"Were we wrong\" adalah seruan, bukan pertanyaan. Artinya perkiraan mereka keliru."
+        },
+        {
+          "prompt": "What does the woman suggest?",
+          "audio": [
+            "I still can't solve this problem.",
+            "Why not sleep on it?"
+          ],
+          "options": [
+            "Studying in the bedroom",
+            "Asking a classmate for the answer",
+            "Waiting until the next day to continue",
+            "Working on it all night"
+          ],
+          "notes": [
+            "Pengecoh dari kata \"sleep\"",
+            "Tidak disebut",
+            null,
+            "Kebalikan dari sarannya"
+          ],
+          "answer": 2,
+          "explanation": "\"Sleep on it\" berarti menunda keputusan atau pekerjaan sampai besok."
+        },
+        {
+          "prompt": "What does the woman mean?",
+          "audio": [
+            "Do you think I should drop the statistics course?",
+            "That's up to you, but I'd think twice."
+          ],
+          "options": [
+            "The man should take the course twice.",
+            "The man must decide today.",
+            "She has already dropped the course.",
+            "The man should consider it carefully."
+          ],
+          "notes": [
+            "Pengecoh dari kata \"twice\"",
+            "Tidak ada batas waktu yang disebut",
+            "Tidak disebut",
+            null
+          ],
+          "answer": 3,
+          "explanation": "\"Think twice\" berarti pikirkan baik-baik, biasanya karena pembicara kurang setuju."
+        },
+        {
+          "prompt": "What does the woman mean?",
+          "audio": [
+            "Have you run into Karen lately?",
+            "Not since she moved to Boston."
+          ],
+          "options": [
+            "She ran a race with Karen.",
+            "She has not seen Karen since Karen moved.",
+            "She visited Karen in Boston.",
+            "Karen is going to move soon."
+          ],
+          "notes": [
+            "Arti harfiah \"run\"",
+            null,
+            "Ia berkata tidak pernah bertemu",
+            "Karen sudah pindah"
+          ],
+          "answer": 1,
+          "explanation": "\"Run into\" berarti bertemu tanpa sengaja."
+        },
+        {
+          "prompt": "What does the woman mean?",
+          "audio": [
+            "That was a tough interview. Did I do all right?",
+            "You passed with flying colors."
+          ],
+          "options": [
+            "The man dressed too brightly.",
+            "The man nearly failed.",
+            "The man must come back for another interview.",
+            "The man did extremely well."
+          ],
+          "notes": [
+            "Pengecoh dari kata \"colors\"",
+            "Kebalikan dari maksudnya",
+            "Tidak disebut",
+            null
+          ],
+          "answer": 3,
+          "explanation": "\"With flying colors\" berarti berhasil dengan hasil sangat baik."
+        }
+      ]
+    },
+    {
+      "id": "listening-implikasi",
+      "title": "Percakapan pendek: maksud tersirat",
+      "module": "Listening",
+      "summary": "Menarik kesimpulan dari jawaban tidak langsung",
+      "minutes": 18,
+      "sections": [
+        {
+          "heading": "Jawabannya jarang diucapkan",
+          "body": "Soal dengan kata `imply`, `suggest`, atau `probably` meminta kesimpulan. Tanyakan: setelah mendengar kalimat ini, apa yang akan dilakukan pendengarnya?",
+          "code": "Should we take the elevator?\nIt's only one floor up.\n\nTidak ada kata \"stairs\", tetapi maksudnya naik tangga saja."
+        },
+        {
+          "heading": "Pengandaian berarti tidak terjadi",
+          "body": "Bentuk `could have`, `would have`, dan `if only` menyatakan kebalikan dari kenyataan.",
+          "code": "You could have called me.   = Kamu tidak menelepon.\nI would have, if I had known. = Saya tidak melakukannya.\nI was going to, but ...     = Tidak jadi."
+        },
+        {
+          "heading": "Soal tempat dan pekerjaan",
+          "body": "Untuk soal seperti \"Where does this conversation take place?\", kumpulkan dua atau tiga kata kunci. Satu kata saja bisa menjebak."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What does the woman imply?",
+          "audio": [
+            "Have you returned the books to the library?",
+            "I was going to, but the library had already closed."
+          ],
+          "options": [
+            "She returned the books late.",
+            "She works at the library.",
+            "She still has the books.",
+            "She could not find the books."
+          ],
+          "notes": [
+            "Bukunya belum dikembalikan",
+            "Tidak disebut",
+            null,
+            "Masalahnya perpustakaan tutup"
+          ],
+          "answer": 2,
+          "explanation": "\"I was going to, but\" berarti niatnya ada, tetapi tidak jadi dilakukan."
+        },
+        {
+          "prompt": "What does the woman imply?",
+          "audio": [
+            "I'd like to see Dr. Harris this afternoon.",
+            "Dr. Harris won't be back until Thursday."
+          ],
+          "options": [
+            "Dr. Harris will arrive this afternoon.",
+            "The man cannot see Dr. Harris today.",
+            "The man should come before Thursday.",
+            "Dr. Harris no longer works there."
+          ],
+          "notes": [
+            "Baru kembali Kamis",
+            null,
+            "Sebelum Kamis dokternya tidak ada",
+            "Ia akan kembali"
+          ],
+          "answer": 1,
+          "explanation": "\"Not until Thursday\" berarti baru ada mulai Kamis."
+        },
+        {
+          "prompt": "What does the woman suggest the man do?",
+          "audio": [
+            "If only I had started this paper earlier.",
+            "Well, there's always the tutoring center."
+          ],
+          "options": [
+            "Get help at the tutoring center",
+            "Start another paper",
+            "Apply for a job as a tutor",
+            "Ask for more time"
+          ],
+          "notes": [
+            null,
+            "Tidak disebut",
+            "Pengecoh dari kata \"tutoring\"",
+            "Tidak disebut"
+          ],
+          "answer": 0,
+          "explanation": "\"There's always ...\" dipakai untuk menawarkan jalan keluar yang masih tersedia."
+        },
+        {
+          "prompt": "What does the woman imply?",
+          "audio": [
+            "The bus was late again, so I missed the quiz.",
+            "You could have called me for a ride."
+          ],
+          "options": [
+            "She was on the same bus.",
+            "She called the man this morning.",
+            "She would have driven the man to campus.",
+            "She missed the quiz too."
+          ],
+          "notes": [
+            "Ia menawarkan kendaraannya sendiri",
+            "\"Could have\" berarti tidak terjadi",
+            null,
+            "Tidak disebut"
+          ],
+          "answer": 2,
+          "explanation": "\"Could have\" + V3 menyatakan kemungkinan yang tidak terjadi. Si laki-laki tidak meneleponnya."
+        },
+        {
+          "prompt": "What does the woman say about Jim?",
+          "audio": [
+            "So Jim passed chemistry after all?",
+            "Only because he studied every single night."
+          ],
+          "options": [
+            "He failed in spite of studying.",
+            "He passed because he worked hard.",
+            "He studied only one night.",
+            "He found chemistry easy."
+          ],
+          "notes": [
+            "Ia lulus",
+            null,
+            "\"Every single night\" berarti setiap malam",
+            "Ia harus belajar setiap malam"
+          ],
+          "answer": 1,
+          "explanation": "\"Only because\" menekankan satu-satunya sebab ia lulus."
+        },
+        {
+          "prompt": "Where does this conversation probably take place?",
+          "audio": [
+            "I'll have the chicken, please.",
+            "And would you like soup or salad with that?"
+          ],
+          "options": [
+            "In a grocery store",
+            "On a farm",
+            "In a cooking class",
+            "In a restaurant"
+          ],
+          "notes": [
+            "Penjual bahan makanan tidak menawarkan pendamping",
+            "Pengecoh dari kata \"chicken\"",
+            "Tidak ada petunjuk belajar memasak",
+            null
+          ],
+          "answer": 3,
+          "explanation": "\"I'll have\" adalah cara memesan makanan, dan si perempuan menawarkan pendampingnya."
+        },
+        {
+          "prompt": "What will the woman probably do?",
+          "audio": [
+            "I've got two tickets for tonight's game. Want to come?",
+            "I have a chemistry midterm tomorrow morning."
+          ],
+          "options": [
+            "Stay home and study",
+            "Go to the game with the man",
+            "Buy her own ticket",
+            "Take the exam tonight"
+          ],
+          "notes": [
+            null,
+            "Ujiannya menjadi alasan menolak",
+            "Tidak disebut",
+            "Ujiannya besok pagi"
+          ],
+          "answer": 0,
+          "explanation": "Penolakan sering tidak langsung. Menyebut kewajiban lain sebagai jawaban ajakan berarti menolak."
+        },
+        {
+          "prompt": "What does the woman imply?",
+          "audio": [
+            "Should we take the elevator?",
+            "It's only one floor up."
+          ],
+          "options": [
+            "The elevator is out of order.",
+            "They are on the wrong floor.",
+            "They should use the stairs.",
+            "They should wait for the elevator."
+          ],
+          "notes": [
+            "Tidak disebut",
+            "Tidak disebut",
+            null,
+            "Jaraknya terlalu dekat untuk itu"
+          ],
+          "answer": 2,
+          "explanation": "\"It's only one floor\" berarti dekat, jadi tidak perlu lift."
+        },
+        {
+          "prompt": "What does the woman imply about Anna?",
+          "audio": [
+            "I hear Anna is going to study in Japan.",
+            "She was, until she got the job offer."
+          ],
+          "options": [
+            "She is already in Japan.",
+            "She has changed her plans.",
+            "She was offered a job in Japan.",
+            "She has finished her studies."
+          ],
+          "notes": [
+            "Rencananya batal",
+            null,
+            "Lokasi pekerjaannya tidak disebut",
+            "Tidak disebut"
+          ],
+          "answer": 1,
+          "explanation": "\"She was, until\" berarti rencana itu berlaku dulu dan sekarang tidak lagi."
+        },
+        {
+          "prompt": "What does the woman imply?",
+          "audio": [
+            "This coat is perfect, but it's more than I wanted to spend.",
+            "It goes on sale next Monday."
+          ],
+          "options": [
+            "The man should wait and buy it later.",
+            "The coat will not be available until Monday.",
+            "The man should look for another store.",
+            "The price will go up on Monday."
+          ],
+          "notes": [
+            null,
+            "Mantelnya sudah ada sekarang",
+            "Tidak disebut",
+            "\"On sale\" berarti turun harga"
+          ],
+          "answer": 0,
+          "explanation": "\"Go on sale\" berarti mulai didiskon. Itu solusi untuk masalah harganya."
+        }
+      ]
+    },
+    {
+      "id": "listening-panjang",
+      "title": "Percakapan panjang dan ceramah",
+      "module": "Listening",
+      "summary": "Menangkap topik, detail, dan penutup dalam sekali dengar",
+      "minutes": 20,
+      "sections": [
+        {
+          "heading": "Baca pilihan sebelum rekaman diputar",
+          "body": "Dari pilihan jawaban Anda bisa menebak yang akan ditanyakan. Bila keempatnya nama hari, dengarkan hari. Bila keempatnya diawali `To`, dengarkan alasan."
+        },
+        {
+          "heading": "Urutan soal mengikuti rekaman",
+          "body": "Soal pertama biasanya tentang topik dan jawabannya ada di kalimat pembuka. Soal terakhir biasanya tentang bagian penutup, seperti rencana atau tugas berikutnya."
+        },
+        {
+          "heading": "Kata penanda",
+          "body": "Setelah kata berikut, pembicara biasanya menyebut hal yang akan ditanyakan.",
+          "code": "Perbandingan : instead of, unlike, but, however\nSebab        : because, that's why, so\nTambahan     : also, besides\nUrutan       : first, later, finally\nPenekanan    : the real reason, surprisingly"
+        },
+        {
+          "heading": "Tentang latihan ini",
+          "body": "Ada satu percakapan dan satu ceramah, masing-masing lima soal. Di tes ITP mencatat umumnya tidak diperbolehkan, jadi berlatihlah tanpa catatan."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Why was the second floor noisy?",
+          "talk": [
+            "Hi, I'm looking for a quiet place to study. The second floor was really noisy today.",
+            "That's because they're replacing the windows there. The work should be finished by Friday.",
+            "Is there anywhere else I can go? I have a history paper due on Thursday.",
+            "You could reserve a study room on the fourth floor. They're free for students, but you can only book one for two hours at a time.",
+            "That sounds good. Do I sign up here?",
+            "No, you do it online with your student number. And if you need old newspapers for your paper, they're in the basement.",
+            "Actually, I do. Can I borrow them?",
+            "I'm afraid not, but you can scan as many pages as you like."
+          ],
+          "options": [
+            "Students were holding a meeting.",
+            "Furniture was being moved.",
+            "A class was being taught there.",
+            "The windows are being replaced."
+          ],
+          "notes": [
+            "Tidak disebut",
+            "Tidak disebut",
+            "Tidak disebut",
+            null
+          ],
+          "answer": 3,
+          "explanation": "Si perempuan berkata \"they're replacing the windows there\"."
+        },
+        {
+          "prompt": "When is the man's paper due?",
+          "options": [
+            "On Friday",
+            "On Thursday",
+            "Today",
+            "Next Monday"
+          ],
+          "notes": [
+            "Hari selesainya pekerjaan jendela",
+            null,
+            "Tidak disebut",
+            "Tidak disebut"
+          ],
+          "answer": 1,
+          "explanation": "Dua hari disebut dalam percakapan. Catat hari beserta kejadiannya: Kamis untuk makalah, Jumat untuk jendela."
+        },
+        {
+          "prompt": "What does the woman say about the study rooms?",
+          "options": [
+            "Students must pay a small fee.",
+            "They are on the second floor.",
+            "Each reservation is limited to two hours.",
+            "They are only for history students."
+          ],
+          "notes": [
+            "Ruangannya gratis",
+            "Letaknya di lantai empat",
+            null,
+            "Untuk semua mahasiswa"
+          ],
+          "answer": 2,
+          "explanation": "\"You can only book one for two hours at a time\" diungkapkan ulang menjadi \"limited to two hours\"."
+        },
+        {
+          "prompt": "How can the man reserve a study room?",
+          "options": [
+            "On the Internet",
+            "At the front desk",
+            "By telephone",
+            "Through his professor"
+          ],
+          "notes": [
+            null,
+            "Ia bertanya \"here?\" dan dijawab \"no\"",
+            "Tidak disebut",
+            "Tidak disebut"
+          ],
+          "answer": 0,
+          "explanation": "\"You do it online with your student number.\""
+        },
+        {
+          "prompt": "What can the man do with the old newspapers?",
+          "options": [
+            "Take them home",
+            "Buy copies of them",
+            "Have them sent to the fourth floor",
+            "Scan pages from them"
+          ],
+          "notes": [
+            "\"I'm afraid not\" berarti tidak boleh dipinjam",
+            "Tidak disebut",
+            "Tidak disebut",
+            null
+          ],
+          "answer": 3,
+          "explanation": "Koran tidak bisa dipinjam, tetapi halamannya boleh dipindai sebanyak yang dibutuhkan."
+        },
+        {
+          "prompt": "What is the talk mainly about?",
+          "talk": [
+            "Good morning. Today I'd like to talk about how lighthouses became useful to sailors. Early lighthouses burned wood or coal on top of a tower. The fires were smoky, and on a foggy night sailors could hardly see them. Later, oil lamps with curved mirrors were introduced, but much of the light was still lost. The real breakthrough came in the 1820s, when a French physicist named Augustin Fresnel designed a new kind of lens. Instead of one thick piece of glass, it used many thin rings of glass arranged around the lamp. The rings bent the light into a single strong beam that could be seen from more than thirty kilometers away. Because the lens was made of thin sections, it also weighed far less than an ordinary lens of the same power. Today most ships navigate by satellite, and many lighthouses have been closed or turned into museums. For next week, please read chapter six, which explains how individual lighthouses were given their own flashing patterns."
+          ],
+          "options": [
+            "Improvements in the light used in lighthouses",
+            "The life of Augustin Fresnel",
+            "Navigation by satellite",
+            "The dangers of sea travel"
+          ],
+          "notes": [
+            null,
+            "Ia hanya disebut sebagai perancang lensa",
+            "Hanya disebut sekilas di akhir",
+            "Bukan pokok bahasannya"
+          ],
+          "answer": 0,
+          "explanation": "Ceramahnya berurutan dari api kayu, lampu minyak, sampai lensa Fresnel. Topik biasanya diumumkan di kalimat pembuka."
+        },
+        {
+          "prompt": "What was the problem with the early fires?",
+          "options": [
+            "They were too expensive.",
+            "They damaged the lenses.",
+            "They were difficult to see in fog.",
+            "They could not be lit at night."
+          ],
+          "notes": [
+            "Biaya tidak disebut",
+            "Lensa belum dipakai saat itu",
+            null,
+            "Masalahnya kabut, bukan malamnya"
+          ],
+          "answer": 2,
+          "explanation": "\"On a foggy night sailors could hardly see them.\" \"Hardly\" berarti hampir tidak."
+        },
+        {
+          "prompt": "How was Fresnel's lens different from an ordinary lens?",
+          "options": [
+            "It used only curved mirrors.",
+            "It was made of many thin rings of glass.",
+            "It was a single thick piece of glass.",
+            "It burned a new kind of oil."
+          ],
+          "notes": [
+            "Itu cara sebelum lensa Fresnel",
+            null,
+            "Itu lensa biasa",
+            "Lensa tidak membakar apa pun"
+          ],
+          "answer": 1,
+          "explanation": "Kata \"instead of\" menandai perbandingan, dan bagian setelahnya sering ditanyakan."
+        },
+        {
+          "prompt": "What additional advantage of the lens does the speaker mention?",
+          "options": [
+            "It was easier to clean.",
+            "It did not need a lamp.",
+            "It could be repaired by sailors.",
+            "It weighed less."
+          ],
+          "notes": [
+            "Tidak disebut",
+            "Cincin kacanya disusun mengelilingi lampu",
+            "Tidak disebut",
+            null
+          ],
+          "answer": 3,
+          "explanation": "\"It also weighed far less than an ordinary lens.\" Kata \"also\" menandai keuntungan tambahan."
+        },
+        {
+          "prompt": "What will the students read about for next week?",
+          "options": [
+            "Lighthouse museums",
+            "Satellite navigation",
+            "French physicists",
+            "The flashing patterns of lighthouses"
+          ],
+          "notes": [
+            "Hanya disebut sebagai nasib mercusuar sekarang",
+            "Bukan isi bab enam",
+            "Tidak disebut",
+            null
+          ],
+          "answer": 3,
+          "explanation": "Tugas untuk pertemuan berikutnya hampir selalu ada di kalimat terakhir ceramah."
+        }
+      ]
+    },
+    {
+      "id": "reading-gagasan",
+      "title": "Gagasan utama dan detail",
+      "module": "Reading",
+      "summary": "Teks tentang peralihan bahan baku kertas",
+      "minutes": 20,
+      "sections": [
+        {
+          "heading": "Gagasan utama",
+          "body": "Jawaban yang benar mencakup semua paragraf. Coret pilihan yang hanya membahas satu paragraf (terlalu sempit) dan pilihan yang lebih luas daripada isi teks."
+        },
+        {
+          "heading": "Soal detail",
+          "body": "Soal yang dibuka `According to the passage` jawabannya tertulis di teks, tetapi memakai kata lain. Cari kata kunci dari soal, temukan kalimatnya, lalu cocokkan artinya.",
+          "code": "Teks    : strong and long-lasting\nJawaban : durable\n\nTeks    : came within the reach of ordinary families\nJawaban : more families could afford"
+        },
+        {
+          "heading": "Atur waktu",
+          "body": "Ada 5 teks untuk 55 menit, jadi sekitar 11 menit per teks. Untuk latihan ini, coba selesaikan 10 soalnya dalam 11 menit."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What does the passage mainly discuss?",
+          "passage": "Until the middle of the nineteenth century, most paper in Europe and North America was made from old rags. Linen and cotton cloth was sorted, soaked, and beaten into pulp, which was then spread on screens, pressed, and dried. The result was strong and long-lasting, but the supply of raw material was limited by the amount of clothing people threw away. As literacy spread and newspapers multiplied, mills began to compete for rags, and some countries even banned their export.\n\nInventors tried to replace rags with straw, grass, and other plants, with little commercial success. In the 1840s a German weaver named Friedrich Keller found that wood could be ground into a usable pulp. Later, chemical methods were developed that separated the fibers of the wood from lignin, the substance that holds them together. By the end of the century, wood had become the chief source of paper in industrial countries.\n\nThe change had far-reaching consequences. The price of paper fell sharply, and books, magazines, and newspapers came within the reach of ordinary families. There was, however, a hidden cost. Much of the new paper contained acids that slowly broke down its fibers. Pages printed in the 1880s often turned yellow and crumbled, while books made from rags two centuries earlier remained in good condition. Libraries today spend considerable sums to preserve publications from this period.",
+          "options": [
+            "The life of Friedrich Keller",
+            "A change in the raw material used to make paper",
+            "How libraries preserve old books",
+            "The growth of newspapers"
+          ],
+          "notes": [
+            "Hanya satu kalimat di paragraf 2",
+            null,
+            "Hanya disebut di kalimat terakhir",
+            "Salah satu sebab, bukan pokoknya"
+          ],
+          "answer": 1,
+          "explanation": "Paragraf 1 membahas kain bekas, paragraf 2 peralihan ke kayu, dan paragraf 3 akibatnya. Jawaban gagasan utama harus mencakup ketiganya."
+        },
+        {
+          "prompt": "According to the passage, the supply of rags was limited by",
+          "options": [
+            "the number of paper mills",
+            "the cost of cotton",
+            "the amount of clothing people discarded",
+            "the time needed to dry the pulp"
+          ],
+          "notes": [
+            "Pabrik memperebutkan kain, bukan membatasinya",
+            "Tidak disebut",
+            null,
+            "Tahap pembuatan, bukan pembatas pasokan"
+          ],
+          "answer": 2,
+          "explanation": "Paragraf 1: \"limited by the amount of clothing people threw away\". \"Discarded\" sama artinya dengan \"threw away\"."
+        },
+        {
+          "prompt": "How does the author describe paper made from rags?",
+          "options": [
+            "It was durable.",
+            "It was cheap.",
+            "It turned yellow quickly.",
+            "It contained harmful acids."
+          ],
+          "notes": [
+            null,
+            "Yang murah adalah kertas kayu",
+            "Itu kertas tahun 1880-an",
+            "Itu juga ciri kertas baru"
+          ],
+          "answer": 0,
+          "explanation": "\"Strong and long-lasting\" sama dengan \"durable\"."
+        },
+        {
+          "prompt": "Why did some countries probably ban the export of rags?",
+          "options": [
+            "To prevent the spread of disease",
+            "To encourage people to save clothing",
+            "To keep them for their own paper mills",
+            "To lower the price of wood"
+          ],
+          "notes": [
+            "Tidak disebut",
+            "Pabrik justru butuh pakaian yang dibuang",
+            null,
+            "Kayu belum dipakai saat itu"
+          ],
+          "answer": 2,
+          "explanation": "Kalimat yang sama menyebut pabrik mulai berebut kain, jadi larangan itu menjaga pasokan dalam negeri."
+        },
+        {
+          "prompt": "What did Friedrich Keller discover?",
+          "options": [
+            "That lignin holds fibers together",
+            "That straw made excellent paper",
+            "That acids damaged paper",
+            "That wood could be ground into pulp"
+          ],
+          "notes": [
+            "Dijelaskan terpisah, tidak dikaitkan dengan Keller",
+            "Jerami kurang berhasil secara komersial",
+            "Masalah yang muncul belakangan",
+            null
+          ],
+          "answer": 3,
+          "explanation": "Paragraf 2: \"found that wood could be ground into a usable pulp\"."
+        },
+        {
+          "prompt": "According to the passage, lignin is",
+          "options": [
+            "a substance that binds wood fibers",
+            "a chemical added to whiten paper",
+            "a kind of straw",
+            "a machine for grinding wood"
+          ],
+          "notes": [
+            null,
+            "Lignin sudah ada di dalam kayu",
+            "Tidak ada hubungannya",
+            "Lignin adalah zat, bukan mesin"
+          ],
+          "answer": 0,
+          "explanation": "Definisinya langsung mengikuti katanya: \"the substance that holds them together\". \"Them\" merujuk ke serat kayu."
+        },
+        {
+          "prompt": "By the end of the nineteenth century, in industrial countries",
+          "options": [
+            "rags were still the most common material",
+            "most paper was made from wood",
+            "straw had replaced wood",
+            "paper had become more expensive"
+          ],
+          "notes": [
+            "Sudah digantikan kayu",
+            null,
+            "Jerami tidak pernah berhasil besar",
+            "Harganya turun tajam"
+          ],
+          "answer": 1,
+          "explanation": "\"Wood had become the chief source of paper.\" \"Chief\" berarti utama."
+        },
+        {
+          "prompt": "What was one result of the lower price of paper?",
+          "options": [
+            "More families could afford reading material.",
+            "Fewer newspapers were published.",
+            "Paper mills went out of business.",
+            "Books lasted longer."
+          ],
+          "notes": [
+            null,
+            "Kebalikannya",
+            "Tidak disebut",
+            "Buku baru justru lebih cepat rusak"
+          ],
+          "answer": 0,
+          "explanation": "\"Came within the reach of ordinary families\" berarti terjangkau oleh keluarga biasa."
+        },
+        {
+          "prompt": "Why did pages printed in the 1880s often crumble?",
+          "options": [
+            "The paper was made from old rags.",
+            "They were printed with poor ink.",
+            "The paper contained acids.",
+            "Libraries stored them badly."
+          ],
+          "notes": [
+            "Buku dari kain bekas justru awet",
+            "Tinta tidak disebut",
+            null,
+            "Perpustakaan berusaha merawatnya"
+          ],
+          "answer": 2,
+          "explanation": "Paragraf 3: asam \"slowly broke down its fibers\"."
+        },
+        {
+          "prompt": "Where in the passage does the author mention unsuccessful substitutes for rags?",
+          "options": [
+            "At the beginning of paragraph 1",
+            "At the beginning of paragraph 2",
+            "At the end of paragraph 1",
+            "At the end of paragraph 3"
+          ],
+          "notes": [
+            "Membahas kain bekas sebagai bahan utama",
+            null,
+            "Membahas perebutan dan larangan ekspor",
+            "Membahas perawatan oleh perpustakaan"
+          ],
+          "answer": 1,
+          "explanation": "Kalimat pertama paragraf 2 menyebut jerami dan rumput \"with little commercial success\"."
+        }
+      ]
+    },
+    {
+      "id": "reading-kosakata",
+      "title": "Kosakata dan kata rujukan",
+      "module": "Reading",
+      "summary": "Teks tentang cara tanaman gurun bertahan",
+      "minutes": 20,
+      "sections": [
+        {
+          "heading": "Soal kosakata",
+          "body": "Kata yang ditanyakan sering punya beberapa arti, dan pilihan jawabannya memuat arti yang bukan dimaksud teks. Baca satu kalimat sebelum dan sesudahnya, lalu ganti katanya dengan tiap pilihan."
+        },
+        {
+          "heading": "Petunjuk di sekitar kata",
+          "body": "Penulis sering menjelaskan kata sulit di kalimat yang sama.",
+          "list": [
+            "Definisi: `lignin, the substance that holds them together`",
+            "Pertentangan: `although`, `but`, `by contrast`",
+            "Akibat: `as a result`, `so`",
+            "Contoh: `such as`, `for example`"
+          ]
+        },
+        {
+          "heading": "Soal rujukan",
+          "body": "Untuk soal \"The word it refers to\", mundur ke kata benda terdekat yang jumlahnya cocok, lalu baca ulang kalimatnya dengan kata benda itu. Bila artinya janggal, mundur lagi."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "The phrase \"cope with\" in paragraph 1 is closest in meaning to",
+          "passage": "Plants that live in deserts face a constant shortage of water, and they have evolved a remarkable variety of ways to cope with it. Some, such as cacti, store water in thick, fleshy stems. After a heavy rain, the stem of a saguaro cactus swells as its shallow roots rapidly absorb moisture from a wide area. The plant then draws on this reserve during the dry months that follow. Its leaves have been reduced to spines, which lose little water and discourage thirsty animals from feeding on it.\n\nOther plants take a different approach. Rather than storing water, the mesquite tree sends its roots deep into the ground, where they tap supplies that most other species cannot reach. Still others avoid drought altogether. The seeds of many desert wildflowers lie dormant in the soil, sometimes for years, until enough rain has fallen. They then sprout, bloom, and produce new seeds in a matter of weeks, before the soil dries out again.\n\nThese strategies come at a price. A cactus grows slowly, because the tiny pores through which it takes in carbon dioxide remain closed during the heat of the day and open only at night. As a result, a saguaro may need ten years to grow just a few centimeters. Such plants are therefore easily harmed by human activity, and damaged areas can take decades to recover.",
+          "options": [
+            "ignore",
+            "measure",
+            "increase",
+            "manage"
+          ],
+          "notes": [
+            "Tanaman gurun justru menyesuaikan diri",
+            "Tidak masuk akal di kalimat ini",
+            "Kekurangan air tidak ingin ditambah",
+            null
+          ],
+          "answer": 3,
+          "explanation": "\"Cope with\" berarti menghadapi atau mengatasi keadaan sulit."
+        },
+        {
+          "prompt": "The word \"it\" in the phrase \"to cope with it\" refers to",
+          "options": [
+            "the variety of ways",
+            "the shortage of water",
+            "the desert plant",
+            "the heavy rain"
+          ],
+          "notes": [
+            "Cara dipakai untuk mengatasi, bukan yang diatasi",
+            null,
+            "Tanaman adalah pelakunya, dan disebut dengan \"they\"",
+            "Baru disebut dua kalimat kemudian"
+          ],
+          "answer": 1,
+          "explanation": "Ganti \"it\" dengan tiap pilihan. Yang masuk akal untuk diatasi hanya kekurangan air."
+        },
+        {
+          "prompt": "The word \"swells\" in paragraph 1 is closest in meaning to",
+          "options": [
+            "breaks",
+            "dries",
+            "bends",
+            "expands"
+          ],
+          "notes": [
+            "Tanaman menyimpan air, bukan rusak",
+            "Kejadiannya setelah hujan lebat",
+            "Tidak terkait dengan menyerap air",
+            null
+          ],
+          "answer": 3,
+          "explanation": "Batang yang menyerap banyak air akan membesar."
+        },
+        {
+          "prompt": "The word \"reserve\" in paragraph 1 is closest in meaning to",
+          "options": [
+            "supply",
+            "protection",
+            "season",
+            "region"
+          ],
+          "notes": [
+            null,
+            "Yang dibahas air, bukan perlindungan",
+            "Musim keringnya disebut terpisah",
+            "\"Reserve\" bisa berarti cagar alam, tetapi bukan di sini"
+          ],
+          "answer": 0,
+          "explanation": "\"This reserve\" merujuk ke air yang baru disimpan. Kata yang punya banyak arti harus dibaca dari konteksnya."
+        },
+        {
+          "prompt": "The word \"discourage\" in paragraph 1 is closest in meaning to",
+          "options": [
+            "attract",
+            "protect",
+            "deter",
+            "injure"
+          ],
+          "notes": [
+            "Kebalikannya",
+            "Yang dilindungi tanamannya, bukan hewannya",
+            null,
+            "Duri membuat hewan enggan, teks tidak menyebut melukai"
+          ],
+          "answer": 2,
+          "explanation": "\"Discourage ... from feeding\" berarti membuat enggan memakan. \"Deter\" punya pola yang sama."
+        },
+        {
+          "prompt": "The word \"they\" in the phrase \"where they tap supplies\" refers to",
+          "options": [
+            "supplies",
+            "other species",
+            "cacti",
+            "roots"
+          ],
+          "notes": [
+            "Objek dari \"tap\", bukan pelakunya",
+            "Mereka justru tidak bisa mencapainya",
+            "Dibahas di paragraf sebelumnya",
+            null
+          ],
+          "answer": 3,
+          "explanation": "\"They\" jamak dan melakukan \"tap\" di dalam tanah, jadi merujuk ke akar pohon mesquite."
+        },
+        {
+          "prompt": "The word \"dormant\" in paragraph 2 is closest in meaning to",
+          "options": [
+            "dead",
+            "inactive",
+            "exposed",
+            "damaged"
+          ],
+          "notes": [
+            "Bijinya nanti bertunas, jadi masih hidup",
+            null,
+            "Letaknya di dalam tanah",
+            "Bijinya masih bisa tumbuh"
+          ],
+          "answer": 1,
+          "explanation": "Biji itu menunggu bertahun-tahun, lalu tumbuh saat hujan. Artinya tidak aktif untuk sementara."
+        },
+        {
+          "prompt": "The phrase \"in a matter of weeks\" in paragraph 2 means",
+          "options": [
+            "within a few weeks",
+            "every few weeks",
+            "after many months",
+            "once a week"
+          ],
+          "notes": [
+            null,
+            "Terjadi sekali, bukan berulang",
+            "Harus selesai sebelum tanah kering",
+            "Bukan soal frekuensi"
+          ],
+          "answer": 0,
+          "explanation": "\"In a matter of\" + satuan waktu menekankan singkatnya waktu."
+        },
+        {
+          "prompt": "The statement that these strategies \"come at a price\" means that they",
+          "options": [
+            "are expensive to study",
+            "are valuable to people",
+            "have disadvantages",
+            "rarely succeed"
+          ],
+          "notes": [
+            "\"Price\" di sini bukan uang",
+            "Tidak dibahas",
+            null,
+            "Strateginya berhasil, tetapi ada akibatnya"
+          ],
+          "answer": 2,
+          "explanation": "Kalimat berikutnya langsung memberi contoh kerugiannya: tumbuh lambat."
+        },
+        {
+          "prompt": "The phrase \"Such plants\" in paragraph 3 refers to",
+          "options": [
+            "slow-growing cacti",
+            "desert wildflowers",
+            "mesquite trees",
+            "plants outside the desert"
+          ],
+          "notes": [
+            null,
+            "Tumbuh dalam hitungan minggu",
+            "Tidak dibahas di paragraf 3",
+            "Tidak dibahas"
+          ],
+          "answer": 0,
+          "explanation": "\"Such\" merujuk ke hal yang baru saja dijelaskan, yaitu saguaro yang tumbuh lambat."
+        }
+      ]
+    },
+    {
+      "id": "reading-inferensi",
+      "title": "Kesimpulan, tujuan, dan susunan teks",
+      "module": "Reading",
+      "summary": "Teks tentang asal-usul zona waktu",
+      "minutes": 20,
+      "sections": [
+        {
+          "heading": "Kesimpulan harus punya bukti",
+          "body": "Soal `infer` dan `imply` meminta satu langkah dari teks, tidak lebih. Bila Anda perlu menambah pengetahuan sendiri agar sebuah pilihan benar, pilihan itu salah.",
+          "code": "Teks       : The machines became cheap after 1900.\nBoleh      : Before 1900 they were more expensive.\nTerlalu jauh: Everyone owned one after 1900."
+        },
+        {
+          "heading": "Soal EXCEPT dan NOT",
+          "body": "Cari tiga pilihan yang ada di teks dan coret satu per satu. Sisanya jawabannya. Soal ini lama, jadi kerjakan terakhir untuk tiap teks."
+        },
+        {
+          "heading": "Tujuan dan susunan",
+          "body": "Untuk \"Why does the author mention\", baca kalimat sebelumnya. Contoh hampir selalu mendukung pernyataan tepat di depannya.\n\nUntuk soal susunan, beri satu kata untuk tiap paragraf, misalnya latar, masalah, solusi."
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "What can be inferred about travel before the railroads?",
+          "passage": "Before the 1880s, each town in the United States set its clocks by the sun. Noon was simply the moment when the sun stood highest in the sky, so clocks in Boston ran about twelve minutes ahead of those in New York. As long as people traveled by horse, such differences hardly mattered. A journey took so long that no one noticed a few minutes.\n\nRailroads made the old system unworkable. A company whose trains passed through dozens of towns had to publish timetables in its own official time, and a large station might display several clocks, each showing the time used by a different line. Passengers missed connections, and two trains running on the same track according to different clocks could meet with disastrous results.\n\nOn November 18, 1883, the railroad companies put a plan of their own into effect. They divided the country into broad zones, within which every station would keep the same time. No law required towns to follow, and some refused, complaining that the railroads were replacing the time of nature. Most, however, found it convenient to set their clocks by the station. The federal government did not make the zones official until 1918, by which time the majority of Americans had been living by railroad time for more than a generation.",
+          "options": [
+            "It required very accurate clocks.",
+            "It was limited to Boston and New York.",
+            "It was too slow for small time differences to matter.",
+            "It was safer than travel by train."
+          ],
+          "notes": [
+            "Selisih beberapa menit tidak terasa",
+            "Keduanya hanya contoh",
+            null,
+            "Tidak dibandingkan"
+          ],
+          "answer": 2,
+          "explanation": "Paragraf 1: perjalanan begitu lama sampai beberapa menit tidak ada yang memperhatikan."
+        },
+        {
+          "prompt": "Why does the author mention Boston and New York?",
+          "options": [
+            "To show where the railroads began",
+            "To give an example of how local times differed",
+            "To compare the sizes of two cities",
+            "To argue that clocks in Boston were wrong"
+          ],
+          "notes": [
+            "Rel baru dibahas di paragraf 2",
+            null,
+            "Ukuran kota tidak disebut",
+            "Keduanya benar menurut matahari setempat"
+          ],
+          "answer": 1,
+          "explanation": "Kata \"so\" menghubungkan aturan umum dengan contohnya. Untuk soal tujuan, tanyakan kalimat itu mendukung pernyataan apa."
+        },
+        {
+          "prompt": "All of the following are mentioned as problems for the railroads EXCEPT",
+          "options": [
+            "missed connections",
+            "the danger of collisions",
+            "several clocks in one station",
+            "higher ticket prices"
+          ],
+          "notes": [
+            "Disebut di paragraf 2",
+            "\"Could meet with disastrous results\"",
+            "Disebut di paragraf 2",
+            null
+          ],
+          "answer": 3,
+          "explanation": "Harga tiket tidak pernah disebut. Tiga lainnya ada di paragraf 2, sebagian dengan kata yang berbeda."
+        },
+        {
+          "prompt": "The word \"unworkable\" in paragraph 2 is closest in meaning to",
+          "options": [
+            "unpopular",
+            "illegal",
+            "impractical",
+            "unfinished"
+          ],
+          "notes": [
+            "Masalahnya tidak bisa dijalankan, bukan tidak disukai",
+            "Tidak ada hukum yang dibahas di sini",
+            null,
+            "Sistemnya sudah lama dipakai"
+          ],
+          "answer": 2,
+          "explanation": "Paragraf 2 berisi contoh kekacauan akibat sistem itu, jadi artinya tidak bisa lagi dipakai."
+        },
+        {
+          "prompt": "What can be inferred about the plan of 1883?",
+          "options": [
+            "It was opposed by the railroad companies.",
+            "It was tested first in Boston.",
+            "It required the approval of every town.",
+            "It was introduced without action by the government."
+          ],
+          "notes": [
+            "Merekalah pembuatnya",
+            "Tidak disebut",
+            "Sebagian kota menolak dan rencananya tetap jalan",
+            null
+          ],
+          "answer": 3,
+          "explanation": "\"A plan of their own\" dan \"no law required\" menunjukkan bahwa itu prakarsa perusahaan kereta."
+        },
+        {
+          "prompt": "Why did some towns refuse to change their clocks?",
+          "options": [
+            "They had no railroad stations.",
+            "They felt that natural time was being replaced.",
+            "They could not afford new clocks.",
+            "They were waiting for a federal law."
+          ],
+          "notes": [
+            "Tidak disebut",
+            null,
+            "Tidak disebut",
+            "Tidak disebut sebagai alasannya"
+          ],
+          "answer": 1,
+          "explanation": "\"Complaining that the railroads were replacing the time of nature.\""
+        },
+        {
+          "prompt": "The word \"Most\" in paragraph 3 refers to",
+          "options": [
+            "towns",
+            "railroad companies",
+            "stations",
+            "laws"
+          ],
+          "notes": [
+            null,
+            "Merekalah pembuat aturannya",
+            "Kota mengikuti jam stasiun",
+            "Tidak ada hukum saat itu"
+          ],
+          "answer": 0,
+          "explanation": "Kalimat sebelumnya berkata \"some refused\", yaitu sebagian kota. \"Most, however\" adalah kota sisanya."
+        },
+        {
+          "prompt": "What can be inferred about the federal decision of 1918?",
+          "options": [
+            "It created zones that no one had used before.",
+            "It ended the use of railroad time.",
+            "It was demanded by the towns that had refused.",
+            "It confirmed a practice that was already common."
+          ],
+          "notes": [
+            "Zonanya sudah dipakai sejak 1883",
+            "Justru mengesahkannya",
+            "Tidak disebut",
+            null
+          ],
+          "answer": 3,
+          "explanation": "Saat itu kebanyakan orang sudah memakainya \"for more than a generation\"."
+        },
+        {
+          "prompt": "How is the passage organized?",
+          "options": [
+            "Two opposing theories are compared.",
+            "The steps of a process are listed.",
+            "A problem is described, followed by its solution.",
+            "Events are presented from latest to earliest."
+          ],
+          "notes": [
+            "Tidak ada dua teori",
+            "Bukan petunjuk cara membuat sesuatu",
+            null,
+            "Urutannya dari yang paling awal"
+          ],
+          "answer": 2,
+          "explanation": "Paragraf 1 memberi latar, paragraf 2 masalahnya, paragraf 3 penyelesaiannya."
+        },
+        {
+          "prompt": "With which statement would the author most probably agree?",
+          "options": [
+            "Natural time is more accurate than clock time.",
+            "Practical needs can change habits before laws do.",
+            "The government should have acted before 1883.",
+            "Railroad companies cared little about safety."
+          ],
+          "notes": [
+            "Itu keluhan sebagian kota, bukan pendapat penulis",
+            null,
+            "Penulis tidak menilai pemerintah",
+            "Bahaya tabrakan justru mendorong perubahan"
+          ],
+          "answer": 1,
+          "explanation": "Orang mengikuti jam kereta karena berguna, dan hukumnya baru menyusul 35 tahun kemudian."
+        }
       ]
     }
   ]

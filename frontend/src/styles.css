@@ -128,7 +128,8 @@ footer { border-top: 1px solid var(--line); }
 .facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; }
 .facts dt { color: var(--text-2); font-size: 14px; }
 .facts dd { font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
-.facts dd .muted { font-size: 18px; }
+.facts dd .muted:not(.score-count) { font-size: 18px; }
+.score-count { display: block; margin-top: 8px; font-size: 14px; line-height: 20px; }
 
 .curricula { padding-block: 80px; }
 .curricula > h2, .closing h2 { font-size: 32px; font-weight: 400; }
@@ -224,9 +225,19 @@ label.choice:hover { background: var(--raised); }
 .choice.right svg { color: var(--good); }
 .choice.wrong, .choice.wrong:has(input:checked) { border-color: var(--bad); }
 .choice.wrong svg { color: var(--bad); }
-.explanation { margin-top: 12px; color: var(--text-2); font-size: 15px; line-height: 24px; }
+.explanation { display: grid; gap: 8px; margin-top: 12px; color: var(--text-2); font-size: 15px; line-height: 24px; }
+.choice .note { display: block; margin-top: 4px; color: var(--text-2); font-size: 14px; line-height: 20px; }
+.part { white-space: nowrap; }
+.part u { text-underline-offset: 4px; text-decoration-color: var(--accent-ink); }
+.part sub { margin-left: 2px; color: var(--accent-ink); font-size: 12px; line-height: 1; }
+.group + .group { margin-top: 64px; }
+.group > .secondary { margin-bottom: 12px; }
+.quiz .passage { margin-top: 24px; }
 .quiz-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 32px; }
 .quiz-foot p { color: var(--text-2); }
+
+/* Teks tetap terlihat saat mengerjakan soal di bawahnya */
+@media (min-width: 961px) { .quiz .passage { top: 80px; z-index: 1; max-height: 40vh; } }
 
 /* Simulasi */
 .sim-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
@@ -241,19 +252,29 @@ label.choice:hover { background: var(--raised); }
 .timer.low { color: var(--warm); }
 .sim-error { margin-top: 16px; color: var(--bad); }
 .sim-result { display: grid; justify-items: start; gap: 32px; padding-top: 64px; }
+.score { display: grid; gap: 12px; max-width: 42rem; }
 .sim-result .facts { width: 100%; }
 .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 32px 0 24px; }
 .tabs button { min-height: 40px; padding: 8px 16px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--text-2); font-size: 15px; }
 .tabs button:hover { color: var(--text); }
 .tabs button[aria-pressed='true'] { background: var(--raised); border-color: var(--line); color: var(--text); }
-.sim-section { max-width: 720px; margin-bottom: 40px; }
-.sim-section.with-passage { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: none; align-items: start; }
+.sim-packs { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; width: 100%; }
+.sim-packs section { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--text-2); font-size: 15px; }
+.pick input { width: 88px; min-height: 36px; padding: 4px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--deep); color: var(--text); font: inherit; }
+.sim-result .actions { margin: 0; }
+.check { display: flex; align-items: center; gap: 12px; min-height: 40px; cursor: pointer; }
+.check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent-ink); }
+.sim-section { margin-bottom: 40px; }
+.sim-section .group:not(.with-passage) { max-width: 720px; }
+.sim-section .with-passage { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 32px; align-items: start; }
+.sim-section .with-passage .question:first-child { margin-top: 0; }
 .passage { position: sticky; top: 152px; max-height: calc(100vh - 176px); overflow-y: auto; display: grid; gap: 16px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 17px; line-height: 28px; }
 .audio { display: grid; justify-items: start; gap: 8px; margin-bottom: 12px; }
 .transcript { color: var(--text-2); font-size: 15px; line-height: 24px; }
 
 @media (max-width: 960px) {
-  .hero, .showcase, .curricula-grid, .course, .lesson, .sim-section.with-passage { grid-template-columns: minmax(0, 1fr); }
+  .hero, .showcase, .curricula-grid, .course, .lesson, .sim-packs, .sim-section .with-passage { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 32px; padding-block: 48px; }
   .course { gap: 40px; }
   .course aside { position: static; }

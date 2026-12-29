@@ -10,8 +10,8 @@ Website belajar berbahasa Indonesia untuk tiga hal: DevOps, tes TOEFL, dan komun
 
 1. Beranda: melihat ketiga jalur, memilih satu, melanjutkan materi terakhir.
 2. Halaman jalur: daftar materi berurutan dengan status selesai.
-3. Halaman materi: membaca, berlatih dialog (jalur Inggris), lalu kuis. Materi selesai bila minimal 2 dari 3 jawaban benar.
-4. Simulasi TOEFL: Listening, Structure, Reading dalam satu sesi 20 menit, lalu pembahasan tiap soal.
+3. Halaman materi: membaca, berlatih dialog (jalur Inggris), lalu kuis. Materi selesai bila minimal 60% jawaban benar.
+4. Simulasi TOEFL: pilih paket singkat (20 soal, 20 menit) atau lengkap (140 soal, 115 menit), lalu baca pembahasan tiap soal.
 
 ## Arsitektur
 
@@ -23,8 +23,8 @@ Website belajar berbahasa Indonesia untuk tiga hal: DevOps, tes TOEFL, dan komun
 | --- | --- |
 | `GET /api/courses` | Semua jalur dan materi, tanpa kunci jawaban |
 | `POST /api/courses/{course}/lessons/{lesson}/grade` | Body `{"answers":[0,2,null]}`, hasil per soal dengan kunci dan pembahasan |
-| `GET /api/toefl/simulation` | Seksi dan soal, tanpa kunci jawaban |
-| `POST /api/toefl/simulation/grade` | Sama seperti di atas; jawaban urut mengikuti urutan seksi |
+| `GET /api/toefl/simulations?number=1` | Semua paket, seksi, dan soal, tanpa kunci jawaban |
+| `POST /api/toefl/simulations/{id}/grade?number=1` | Sama seperti di atas; jawaban urut mengikuti urutan seksi |
 
 Error: id tidak dikenal 404; jumlah jawaban tidak sama dengan jumlah soal, atau body rusak, 400. `null` berarti tidak dijawab dan dihitung salah.
 
@@ -35,19 +35,29 @@ Error: id tidak dikenal 404; jumlah jawaban tidak sama dengan jumlah soal, atau 
 - Jawaban simulasi yang sedang berjalan dan waktu berakhirnya disimpan di `sessionStorage` agar refresh tidak menghapusnya. Waktu habis mengirim jawaban otomatis. Bila pengiriman gagal, jawaban tetap ada dan bisa dikirim ulang.
 - Audio Listening dan contoh dialog memakai `speechSynthesis` browser. Bila tidak ada suara Inggris, transkrip bisa dibuka.
 - Latihan bicara memakai `SpeechRecognition` (Chrome, Edge). Browser lain tetap bisa mendengar dan membaca. Hasilnya kata yang terdengar cocok, bukan nilai pelafalan. Chrome mengirim audio ke layanan pengenal suaranya, jadi UI memberi tahu.
-- Simulasi menampilkan jumlah benar per seksi, bukan skor TOEFL. Konversi resmi tidak berlaku untuk set sependek ini.
+- Paket lengkap menampilkan perkiraan skor 310 sampai 677 beserta kisarannya (`frontend/src/score.ts`). Dasarnya tabel kisaran Kasetsart University Language Testing Institute, karena tabel ETS berbeda untuk tiap versi tes dan tidak dipublikasikan. Paket singkat hanya menampilkan jumlah benar.
 
 ## Kontrak dan kasus tepi (hasil review)
 
 Indeks pilihan mulai dari 0. Soal Listening punya `audio`, daftar kalimat bergantian laki-laki lalu perempuan. Respons grade:
 
 ```json
-{ "correct": 1, "total": 2, "results": [{ "correct": true, "answer": 1, "explanation": "..." }] }
+{ "correct": 1, "total": 2, "results": [{ "correct": true, "answer": 1, "explanation": "...", "notes": ["...", null, "...", "..."] }] }
 ```
 
 Total per seksi dihitung frontend dari urutan soal. Indeks di luar rentang atau bukan bilangan bulat dibalas 400.
 
-Simulasi bergaya TOEFL ITP: 6 Listening, 8 Structure, 6 Reading. Peserta boleh pindah seksi dan memutar ulang audio.
+`notes` berisi alasan tiap pilihan salah, sejajar dengan pilihannya. Nilainya `null` untuk kunci, dan seluruhnya `null` bila soal tidak punya catatan.
+
+Teks bacaan (`passage`) dan rekaman panjang (`talk`) ditulis di soal pertama, lalu berlaku sampai soal berikutnya yang punya `passage` atau `talk`.
+
+Paket lengkap disusun dari `bank.json` menurut nomornya (`Bank.java`). Nomor yang sama selalu menghasilkan soal yang sama, jadi server tetap tanpa state dan penilaian cukup menerima nomornya.
+
+- Percakapan pendek, Structure, dan Written Expression ditulis sebagai 140 pola dengan isi yang berganti (`vars`), sekitar 8.000 versi. Tidak ada yang berulang di 100 paket pertama. Diuji.
+- Percakapan panjang (30), ceramah (45), dan teks Reading (75) ditulis utuh, karena teks hasil pola tidak akan wajar. Isinya baru sampai paket ke-15, lalu dipakai lagi dalam susunan lain.
+- Browser menyimpan nomor berikutnya di `localStorage` setelah sebuah paket dinilai.
+
+Paket singkat: 6 Listening, 8 Structure, 6 Reading. Paket lengkap mengikuti jumlah ITP Level 1: 50, 40, 50, dengan satu batas waktu gabungan, bukan per seksi. Peserta boleh pindah seksi dan memutar ulang audio.
 
 - Fase: `idle -> running -> submitting -> graded`, atau `failed` bila pengiriman gagal lalu bisa dikirim ulang.
 - Sisa waktu dihitung dari waktu berakhir yang tersimpan, bukan dari hitungan detik. Sesi yang dibuka setelah lewat waktu langsung dikirim.
@@ -56,7 +66,7 @@ Simulasi bergaya TOEFL ITP: 6 Listening, 8 Structure, 6 Reading. Peserta boleh p
 - Audio menunggu `voiceschanged`, dihentikan saat pindah halaman, dan membuka transkrip bila gagal.
 - Mikrofon ditolak, tidak ada suara, dan gangguan jaringan punya pesan sendiri. Latihan bicara tidak menghalangi kuis.
 
-Tidak diambil: nomor versi konten dan respons 409. Sesi hanya hidup di satu tab selama 20 menit.
+Tidak diambil: nomor versi konten dan respons 409. Sesi hanya hidup di satu tab, paling lama 115 menit.
 
 ## Kurikulum DevOps
 

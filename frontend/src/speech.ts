@@ -40,19 +40,23 @@ export async function speak(lines: string[]): Promise<void> {
       clearTimeout(notStarted)
       resolve()
     }
-    playing = lines.map((text, i) => {
+    // Dibacakan per kalimat karena Chrome bisa memotong ucapan yang panjang.
+    const parts = lines.flatMap((line, i) =>
+      line.split(/(?<=[.?!])(?<!Dr\.) (?=[A-Z])/).map((text) => ({ text, low: lines.length > 1 && i % 2 === 0 })),
+    )
+    playing = parts.map(({ text, low }, i) => {
       const utterance = new SpeechSynthesisUtterance(text)
       utterance.voice = voices[0]
       utterance.lang = voices[0].lang
       utterance.rate = 0.92
-      utterance.pitch = lines.length > 1 && i % 2 === 0 ? 0.7 : 1.15
+      utterance.pitch = low ? 0.7 : 1.15
       utterance.onstart = () => clearTimeout(notStarted)
       utterance.onerror = (e) => {
         clearTimeout(notStarted)
         if (e.error === 'canceled' || e.error === 'interrupted') resolve()
         else reject(new Error(e.error))
       }
-      if (i === lines.length - 1) utterance.onend = () => resolve()
+      if (i === parts.length - 1) utterance.onend = () => resolve()
       return utterance
     })
     playing.forEach((u) => speechSynthesis.speak(u))

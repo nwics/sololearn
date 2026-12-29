@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { matchWords } from './match.ts'
-import { parseProgress, parseSession, secondsLeft } from './storage.ts'
+import { groupQuestions } from './questions.ts'
+import { estimateScore } from './score.ts'
+import { parseNumber, parseProgress, parseSession, secondsLeft } from './storage.ts'
 
 const missed = (target: string, heard: string) =>
   matchWords(target, heard).filter((w) => !w.hit).map((w) => w.word)
@@ -32,16 +34,49 @@ test('progres rusak dianggap kosong', () => {
 })
 
 test('sesi hanya dipulihkan bila utuh dan jumlah soalnya cocok', () => {
-  const session = { deadline: 1000, answers: [0, null] }
-  assert.deepEqual(parseSession(JSON.stringify(session), 2), session)
-  assert.equal(parseSession(JSON.stringify(session), 3), null)
-  assert.equal(parseSession('{"deadline":1000,"answers":[0,"1"]}', 2), null)
-  assert.equal(parseSession('{"answers":[0,1]}', 2), null)
-  assert.equal(parseSession('rusak', 2), null)
+  const session = { id: 'a', number: 3, deadline: 1000, answers: [0, null] }
+  assert.deepEqual(parseSession(JSON.stringify(session), { a: 2 }), session)
+  assert.equal(parseSession(JSON.stringify(session), { a: 3 }), null)
+  assert.equal(parseSession(JSON.stringify(session), { b: 2 }), null)
+  assert.equal(parseSession('{"id":"a","number":1,"deadline":1000,"answers":[0,"1"]}', { a: 2 }), null)
+  assert.equal(parseSession('{"id":"a","number":1,"answers":[0,1]}', { a: 2 }), null)
+  assert.equal(parseSession(JSON.stringify({ ...session, number: 0 }), { a: 2 }), null)
+  assert.equal(parseSession('rusak', { a: 2 }), null)
 })
 
 test('sisa waktu mengikuti waktu berakhir dan tidak negatif', () => {
   assert.equal(secondsLeft(10_000, 9_500), 1)
   assert.equal(secondsLeft(10_000, 10_000), 0)
   assert.equal(secondsLeft(10_000, 99_000), 0)
+})
+
+test('teks dan rekaman bersama berlaku sampai teks berikutnya', () => {
+  const q = (more = {}) => ({ prompt: 'p', options: [], ...more })
+  const groups = groupQuestions([q(), q(), q({ talk: ['a'] }), q(), q({ passage: 'b' }), q()])
+  assert.deepEqual(groups.map((g) => g.indexes), [[0, 1], [2, 3], [4, 5]])
+  assert.deepEqual(groups.map((g) => g.talk?.[0] ?? g.passage), [undefined, 'a', 'b'])
+  assert.deepEqual(groupQuestions([]), [])
+})
+
+test('perkiraan skor mengikuti rentang ITP Level 1', () => {
+  const score = (l: number, s: number, r: number) =>
+    estimateScore([{ correct: l, total: 50 }, { correct: s, total: 40 }, { correct: r, total: 50 }])
+  assert.deepEqual(score(0, 0, 0), { total: 310, low: 310, high: 310, sections: [31, 31, 31], level: undefined })
+  assert.equal(score(50, 40, 50)?.total, 677)
+  assert.equal(score(50, 40, 50)?.level, 'C1')
+  assert.deepEqual(score(30, 24, 30), { total: 503, low: 503, high: 517, sections: [50, 50, 51], level: 'B1' })
+  assert.equal(estimateScore([{ correct: 6, total: 6 }, { correct: 8, total: 8 }, { correct: 6, total: 6 }]), undefined)
+})
+
+test('menambah jawaban benar tidak pernah menurunkan skor', () => {
+  for (const [i, max] of [50, 40, 50].entries()) {
+    const at = (n: number) => estimateScore([50, 40, 50].map((t, j) => ({ correct: j === i ? n : 0, total: t })))!
+    for (let n = 1; n <= max; n++) assert.ok(at(n).sections[i] >= at(n - 1).sections[i], `seksi ${i}, ${n} benar`)
+    for (let n = 0; n <= max; n++) assert.ok(at(n).low <= at(n).total && at(n).total <= at(n).high)
+  }
+})
+
+test('nomor paket di luar batas dianggap 1', () => {
+  for (const raw of [null, '', 'x', '0', '-2', '1.5', '10000', undefined]) assert.equal(parseNumber(raw), 1)
+  assert.equal(parseNumber('9999'), 9999)
 })

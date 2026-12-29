@@ -116,8 +116,8 @@ export function Home({ courses, progress }: { courses: Course[]; progress: Progr
           <div>
             <h2>Ukur kesiapan TOEFL dalam 20 menit</h2>
             <p className="secondary">
-              Listening, Structure, dan Reading bergaya ITP dalam satu sesi berwaktu. Setelah selesai, tiap soal
-              dilengkapi pembahasan.
+              Listening, Structure, dan Reading bergaya ITP dalam satu sesi berwaktu. Ada juga paket
+              lengkap 140 soal yang isinya berbeda tiap nomor, dengan perkiraan skor. Setelah selesai, tiap soal dilengkapi pembahasan.
             </p>
           </div>
           <Link to="/simulasi" className="button large">

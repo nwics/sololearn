@@ -1,7 +1,7 @@
 import type { Answers } from './api.ts'
 
 export type Progress = { done: string[]; last?: string }
-export type Session = { deadline: number; answers: Answers }
+export type Session = { id: string; number: number; deadline: number; answers: Answers }
 
 export function parseProgress(raw: string | null): Progress {
   try {
@@ -16,16 +16,23 @@ export function parseProgress(raw: string | null): Progress {
   }
 }
 
-/** Sesi yang rusak atau tidak cocok dengan jumlah soal sekarang dibuang. */
-export function parseSession(raw: string | null, questionCount: number): Session | null {
+/** Nomor paket lengkap, 1 sampai 9999. Nilai rusak dianggap 1. */
+export function parseNumber(raw: unknown): number {
+  const number = Number(raw)
+  return Number.isInteger(number) && number >= 1 && number <= 9999 ? number : 1
+}
+
+/** Sesi yang rusak atau tidak cocok dengan jumlah soal paketnya sekarang dibuang. */
+export function parseSession(raw: string | null, counts: Record<string, number>): Session | null {
   try {
-    const { deadline, answers } = JSON.parse(raw ?? '')
+    const { id, number, deadline, answers } = JSON.parse(raw ?? '')
     const valid =
+      parseNumber(number) === number &&
       Number.isFinite(deadline) &&
       Array.isArray(answers) &&
-      answers.length === questionCount &&
+      answers.length === counts[id] &&
       answers.every((a) => a === null || (Number.isInteger(a) && a >= 0))
-    return valid ? { deadline, answers } : null
+    return valid ? { id, number, deadline, answers } : null
   } catch {
     return null
   }

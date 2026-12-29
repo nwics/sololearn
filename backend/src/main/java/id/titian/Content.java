@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Map;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
@@ -14,12 +15,19 @@ import org.springframework.stereotype.Component;
 public class Content {
 
     // WRITE_ONLY: dibaca dari file JSON, tetapi tidak pernah ikut dikirim ke browser.
+    // passage dan talk ditulis di soal pertama, lalu berlaku untuk soal-soal sesudahnya.
+    // vars hanya dipakai di bank.json: isi pengganti untuk {x} di dalam teks soal.
+    // notes sejajar dengan options: alasan tiap pilihan salah, null untuk kuncinya.
     public record Question(
             String prompt,
             List<String> options,
             List<String> audio,
+            String passage,
+            List<String> talk,
             @JsonProperty(access = Access.WRITE_ONLY) int answer,
-            @JsonProperty(access = Access.WRITE_ONLY) String explanation) {}
+            @JsonProperty(access = Access.WRITE_ONLY) String explanation,
+            @JsonProperty(access = Access.WRITE_ONLY) List<String> notes,
+            @JsonProperty(access = Access.WRITE_ONLY) Map<String, List<String>> vars) {}
 
     // Di JSON cukup ditulis path-nya. Isinya diambil dari praktik/toko, jadi materi selalu sama dengan proyek yang diuji.
     public record ProjectFile(String path, String content) {
@@ -42,23 +50,25 @@ public class Content {
 
     public record Course(String id, String title, String tagline, List<Lesson> lessons) {}
 
-    public record TestSection(String title, String instruction, String passage, List<Question> questions) {}
+    public record TestSection(String title, String instruction, List<Question> questions) {}
 
-    public record Simulation(int minutes, List<TestSection> sections) {
+    public record Simulation(String id, String title, int minutes, List<TestSection> sections) {
         List<Question> allQuestions() {
             return sections.stream().flatMap(s -> s.questions().stream()).toList();
         }
     }
 
     final List<Course> courses;
-    final Simulation simulation;
+    final Simulation shortSimulation;
+    final Bank bank;
 
     Content(ObjectMapper mapper) throws IOException {
         courses = List.of(
                 read(mapper, "devops", Course.class),
                 read(mapper, "toefl", Course.class),
                 read(mapper, "english", Course.class));
-        simulation = read(mapper, "simulation", Simulation.class);
+        shortSimulation = read(mapper, "simulation", Simulation.class);
+        bank = read(mapper, "bank", Bank.class);
     }
 
     private static <T> T read(ObjectMapper mapper, String name, Class<T> type) throws IOException {

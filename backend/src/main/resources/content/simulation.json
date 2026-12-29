@@ -1,43 +1,371 @@
 {
+  "id": "singkat",
+  "title": "Paket singkat",
   "minutes": 20,
   "sections": [
     {
       "title": "Listening",
       "instruction": "Laki-laki bicara lebih dulu, lalu perempuan. Pilih jawaban yang paling tepat.",
       "questions": [
-        { "audio": ["Did you finish the chemistry report?", "It completely slipped my mind."], "prompt": "What does the woman mean?", "options": ["She finished the report early", "She forgot about the report", "She lost the report", "She did not understand the report"], "answer": 1, "explanation": "\"It slipped my mind\" berarti lupa." },
-        { "audio": ["The lecture this morning was fascinating, wasn't it?", "I couldn't agree more."], "prompt": "What does the woman mean?", "options": ["She disagrees with the man", "She missed the lecture", "She wants to hear more", "She also found the lecture very interesting"], "answer": 3, "explanation": "\"I couldn't agree more\" berarti sangat setuju." },
-        { "audio": ["Is the library still open?", "It closed half an hour ago. You'd better go tomorrow morning."], "prompt": "What does the woman suggest the man do?", "options": ["Go to the library the next day", "Wait for half an hour", "Hurry to the library", "Call the library"], "answer": 0, "explanation": "\"You'd better go tomorrow morning\" adalah saran untuk datang besok." },
-        { "audio": ["I'd like to register for the biology lab, please.", "I'm afraid it's full, but I can put you on the waiting list."], "prompt": "What will the woman probably do?", "options": ["Cancel the biology lab", "Register the man immediately", "Add the man's name to a list", "Teach the lab herself"], "answer": 2, "explanation": "Kelasnya penuh, jadi ia menawarkan memasukkan nama si laki-laki ke daftar tunggu." },
-        { "audio": ["Are you taking the bus to campus today?", "I would if it weren't raining so hard. I'm getting a ride with Susan."], "prompt": "How will the woman get to campus?", "options": ["By bus", "In Susan's car", "On foot", "By bicycle"], "answer": 1, "explanation": "\"Getting a ride with Susan\" berarti menumpang kendaraan Susan." },
-        { "audio": ["How was the math exam?", "Well, it was nowhere near as hard as I had expected."], "prompt": "What does the woman say about the exam?", "options": ["It was harder than expected", "It was given in another place", "She has not taken it yet", "It was easier than expected"], "answer": 3, "explanation": "\"Nowhere near as hard as\" berarti jauh lebih mudah daripada perkiraan." }
+        {
+          "audio": [
+            "Did you finish the chemistry report?",
+            "It completely slipped my mind."
+          ],
+          "prompt": "What does the woman mean?",
+          "options": [
+            "She finished the report early",
+            "She forgot about the report",
+            "She lost the report",
+            "She did not understand the report"
+          ],
+          "answer": 1,
+          "explanation": "\"It slipped my mind\" berarti lupa.",
+          "notes": [
+            "Kebalikan dari maksudnya",
+            null,
+            "Pengecoh dari kata \"slipped\"",
+            "Tidak disebut"
+          ]
+        },
+        {
+          "audio": [
+            "The lecture this morning was fascinating, wasn't it?",
+            "I couldn't agree more."
+          ],
+          "prompt": "What does the woman mean?",
+          "options": [
+            "She disagrees with the man",
+            "She missed the lecture",
+            "She wants to hear more",
+            "She also found the lecture very interesting"
+          ],
+          "answer": 3,
+          "explanation": "\"I couldn't agree more\" berarti sangat setuju.",
+          "notes": [
+            "Terjebak bentuk negatifnya",
+            "Ia menanggapi isi kuliahnya",
+            "Terjebak kata \"more\"",
+            null
+          ]
+        },
+        {
+          "audio": [
+            "Is the library still open?",
+            "It closed half an hour ago. You'd better go tomorrow morning."
+          ],
+          "prompt": "What does the woman suggest the man do?",
+          "options": [
+            "Go to the library the next day",
+            "Wait for half an hour",
+            "Hurry to the library",
+            "Call the library"
+          ],
+          "answer": 0,
+          "explanation": "\"You'd better go tomorrow morning\" adalah saran untuk datang besok.",
+          "notes": [
+            null,
+            "Setengah jam adalah waktu tutupnya",
+            "Sudah tutup",
+            "Tidak disebut"
+          ]
+        },
+        {
+          "audio": [
+            "I'd like to register for the biology lab, please.",
+            "I'm afraid it's full, but I can put you on the waiting list."
+          ],
+          "prompt": "What will the woman probably do?",
+          "options": [
+            "Cancel the biology lab",
+            "Register the man immediately",
+            "Add the man's name to a list",
+            "Teach the lab herself"
+          ],
+          "answer": 2,
+          "explanation": "Kelasnya penuh, jadi ia menawarkan memasukkan nama si laki-laki ke daftar tunggu.",
+          "notes": [
+            "Tidak disebut",
+            "Kelasnya penuh",
+            null,
+            "Tidak disebut"
+          ]
+        },
+        {
+          "audio": [
+            "Are you taking the bus to campus today?",
+            "I would if it weren't raining so hard. I'm getting a ride with Susan."
+          ],
+          "prompt": "How will the woman get to campus?",
+          "options": [
+            "By bus",
+            "In Susan's car",
+            "On foot",
+            "By bicycle"
+          ],
+          "answer": 1,
+          "explanation": "\"Getting a ride with Susan\" berarti menumpang kendaraan Susan.",
+          "notes": [
+            "Dibatalkan karena hujan",
+            null,
+            "Tidak disebut",
+            "Tidak disebut"
+          ]
+        },
+        {
+          "audio": [
+            "How was the math exam?",
+            "Well, it was nowhere near as hard as I had expected."
+          ],
+          "prompt": "What does the woman say about the exam?",
+          "options": [
+            "It was harder than expected",
+            "It was given in another place",
+            "She has not taken it yet",
+            "It was easier than expected"
+          ],
+          "answer": 3,
+          "explanation": "\"Nowhere near as hard as\" berarti jauh lebih mudah daripada perkiraan.",
+          "notes": [
+            "Terjebak kata \"hard\"",
+            "Arti harfiah \"nowhere\"",
+            "Ujiannya sudah berlangsung",
+            null
+          ]
+        }
       ]
     },
     {
       "title": "Structure and Written Expression",
-      "instruction": "Lengkapi kalimat, atau pilih bagian yang salah.",
+      "instruction": "Lengkapi kalimat, atau pilih bagian bergaris bawah yang salah.",
       "questions": [
-        { "prompt": "The capital of Australia ______ Canberra, not Sydney.", "options": ["is", "being", "it is", "are"], "answer": 0, "explanation": "Subjeknya \"the capital\", tunggal, dan verbanya belum ada." },
-        { "prompt": "______ in 1889, the Eiffel Tower was originally meant to be temporary.", "options": ["It was completed", "Completing", "Completed", "To complete"], "answer": 2, "explanation": "Frasa partisip pasif menjelaskan Eiffel Tower, yang diselesaikan oleh orang." },
-        { "prompt": "Not only ______ the oldest bridge in the city, but it is also the longest.", "options": ["it is", "is it", "it being", "does it"], "answer": 1, "explanation": "\"Not only\" di awal kalimat diikuti pembalikan: verba sebelum subjek." },
-        { "prompt": "If the temperature had fallen further, the crops ______.", "options": ["will die", "would die", "had died", "would have died"], "answer": 3, "explanation": "Pengandaian masa lampau: \"had\" + V3 pada syarat, \"would have\" + V3 pada akibat." },
-        { "prompt": "The professor suggested that the student ______ the essay again.", "options": ["write", "writes", "wrote to", "writing"], "answer": 0, "explanation": "Setelah \"suggest that\" yang berarti menyarankan tindakan, dipakai verba dasar." },
-        { "prompt": "Choose the incorrect part: \"Neither the manager (A) nor the employees (B) was (C) aware of (D) the change.\"", "options": ["A: nor", "B: was", "C: aware of", "D: the change"], "answer": 1, "explanation": "Pada \"neither ... nor\", verba mengikuti subjek terdekat. \"Employees\" jamak, jadi \"were\"." },
-        { "prompt": "Choose the incorrect part: \"Bees communicate the (A) locate of flowers (B) by performing (C) a special (D) dance.\"", "options": ["A: locate", "B: by performing", "C: a special", "D: dance"], "answer": 0, "explanation": "Setelah \"the\" diperlukan kata benda: \"location\"." },
-        { "prompt": "Choose the incorrect part: \"The Amazon is (A) one of the (B) longest (C) river in (D) the world.\"", "options": ["A: one of the", "B: longest", "C: river", "D: the world"], "answer": 2, "explanation": "\"One of the\" diikuti kata benda jamak: \"rivers\"." }
+        {
+          "prompt": "The capital of Australia ______ Canberra, not Sydney.",
+          "options": [
+            "is",
+            "being",
+            "it is",
+            "are"
+          ],
+          "answer": 0,
+          "explanation": "Subjeknya \"the capital\", tunggal, dan verbanya belum ada.",
+          "notes": [
+            null,
+            "Bukan verba utama",
+            "Subjeknya jadi ganda",
+            "Bentuk jamak"
+          ]
+        },
+        {
+          "prompt": "______ in 1889, the Eiffel Tower was originally meant to be temporary.",
+          "options": [
+            "It was completed",
+            "Completing",
+            "Completed",
+            "To complete"
+          ],
+          "answer": 2,
+          "explanation": "Frasa partisip pasif menjelaskan Eiffel Tower, yang diselesaikan oleh orang.",
+          "notes": [
+            "Klausa kedua tanpa penghubung",
+            "Aktif, padahal menaranya diselesaikan orang",
+            null,
+            "Menunjukkan tujuan"
+          ]
+        },
+        {
+          "prompt": "Not only ______ the oldest bridge in the city, but it is also the longest.",
+          "options": [
+            "it is",
+            "is it",
+            "it being",
+            "does it"
+          ],
+          "answer": 1,
+          "explanation": "\"Not only\" di awal kalimat diikuti pembalikan: verba sebelum subjek.",
+          "notes": [
+            "Belum dibalik",
+            null,
+            "Bukan verba lengkap",
+            "\"Is\" sudah menjadi verbanya, tidak perlu \"does\""
+          ]
+        },
+        {
+          "prompt": "If the temperature had fallen further, the crops ______.",
+          "options": [
+            "will die",
+            "would die",
+            "had died",
+            "would have died"
+          ],
+          "answer": 3,
+          "explanation": "Pengandaian masa lampau: \"had\" + V3 pada syarat, \"would have\" + V3 pada akibat.",
+          "notes": [
+            "Untuk masa depan",
+            "Untuk masa kini",
+            "Tidak dipakai di bagian akibat",
+            null
+          ]
+        },
+        {
+          "prompt": "The professor suggested that the student ______ the essay again.",
+          "options": [
+            "write",
+            "writes",
+            "wrote to",
+            "writing"
+          ],
+          "answer": 0,
+          "explanation": "Setelah \"suggest that\" yang berarti menyarankan tindakan, dipakai verba dasar.",
+          "notes": [
+            null,
+            "Tidak dipakai setelah \"suggest that\"",
+            "Bentuk lampau, dan \"to\" tidak punya fungsi",
+            "Bukan verba lengkap"
+          ]
+        },
+        {
+          "prompt": "Neither the manager [nor] the employees [was] [aware of] [the change].",
+          "options": [
+            "A: nor",
+            "B: was",
+            "C: aware of",
+            "D: the change"
+          ],
+          "answer": 1,
+          "explanation": "Pada \"neither ... nor\", verba mengikuti subjek terdekat. \"Employees\" jamak, jadi \"were\"."
+        },
+        {
+          "prompt": "Bees communicate the [locate] of flowers [by performing] [a special] [dance].",
+          "options": [
+            "A: locate",
+            "B: by performing",
+            "C: a special",
+            "D: dance"
+          ],
+          "answer": 0,
+          "explanation": "Setelah \"the\" diperlukan kata benda: \"location\"."
+        },
+        {
+          "prompt": "The Amazon is [one of the] [longest] [river] in [the world].",
+          "options": [
+            "A: one of the",
+            "B: longest",
+            "C: river",
+            "D: the world"
+          ],
+          "answer": 2,
+          "explanation": "\"One of the\" diikuti kata benda jamak: \"rivers\"."
+        }
       ]
     },
     {
       "title": "Reading",
       "instruction": "Baca teks, lalu jawab pertanyaannya.",
-      "passage": "Before the middle of the nineteenth century, ice was a luxury in warm climates. In the winter, workers in New England cut large blocks from frozen lakes and stored them in buildings insulated with sawdust. Ships then carried the ice as far as the Caribbean and India. Although some of the cargo melted along the way, enough survived to make the trade profitable.\n\nThe business changed the way people ate. Fish and meat could be kept fresh for longer, and cities could be supplied from distant farms. Households bought ice regularly and kept it in a wooden cabinet known as an icebox.\n\nThe trade eventually declined for two reasons. First, machines that could manufacture ice became reliable and cheap. Second, many lakes near growing cities had become polluted, and buyers worried that natural ice was unsafe. By the early twentieth century, the once thriving industry had all but vanished, although the habit it created, expecting cold food and drink in every season, remained.",
       "questions": [
-        { "prompt": "What is the passage mainly about?", "options": ["How to build an icebox", "The pollution of lakes in New England", "The rise and decline of the natural ice trade", "The invention of the refrigerator"], "answer": 2, "explanation": "Teks menceritakan perdagangan es alami dari awal, dampaknya, sampai menghilang." },
-        { "prompt": "According to the passage, sawdust was used to", "options": ["keep the ice from melting", "clean the lakes", "build ships", "fuel ice-making machines"], "answer": 0, "explanation": "\"Insulated with sawdust\" berarti serbuk kayu menahan panas agar es tidak mencair." },
-        { "prompt": "The word \"thriving\" in the last paragraph is closest in meaning to", "options": ["dangerous", "small", "illegal", "successful"], "answer": 3, "explanation": "\"Thriving\" berarti berkembang pesat atau sukses." },
-        { "prompt": "All of the following are mentioned as effects of the ice trade EXCEPT", "options": ["fresher fish and meat", "lower prices for ships", "food supplied from distant farms", "households buying ice regularly"], "answer": 1, "explanation": "Harga kapal tidak pernah disebut. Tiga lainnya ada di paragraf kedua." },
-        { "prompt": "Why did buyers begin to avoid natural ice?", "options": ["It melted too quickly", "It was too heavy to carry", "They feared it came from polluted water", "Ships stopped carrying it"], "answer": 2, "explanation": "Paragraf ketiga menyebut danau tercemar dan pembeli khawatir es alami tidak aman." },
-        { "prompt": "What can be inferred about ice-making machines before the trade declined?", "options": ["They had been less reliable or more expensive", "They were common in every household", "They used sawdust", "They were invented in India"], "answer": 0, "explanation": "Teks berkata mesin itu \"became reliable and cheap\", artinya sebelumnya belum demikian." }
+        {
+          "passage": "Before the middle of the nineteenth century, ice was a luxury in warm climates. In the winter, workers in New England cut large blocks from frozen lakes and stored them in buildings insulated with sawdust. Ships then carried the ice as far as the Caribbean and India. Although some of the cargo melted along the way, enough survived to make the trade profitable.\n\nThe business changed the way people ate. Fish and meat could be kept fresh for longer, and cities could be supplied from distant farms. Households bought ice regularly and kept it in a wooden cabinet known as an icebox.\n\nThe trade eventually declined for two reasons. First, machines that could manufacture ice became reliable and cheap. Second, many lakes near growing cities had become polluted, and buyers worried that natural ice was unsafe. By the early twentieth century, the once thriving industry had all but vanished, although the habit it created, expecting cold food and drink in every season, remained.",
+          "prompt": "What is the passage mainly about?",
+          "options": [
+            "How to build an icebox",
+            "The pollution of lakes in New England",
+            "The rise and decline of the natural ice trade",
+            "The invention of the refrigerator"
+          ],
+          "answer": 2,
+          "explanation": "Teks menceritakan perdagangan es alami dari awal, dampaknya, sampai menghilang.",
+          "notes": [
+            "Hanya satu detail",
+            "Salah satu sebab kemunduran",
+            null,
+            "Hanya mesin es yang disebut, sekilas"
+          ]
+        },
+        {
+          "prompt": "According to the passage, sawdust was used to",
+          "options": [
+            "keep the ice from melting",
+            "clean the lakes",
+            "build ships",
+            "fuel ice-making machines"
+          ],
+          "answer": 0,
+          "explanation": "\"Insulated with sawdust\" berarti serbuk kayu menahan panas agar es tidak mencair.",
+          "notes": [
+            null,
+            "Tidak disebut",
+            "Tidak disebut",
+            "Tidak disebut"
+          ]
+        },
+        {
+          "prompt": "The word \"thriving\" in the last paragraph is closest in meaning to",
+          "options": [
+            "dangerous",
+            "small",
+            "illegal",
+            "successful"
+          ],
+          "answer": 3,
+          "explanation": "\"Thriving\" berarti berkembang pesat atau sukses.",
+          "notes": [
+            "Tidak sesuai konteks",
+            "Kebalikannya",
+            "Tidak disebut",
+            null
+          ]
+        },
+        {
+          "prompt": "All of the following are mentioned as effects of the ice trade EXCEPT",
+          "options": [
+            "fresher fish and meat",
+            "lower prices for ships",
+            "food supplied from distant farms",
+            "households buying ice regularly"
+          ],
+          "answer": 1,
+          "explanation": "Harga kapal tidak pernah disebut. Tiga lainnya ada di paragraf kedua.",
+          "notes": [
+            "Disebut di paragraf 2",
+            null,
+            "Disebut di paragraf 2",
+            "Disebut di paragraf 2"
+          ]
+        },
+        {
+          "prompt": "Why did buyers begin to avoid natural ice?",
+          "options": [
+            "It melted too quickly",
+            "It was too heavy to carry",
+            "They feared it came from polluted water",
+            "Ships stopped carrying it"
+          ],
+          "answer": 2,
+          "explanation": "Paragraf ketiga menyebut danau tercemar dan pembeli khawatir es alami tidak aman.",
+          "notes": [
+            "Sebagian mencair, tetapi bukan alasan pembeli",
+            "Tidak disebut",
+            null,
+            "Tidak disebut"
+          ]
+        },
+        {
+          "prompt": "What can be inferred about ice-making machines before the trade declined?",
+          "options": [
+            "They had been less reliable or more expensive",
+            "They were common in every household",
+            "They used sawdust",
+            "They were invented in India"
+          ],
+          "answer": 0,
+          "explanation": "Teks berkata mesin itu \"became reliable and cheap\", artinya sebelumnya belum demikian.",
+          "notes": [
+            null,
+            "Tidak disebut",
+            "Serbuk kayu dipakai di gudang es alami",
+            "Tidak disebut"
+          ]
+        }
       ]
     }
   ]

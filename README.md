@@ -29,7 +29,11 @@ cd frontend && npm test
 
 ## Menambah materi
 
-Edit `backend/src/main/resources/content/*.json`. `answer` adalah indeks pilihan mulai dari 0. Tiap materi punya 3 soal dengan 4 pilihan; `mvn test` memeriksanya.
+Edit `backend/src/main/resources/content/*.json`. `answer` adalah indeks pilihan mulai dari 0. Tiap materi punya 3 sampai 10 soal dengan 4 pilihan; `mvn test` memeriksanya.
+
+Soal TOEFL juga wajib punya `notes`, yaitu alasan tiap pilihan salah dengan `null` di posisi kuncinya. Pengecualiannya soal Written Expression: tandai empat bagiannya dengan `[kurung siku]` di `prompt`, lalu tulis pilihan `A: ...` sampai `D: ...` dengan teks yang sama. Soal ditulis sendiri; jangan menyalin soal resmi ETS.
+
+Paket lengkap disusun dari `bank.json`. Tiap `pool` mengambil `take` kelompok soal, dan jumlah kelompoknya harus kelipatan `take`. Di sana soal boleh memakai pola: `{x}` diisi dari `vars`, dan nilai `"a|b"` dipakai bersama sebagai `{x}` dan `{x2}`. Untuk menambah teks Reading, tambahkan 5 sekaligus.
 
 Materi DevOps juga wajib punya `module` (judul kelompok) dan `sources` (`name`, `topic`, `url`). Topiknya mengikuti KodeKloud, Linux Foundation Training, OWASP DevSecOps Guideline, devops-resources, DevSecOps Induction dari WA Cyber Security Unit, dan roadmap.sh. Tulis dengan kalimat sendiri; jangan menyalin isinya.
 
