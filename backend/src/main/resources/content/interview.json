@@ -1,0 +1,5841 @@
+[
+ {
+  "id": "http-metode",
+  "track": "backend",
+  "topic": "API",
+  "level": 1,
+  "prompt": "Apa bedanya GET, POST, PUT, dan PATCH, dan kapan Anda memilih masing-masing?",
+  "points": [
+   {
+    "label": "GET hanya membaca, tanpa efek samping",
+    "keywords": [
+     "membaca",
+     "baca data",
+     "mengambil",
+     "ambil data",
+     "efek samping",
+     "read",
+     "safe"
+    ],
+    "probe": "Kalau saya memanggil GET seratus kali, apa yang seharusnya terjadi pada data di server?"
+   },
+   {
+    "label": "PUT mengganti seluruh objek, PATCH sebagian",
+    "keywords": [
+     "seluruh",
+     "keseluruhan",
+     "sebagian",
+     "replace",
+     "partial",
+     "mengganti semua"
+    ],
+    "probe": "Kalau klien hanya ingin mengubah satu kolom, metode mana yang cocok dan kenapa?"
+   },
+   {
+    "label": "PUT idempoten, POST tidak",
+    "keywords": [
+     "idempoten",
+     "idempotent",
+     "diulang",
+     "berulang",
+     "duplikat",
+     "dobel"
+    ],
+    "probe": "Koneksi putus dan klien mengirim ulang request yang sama. Metode mana yang aman, mana yang berisiko?"
+   }
+  ],
+  "answer": "GET untuk membaca dan tidak boleh mengubah data. POST membuat sumber daya baru dan tidak idempoten, jadi dua kali kirim bisa membuat dua data. PUT mengganti seluruh objek di alamat itu dan hasilnya sama walau diulang. PATCH mengubah sebagian kolom saja."
+ },
+ {
+  "id": "http-status",
+  "track": "backend",
+  "topic": "API",
+  "level": 1,
+  "prompt": "Sebuah endpoint menerima data yang tidak valid, token yang kedaluwarsa, dan pengguna yang tidak punya hak. Kode status apa yang Anda kembalikan untuk ketiganya?",
+  "points": [
+   {
+    "label": "Data tidak valid dijawab 400 atau 422",
+    "keywords": [
+     "400",
+     "422",
+     "bad request",
+     "unprocessable"
+    ],
+    "probe": "Untuk data yang formatnya salah, kodenya berapa?"
+   },
+   {
+    "label": "Token kedaluwarsa dijawab 401",
+    "keywords": [
+     "401",
+     "unauthorized",
+     "unauthenticated"
+    ],
+    "probe": "Kalau server belum tahu siapa pemanggilnya, kodenya berapa?"
+   },
+   {
+    "label": "Tidak punya hak dijawab 403",
+    "keywords": [
+     "403",
+     "forbidden"
+    ],
+    "probe": "Kalau server sudah tahu siapa dia tetapi aksinya dilarang, kodenya berapa?"
+   }
+  ],
+  "answer": "Data tidak valid: 400, atau 422 bila formatnya benar tetapi isinya melanggar aturan. Token kedaluwarsa: 401, karena identitasnya belum terbukti. Tidak punya hak: 403, karena identitasnya jelas tetapi aksinya dilarang. Semuanya 4xx, sebab kesalahannya ada di sisi klien, dan body-nya menjelaskan apa yang harus diperbaiki."
+ },
+ {
+  "id": "paginasi",
+  "track": "backend",
+  "topic": "API",
+  "level": 2,
+  "prompt": "Sebuah endpoint daftar pesanan makin lama makin lambat saat halaman yang dibuka makin jauh. Apa penyebabnya dan bagaimana Anda memperbaikinya?",
+  "points": [
+   {
+    "label": "OFFSET memaksa database melewati baris satu per satu",
+    "keywords": [
+     "offset",
+     "melewati",
+     "skip",
+     "membuang baris",
+     "scan"
+    ],
+    "probe": "Apa yang sebenarnya dikerjakan database saat diminta halaman ke-5000?"
+   },
+   {
+    "label": "Pakai cursor atau keyset",
+    "keywords": [
+     "cursor",
+     "keyset",
+     "kursor",
+     "where id",
+     "id terakhir",
+     "seek"
+    ],
+    "probe": "Apa penanda posisi yang bisa dikirim klien sebagai pengganti nomor halaman?"
+   },
+   {
+    "label": "Kolom pengurutan harus berindeks dan unik",
+    "keywords": [
+     "indeks",
+     "index",
+     "unik",
+     "unique",
+     "tie"
+    ],
+    "probe": "Kolom pengurutannya perlu punya sifat apa supaya tidak ada baris yang terlewat?"
+   }
+  ],
+  "answer": "LIMIT dengan OFFSET besar membuat database membaca lalu membuang semua baris sebelumnya. Ganti dengan paginasi keyset: klien mengirim nilai terakhir yang ia terima, lalu kueri memakai WHERE (created_at, id) < (...) ORDER BY ... LIMIT n. Kolomnya perlu indeks dan urutannya harus unik, misalnya dengan menambah id. Kekurangannya, pengguna tidak bisa melompat ke halaman tertentu."
+ },
+ {
+  "id": "idempotensi-bayar",
+  "track": "backend",
+  "topic": "API",
+  "level": 3,
+  "prompt": "Pengguna menekan tombol bayar dua kali, atau aplikasinya mengirim ulang karena timeout. Bagaimana Anda memastikan ia hanya ditagih sekali?",
+  "points": [
+   {
+    "label": "Klien mengirim idempotency key",
+    "keywords": [
+     "idempoten",
+     "idempotency",
+     "idempotent",
+     "kunci unik",
+     "unique key",
+     "request id",
+     "id transaksi"
+    ],
+    "probe": "Bagaimana server mengenali bahwa dua request itu sebenarnya niat yang sama?"
+   },
+   {
+    "label": "Kunci disimpan dengan batasan unik secara atomik",
+    "keywords": [
+     "unique constraint",
+     "constraint",
+     "unique index",
+     "indeks unik",
+     "atomik",
+     "atomic",
+     "on conflict",
+     "insert dulu"
+    ],
+    "probe": "Dua request itu tiba bersamaan di dua server berbeda. Apa yang mencegah keduanya lolos?"
+   },
+   {
+    "label": "Request ulang mendapat hasil yang sama",
+    "keywords": [
+     "hasil yang sama",
+     "respons yang sama",
+     "response yang sama",
+     "respon yang sama",
+     "kembalikan hasil",
+     "hasil sebelumnya",
+     "simpan hasil",
+     "simpan respons",
+     "tersimpan"
+    ],
+    "probe": "Apa yang Anda kembalikan ke request yang kedua?"
+   }
+  ],
+  "answer": "Klien membuat satu idempotency key per niat bayar dan mengirimnya di setiap percobaan. Server menyimpan kunci itu di tabel dengan unique constraint dalam transaksi yang sama dengan pembuatan pembayaran, sehingga request kedua gagal menyisipkan. Request kedua lalu diberi hasil tersimpan dari request pertama, atau status \"sedang diproses\". Kunci yang sama juga diteruskan ke penyedia pembayaran."
+ },
+ {
+  "id": "versi-api",
+  "track": "backend",
+  "topic": "API",
+  "level": 2,
+  "prompt": "Anda harus mengubah bentuk respons API yang sudah dipakai aplikasi mobile versi lama. Apa langkah Anda?",
+  "points": [
+   {
+    "label": "Bedakan perubahan yang merusak dan yang tidak",
+    "keywords": [
+     "breaking",
+     "merusak",
+     "kompatibel",
+     "backward",
+     "menambah field",
+     "menambah kolom",
+     "tambah field"
+    ],
+    "probe": "Perubahan seperti apa yang aman dilakukan tanpa memberi tahu siapa pun?"
+   },
+   {
+    "label": "Jalankan versi lama dan baru berdampingan",
+    "keywords": [
+     "v1",
+     "v2",
+     "versioning",
+     "berdampingan",
+     "paralel",
+     "bersamaan",
+     "header"
+    ],
+    "probe": "Pengguna yang belum memperbarui aplikasinya tetap harus dilayani. Bagaimana?"
+   },
+   {
+    "label": "Pantau pemakaian sebelum mematikan yang lama",
+    "keywords": [
+     "pantau",
+     "monitor",
+     "metrik",
+     "deprecat",
+     "sunset",
+     "log",
+     "pengumuman",
+     "tenggat"
+    ],
+    "probe": "Kapan Anda berani menghapus versi yang lama?"
+   }
+  ],
+  "answer": "Menambah field umumnya aman, sedangkan menghapus, mengganti nama, atau mengubah tipe akan merusak klien lama. Untuk perubahan yang merusak, sediakan versi baru, misalnya /v2, dan jalankan bersama v1. Umumkan tenggat penghentian, ukur berapa banyak klien yang masih memakai v1, lalu matikan setelah pemakaiannya nyaris nol."
+ },
+ {
+  "id": "rest-grpc",
+  "track": "backend",
+  "topic": "API",
+  "level": 2,
+  "prompt": "Kapan Anda memilih gRPC dibanding REST untuk komunikasi antarlayanan?",
+  "points": [
+   {
+    "label": "gRPC biner dan hemat, cocok untuk lalu lintas internal",
+    "keywords": [
+     "biner",
+     "binary",
+     "protobuf",
+     "lebih kecil",
+     "latensi",
+     "http/2",
+     "http2",
+     "internal"
+    ],
+    "probe": "Dari sisi performa, apa yang membuat gRPC berbeda?"
+   },
+   {
+    "label": "Kontrak tertulis dan kode klien dibuat otomatis",
+    "keywords": [
+     "kontrak",
+     "schema",
+     "skema",
+     ".proto",
+     "generate",
+     "tipe"
+    ],
+    "probe": "Bagaimana dua tim memastikan mereka sepakat tentang bentuk datanya?"
+   },
+   {
+    "label": "REST lebih mudah untuk browser dan pihak luar",
+    "keywords": [
+     "browser",
+     "publik",
+     "pihak ketiga",
+     "pihak luar",
+     "curl",
+     "debug",
+     "json"
+    ],
+    "probe": "Kalau pemakainya adalah mitra di luar perusahaan, apakah pilihan Anda berubah?"
+   }
+  ],
+  "answer": "gRPC cocok antarlayanan internal yang sering saling memanggil: pesannya biner lewat HTTP/2, kontraknya ada di file .proto, klien dibuat otomatis, dan streaming didukung. REST dengan JSON lebih cocok untuk API publik dan browser, karena mudah dicoba, mudah di-cache, dan tidak butuh alat khusus."
+ },
+ {
+  "id": "rate-limit",
+  "track": "backend",
+  "topic": "API",
+  "level": 3,
+  "prompt": "Satu klien membanjiri API Anda sampai klien lain ikut lambat. Bagaimana Anda merancang pembatasannya?",
+  "points": [
+   {
+    "label": "Batas dihitung per klien dengan algoritma tertentu",
+    "keywords": [
+     "token bucket",
+     "leaky bucket",
+     "sliding window",
+     "fixed window",
+     "per klien",
+     "per ip",
+     "per user",
+     "per api key",
+     "per pengguna"
+    ],
+    "probe": "Batasnya dihitung per apa, dan dengan cara menghitung seperti apa?"
+   },
+   {
+    "label": "Hitungan dibagi antarserver, misalnya di Redis",
+    "keywords": [
+     "redis",
+     "terpusat",
+     "shared",
+     "dibagi",
+     "gateway",
+     "terdistribusi"
+    ],
+    "probe": "Aplikasi Anda berjalan di sepuluh server. Di mana hitungannya disimpan?"
+   },
+   {
+    "label": "Balas 429 dan beri tahu kapan boleh mencoba lagi",
+    "keywords": [
+     "429",
+     "retry-after",
+     "retry after",
+     "too many"
+    ],
+    "probe": "Apa yang diterima klien saat ia melewati batas?"
+   }
+  ],
+  "answer": "Batasi per kunci API atau per pengguna, misalnya dengan token bucket yang mengizinkan lonjakan pendek. Simpan hitungannya di tempat bersama seperti Redis dengan operasi atomik, atau terapkan di API gateway. Klien yang melewati batas mendapat 429 dengan header Retry-After. Tentukan juga sikap saat Redis mati: biasanya request tetap diloloskan."
+ },
+ {
+  "id": "indeks-db",
+  "track": "backend",
+  "topic": "Database",
+  "level": 1,
+  "prompt": "Apa itu indeks di database, dan kenapa kita tidak memberi indeks pada semua kolom saja?",
+  "points": [
+   {
+    "label": "Indeks mempercepat pencarian tanpa membaca seluruh tabel",
+    "keywords": [
+     "b-tree",
+     "btree",
+     "b tree",
+     "full scan",
+     "full table scan",
+     "seluruh tabel",
+     "mempercepat",
+     "daftar isi"
+    ],
+    "probe": "Bagaimana indeks membuat pencarian lebih cepat?"
+   },
+   {
+    "label": "Setiap penulisan ikut memperbarui indeks",
+    "keywords": [
+     "menulis",
+     "penulisan",
+     "write",
+     "update lebih",
+     "lambat saat",
+     "memperbarui indeks",
+     "update",
+     "ikut diperbarui"
+    ],
+    "probe": "Apa dampaknya saat ada INSERT?"
+   },
+   {
+    "label": "Indeks memakan ruang dan belum tentu dipakai",
+    "keywords": [
+     "ruang",
+     "storage",
+     "disk",
+     "memori",
+     "selektif",
+     "selectivity",
+     "kardinalitas",
+     "cardinality",
+     "tidak dipakai"
+    ],
+    "probe": "Apakah indeks pada kolom yang isinya hanya ya atau tidak akan berguna?"
+   }
+  ],
+  "answer": "Indeks adalah struktur terurut, biasanya B-tree, yang membuat database menemukan baris tanpa membaca seluruh tabel. Harganya, setiap INSERT, UPDATE, dan DELETE harus memperbarui indeks juga, dan indeks memakan ruang. Kolom dengan sedikit variasi nilai sering tidak terbantu. Jadi buat indeks berdasarkan kueri yang benar-benar dijalankan."
+ },
+ {
+  "id": "kueri-lambat",
+  "track": "backend",
+  "topic": "Database",
+  "level": 2,
+  "prompt": "Sebuah kueri yang dulunya 20 milidetik sekarang butuh 8 detik. Ceritakan langkah Anda menyelidikinya.",
+  "points": [
+   {
+    "label": "Lihat rencana eksekusi dengan EXPLAIN",
+    "keywords": [
+     "explain",
+     "rencana eksekusi",
+     "execution plan",
+     "query plan"
+    ],
+    "probe": "Alat apa yang menunjukkan bagaimana database menjalankan kueri itu?"
+   },
+   {
+    "label": "Cari tanda seperti scan penuh atau statistik usang",
+    "keywords": [
+     "seq scan",
+     "sequential",
+     "full scan",
+     "full table",
+     "statistik",
+     "analyze",
+     "indeks",
+     "index"
+    ],
+    "probe": "Di hasilnya, tanda apa yang langsung Anda curigai?"
+   },
+   {
+    "label": "Periksa apa yang berubah: volume data, lock, rilis",
+    "keywords": [
+     "volume",
+     "data bertambah",
+     "tumbuh",
+     "lock",
+     "terkunci",
+     "deploy",
+     "rilis",
+     "perubahan",
+     "beban"
+    ],
+    "probe": "Kuerinya tidak berubah. Jadi apa saja yang mungkin berubah?"
+   }
+  ],
+  "answer": "Mulai dari EXPLAIN ANALYZE dengan parameter yang sama seperti di produksi. Cari scan penuh pada tabel besar, perkiraan baris yang jauh meleset, atau pengurutan di disk. Lalu tanyakan apa yang berubah: data bertumbuh, statistik usang, indeks hilang, atau kueri menunggu lock. Perbaiki satu hal, ukur ulang, dan pastikan kueri lain tidak dirugikan."
+ },
+ {
+  "id": "n-plus-satu",
+  "track": "backend",
+  "topic": "Database",
+  "level": 1,
+  "prompt": "Apa yang dimaksud masalah N+1 query, dan bagaimana Anda menemukannya?",
+  "points": [
+   {
+    "label": "Satu kueri daftar diikuti satu kueri per baris",
+    "keywords": [
+     "per baris",
+     "setiap baris",
+     "tiap baris",
+     "per item",
+     "setiap item",
+     "loop",
+     "perulangan",
+     "lazy"
+    ],
+    "probe": "Kalau ada seratus pesanan di halaman itu, berapa kueri yang berjalan dan kenapa?"
+   },
+   {
+    "label": "Perbaiki dengan JOIN atau pengambilan sekaligus",
+    "keywords": [
+     "join",
+     "eager",
+     "fetch",
+     "where in",
+     "batch",
+     "sekaligus",
+     "preload"
+    ],
+    "probe": "Bagaimana Anda menguranginya menjadi satu atau dua kueri?"
+   },
+   {
+    "label": "Temukan lewat log SQL atau tracing",
+    "keywords": [
+     "log sql",
+     "log query",
+     "log kueri",
+     "tracing",
+     "apm",
+     "show_sql",
+     "jumlah query",
+     "jumlah kueri",
+     "profiler"
+    ],
+    "probe": "Di komputer developer masalah ini tidak terasa. Bagaimana Anda menyadarinya?"
+   }
+  ],
+  "answer": "Aplikasi mengambil daftar dengan satu kueri, lalu menjalankan satu kueri lagi untuk tiap baris, biasanya karena relasi dimuat secara lazy di dalam perulangan. Perbaikannya JOIN, eager fetch, atau mengambil semua relasi sekaligus dengan WHERE id IN. Temukan dengan menyalakan log SQL atau tracing dan menghitung kueri per request, termasuk di test."
+ },
+ {
+  "id": "transaksi-acid",
+  "track": "backend",
+  "topic": "Database",
+  "level": 1,
+  "prompt": "Jelaskan ACID, lalu beri contoh apa yang rusak kalau salah satunya tidak ada.",
+  "points": [
+   {
+    "label": "Atomicity: semua berhasil atau semua batal",
+    "keywords": [
+     "atomic",
+     "atomik",
+     "semua atau tidak",
+     "rollback",
+     "batal semua",
+     "dibatalkan"
+    ],
+    "probe": "Transfer uang gagal di tengah jalan. Sifat mana yang menyelamatkan kita?"
+   },
+   {
+    "label": "Isolation: transaksi bersamaan tidak saling merusak",
+    "keywords": [
+     "isolation",
+     "isolasi",
+     "bersamaan",
+     "concurrent",
+     "dirty read"
+    ],
+    "probe": "Dua transaksi membaca saldo yang sama di saat yang sama. Sifat mana yang mengaturnya?"
+   },
+   {
+    "label": "Durability: data yang sudah commit tidak hilang",
+    "keywords": [
+     "durab",
+     "tahan",
+     "permanen",
+     "commit",
+     "crash",
+     "mati listrik",
+     "wal"
+    ],
+    "probe": "Listrik mati sedetik setelah transaksi selesai. Apa yang dijanjikan database?"
+   }
+  ],
+  "answer": "Atomicity: semua langkah berhasil atau semuanya batal, jadi uang tidak hilang di tengah transfer. Consistency: aturan data tetap terpenuhi sebelum dan sesudah transaksi. Isolation: transaksi yang bersamaan tidak saling melihat hasil setengah jadi. Durability: yang sudah commit tetap ada walau server mati, biasanya berkat write-ahead log."
+ },
+ {
+  "id": "isolasi",
+  "track": "backend",
+  "topic": "Database",
+  "level": 3,
+  "prompt": "Dua kasir mengurangi stok barang yang sama pada saat bersamaan, dan stoknya jadi minus. Kenapa itu bisa terjadi dan apa solusinya?",
+  "points": [
+   {
+    "label": "Baca lalu tulis tanpa perlindungan, yaitu race condition",
+    "keywords": [
+     "race",
+     "lost update",
+     "baca dulu",
+     "membaca nilai yang sama",
+     "membaca stok yang sama",
+     "sama-sama membaca",
+     "nilai lama",
+     "membaca stok",
+     "sama-sama"
+    ],
+    "probe": "Urutan kejadian seperti apa yang membuat keduanya merasa stoknya cukup?"
+   },
+   {
+    "label": "UPDATE atomik dengan syarat stok cukup",
+    "keywords": [
+     "update atomik",
+     "atomic update",
+     "where stok",
+     "stok >=",
+     "stok >",
+     "stok - 1",
+     "where stock",
+     "satu update",
+     "atomik"
+    ],
+    "probe": "Bisakah pemeriksaan dan pengurangannya dijadikan satu perintah?"
+   },
+   {
+    "label": "Atau kunci baris, optimistic lock, atau isolasi lebih ketat",
+    "keywords": [
+     "for update",
+     "pessimistic",
+     "optimistic",
+     "lock",
+     "kunci",
+     "versi",
+     "serializable",
+     "constraint"
+    ],
+    "probe": "Selain itu, mekanisme apa di database yang bisa memaksa mereka bergantian?"
+   }
+  ],
+  "answer": "Keduanya membaca stok 1, sama-sama merasa cukup, lalu sama-sama menulis. Cara paling sederhana: UPDATE barang SET stok = stok - 1 WHERE id = ? AND stok > 0, lalu periksa jumlah baris yang berubah. Alternatifnya SELECT ... FOR UPDATE, optimistic lock dengan kolom versi, atau isolasi serializable dengan percobaan ulang. Tambahkan CHECK (stok >= 0) sebagai pengaman terakhir."
+ },
+ {
+  "id": "sql-nosql",
+  "track": "backend",
+  "topic": "Database",
+  "level": 2,
+  "prompt": "Bagaimana Anda memutuskan antara database relasional dan NoSQL untuk fitur baru?",
+  "points": [
+   {
+    "label": "Mulai dari bentuk data dan pola aksesnya",
+    "keywords": [
+     "pola akses",
+     "access pattern",
+     "bentuk data",
+     "struktur data",
+     "join",
+     "cara membaca"
+    ],
+    "probe": "Apa yang Anda tanyakan dulu tentang datanya sebelum memilih?"
+   },
+   {
+    "label": "Kebutuhan transaksi dan konsistensi",
+    "keywords": [
+     "transaksi",
+     "konsisten",
+     "consisten",
+     "acid",
+     "eventual"
+    ],
+    "probe": "Fiturnya menyangkut uang. Apakah itu memengaruhi pilihan Anda?"
+   },
+   {
+    "label": "Skala, dan biaya operasional bagi tim",
+    "keywords": [
+     "skala",
+     "scale",
+     "sharding",
+     "horizontal",
+     "operasional",
+     "pengalaman",
+     "biaya",
+     "mengoperasikan",
+     "volume"
+    ],
+    "probe": "Selain datanya, faktor apa dari sisi tim dan pertumbuhan yang Anda timbang?"
+   }
+  ],
+  "answer": "Saya mulai dari pola akses. Data yang saling berelasi, butuh transaksi, dan kuerinya beragam cocok di database relasional, dan itu pilihan awal saya. NoSQL masuk akal bila aksesnya sederhana per kunci, volumenya sangat besar, atau bentuknya sangat bervariasi. Saya juga menimbang kemampuan tim mengoperasikannya, karena setiap database baru menambah beban backup, pemantauan, dan pembaruan."
+ },
+ {
+  "id": "migrasi-skema",
+  "track": "backend",
+  "topic": "Database",
+  "level": 3,
+  "prompt": "Anda perlu mengganti nama kolom di tabel yang dipakai aplikasi 24 jam. Bagaimana caranya tanpa downtime?",
+  "points": [
+   {
+    "label": "Tambah kolom baru dulu, jangan langsung rename",
+    "keywords": [
+     "kolom baru",
+     "tambah kolom",
+     "menambah kolom",
+     "expand",
+     "expand contract",
+     "expand-contract"
+    ],
+    "probe": "Saat rilis, versi lama dan baru berjalan bersamaan. Apa yang terjadi kalau kolomnya langsung diganti nama?"
+   },
+   {
+    "label": "Tulis ke keduanya dan isi data lama bertahap",
+    "keywords": [
+     "tulis ke dua",
+     "dua kolom",
+     "keduanya",
+     "dual write",
+     "double write",
+     "backfill",
+     "bertahap",
+     "batch"
+    ],
+    "probe": "Bagaimana data lama pindah ke tempat barunya tanpa mengunci tabel?"
+   },
+   {
+    "label": "Hapus yang lama di rilis terpisah",
+    "keywords": [
+     "hapus kolom lama",
+     "hapus yang lama",
+     "drop",
+     "contract",
+     "rilis berikut",
+     "rilis terpisah"
+    ],
+    "probe": "Kapan kolom yang lama boleh hilang?"
+   }
+  ],
+  "answer": "Pakai pola expand and contract. Tambahkan kolom baru yang boleh kosong. Rilis aplikasi yang menulis ke keduanya dan masih membaca yang lama. Isi data lama sedikit demi sedikit agar tabel tidak terkunci. Pindahkan pembacaan ke kolom baru, pantau, lalu hapus kolom lama di rilis berikutnya. Tiap langkah bisa dibatalkan sendiri."
+ },
+ {
+  "id": "replika-baca",
+  "track": "backend",
+  "topic": "Database",
+  "level": 2,
+  "prompt": "Anda menambahkan replika baca, lalu pengguna mengeluh profil yang baru disimpan tampil dengan data lama. Apa yang terjadi?",
+  "points": [
+   {
+    "label": "Replikasi asinkron punya jeda",
+    "keywords": [
+     "lag",
+     "asinkron",
+     "async",
+     "jeda",
+     "tertinggal",
+     "terlambat",
+     "belum sampai",
+     "delay"
+    ],
+    "probe": "Kenapa isi replika bisa berbeda dari database utama?"
+   },
+   {
+    "label": "Baca dari primary setelah menulis",
+    "keywords": [
+     "primary",
+     "master",
+     "utama",
+     "leader",
+     "read your own",
+     "read-your-writes"
+    ],
+    "probe": "Untuk pengguna yang baru saja menyimpan, sebaiknya datanya dibaca dari mana?"
+   },
+   {
+    "label": "Pantau jeda dan pilih kueri yang boleh basi",
+    "keywords": [
+     "pantau",
+     "monitor",
+     "toleransi",
+     "boleh basi",
+     "tidak kritis",
+     "laporan",
+     "ambang"
+    ],
+    "probe": "Kueri seperti apa yang aman dialihkan ke replika?"
+   }
+  ],
+  "answer": "Replikasi biasanya asinkron, jadi replika tertinggal beberapa saat. Pembacaan setelah penulisan diarahkan ke primary, misalnya selama beberapa detik untuk pengguna tersebut, atau tunggu sampai replika mencapai posisi log tertentu. Alihkan hanya kueri yang boleh sedikit basi, seperti laporan, dan pasang alert untuk jeda replikasinya."
+ },
+ {
+  "id": "connection-pool",
+  "track": "backend",
+  "topic": "Database",
+  "level": 2,
+  "prompt": "Aplikasi Anda tiba-tiba melempar error \"tidak bisa mendapatkan koneksi database\", padahal databasenya sehat. Apa yang Anda periksa?",
+  "points": [
+   {
+    "label": "Pool koneksi habis terpakai",
+    "keywords": [
+     "pool",
+     "habis",
+     "penuh",
+     "exhaust",
+     "maksimum koneksi",
+     "max connection"
+    ],
+    "probe": "Di antara aplikasi dan database ada komponen yang membagi koneksi. Apa yang mungkin terjadi padanya?"
+   },
+   {
+    "label": "Koneksi bocor atau transaksi terlalu lama",
+    "keywords": [
+     "bocor",
+     "leak",
+     "tidak dikembalikan",
+     "tidak ditutup",
+     "close",
+     "transaksi panjang",
+     "transaksi lama",
+     "kueri lambat"
+    ],
+    "probe": "Apa yang membuat koneksi tidak kunjung kembali?"
+   },
+   {
+    "label": "Membesarkan pool belum tentu solusi",
+    "keywords": [
+     "batas database",
+     "max_connections",
+     "jumlah instance",
+     "jangan langsung",
+     "bukan solusi",
+     "lebih besar justru",
+     "dikali",
+     "membesarkan"
+    ],
+    "probe": "Apa risikonya kalau ukurannya langsung saya naikkan sepuluh kali?"
+   }
+  ],
+  "answer": "Kemungkinan besar connection pool habis. Lihat metriknya: koneksi aktif, yang menganggur, dan yang menunggu. Penyebab umumnya koneksi yang tidak dikembalikan, transaksi yang menahan koneksi sambil memanggil API luar, atau kueri lambat. Membesarkan pool tanpa mencari sebabnya hanya memindahkan masalah ke database, karena totalnya dikali jumlah instance."
+ },
+ {
+  "id": "deadlock",
+  "track": "backend",
+  "topic": "Database",
+  "level": 3,
+  "prompt": "Log Anda menunjukkan deadlock di database beberapa kali sehari. Jelaskan apa itu dan bagaimana menguranginya.",
+  "points": [
+   {
+    "label": "Dua transaksi saling menunggu kunci",
+    "keywords": [
+     "saling menunggu",
+     "saling tunggu",
+     "menunggu satu sama lain",
+     "circular",
+     "melingkar",
+     "saling mengunci",
+     "memegang",
+     "nunggu",
+     "saling"
+    ],
+    "probe": "Gambarkan dua transaksi yang sampai macet seperti itu."
+   },
+   {
+    "label": "Ambil kunci dengan urutan yang sama",
+    "keywords": [
+     "urutan",
+     "order yang sama",
+     "urut",
+     "diurutkan",
+     "konsisten"
+    ],
+    "probe": "Kalau semua kode menyentuh baris-baris yang sama, aturan apa yang mencegah kemacetan?"
+   },
+   {
+    "label": "Transaksi singkat dan coba lagi bila jadi korban",
+    "keywords": [
+     "retry",
+     "coba lagi",
+     "mencoba ulang",
+     "ulangi",
+     "singkat",
+     "pendek"
+    ],
+    "probe": "Database membatalkan salah satunya. Apa yang harus dilakukan aplikasi?"
+   }
+  ],
+  "answer": "Deadlock terjadi saat transaksi A memegang baris 1 dan menunggu baris 2, sementara B memegang baris 2 dan menunggu baris 1. Database membatalkan salah satunya. Kurangi dengan selalu mengunci baris dalam urutan yang sama, membuat transaksi sesingkat mungkin, dan memberi indeks agar baris yang terkunci lebih sedikit. Aplikasi perlu mengulang transaksi yang dibatalkan."
+ },
+ {
+  "id": "cache-dasar",
+  "track": "backend",
+  "topic": "Cache",
+  "level": 1,
+  "prompt": "Kapan Anda menambahkan cache, dan apa risikonya?",
+  "points": [
+   {
+    "label": "Data yang sering dibaca dan jarang berubah",
+    "keywords": [
+     "sering dibaca",
+     "jarang berubah",
+     "sering diakses",
+     "read heavy",
+     "mahal dihitung",
+     "kueri berat"
+    ],
+    "probe": "Ciri data seperti apa yang cocok?"
+   },
+   {
+    "label": "Data bisa basi",
+    "keywords": [
+     "basi",
+     "stale",
+     "usang",
+     "kedaluwarsa",
+     "kadaluarsa",
+     "tidak sinkron",
+     "data lama"
+    ],
+    "probe": "Data di sumbernya berubah. Apa yang dilihat pengguna?"
+   },
+   {
+    "label": "Perlu TTL atau invalidasi",
+    "keywords": [
+     "ttl",
+     "invalidasi",
+     "invalidate",
+     "masa berlaku",
+     "expire",
+     "menghapus cache",
+     "hapus cache"
+    ],
+    "probe": "Bagaimana Anda memastikan isinya diperbarui?"
+   }
+  ],
+  "answer": "Cache berguna untuk data yang sering dibaca, jarang berubah, dan mahal diambil. Risikonya data basi, kerumitan tambahan, dan ketergantungan baru. Karena itu tiap entri punya TTL, dan entri penting dihapus saat datanya berubah. Ukur dulu: kadang indeks yang benar sudah cukup."
+ },
+ {
+  "id": "cache-stampede",
+  "track": "backend",
+  "topic": "Cache",
+  "level": 3,
+  "prompt": "Sebuah kunci cache populer kedaluwarsa, lalu database langsung kewalahan. Apa yang terjadi dan bagaimana mencegahnya?",
+  "points": [
+   {
+    "label": "Banyak request serentak menghitung ulang, yaitu stampede",
+    "keywords": [
+     "stampede",
+     "thundering",
+     "serentak",
+     "bersamaan",
+     "sekaligus",
+     "semua request",
+     "dogpile"
+    ],
+    "probe": "Di detik itu ada seribu request untuk kunci yang sama. Apa yang dilakukan masing-masing?"
+   },
+   {
+    "label": "Hanya satu yang menghitung, sisanya menunggu",
+    "keywords": [
+     "lock",
+     "satu request",
+     "single flight",
+     "singleflight",
+     "mutex",
+     "satu saja",
+     "menunggu"
+    ],
+    "probe": "Bagaimana supaya pekerjaan yang sama tidak dilakukan seribu kali?"
+   },
+   {
+    "label": "Acak TTL atau perbarui sebelum habis",
+    "keywords": [
+     "jitter",
+     "acak",
+     "random",
+     "lebih awal",
+     "sebelum habis",
+     "background",
+     "stale-while",
+     "latar belakang"
+    ],
+    "probe": "Bisakah kita menghindari momen kosong itu sama sekali?"
+   }
+  ],
+  "answer": "Itu cache stampede: semua request menemukan cache kosong dan bersama-sama menjalankan kueri mahal. Pencegahannya: satu request mengambil lock dan menghitung, yang lain menunggu atau memakai nilai lama; TTL diberi jitter agar kunci tidak habis serentak; kunci populer diperbarui di latar belakang sebelum kedaluwarsa."
+ },
+ {
+  "id": "cache-aside",
+  "track": "backend",
+  "topic": "Cache",
+  "level": 2,
+  "prompt": "Saat data di database berubah, sebaiknya isi cache diperbarui atau dihapus? Jelaskan alasannya.",
+  "points": [
+   {
+    "label": "Menghapus lebih aman dari urutan yang tertukar",
+    "keywords": [
+     "race",
+     "tertukar",
+     "urutan",
+     "balapan",
+     "lebih aman dihapus",
+     "nilai lama menimpa",
+     "hapus lebih aman"
+    ],
+    "probe": "Dua penulisan terjadi hampir bersamaan. Apa yang bisa salah kalau keduanya menulis ke cache?"
+   },
+   {
+    "label": "Tulis database dulu, baru sentuh cache",
+    "keywords": [
+     "database dulu",
+     "db dulu",
+     "setelah commit",
+     "sesudah commit",
+     "setelah database",
+     "setelah menulis",
+     "tulis database",
+     "commit",
+     "simpan database"
+    ],
+    "probe": "Urutannya bagaimana, mana yang disentuh lebih dulu?"
+   },
+   {
+    "label": "Tetap pasang TTL sebagai pengaman",
+    "keywords": [
+     "ttl",
+     "masa berlaku",
+     "expire",
+     "kedaluwarsa",
+     "kadaluarsa"
+    ],
+    "probe": "Langkah kedua gagal karena jaringan. Apa yang menyelamatkan kita dari data lama selamanya?"
+   }
+  ],
+  "answer": "Saya memilih cache-aside dengan penghapusan: tulis database, commit, lalu hapus kuncinya; pembacaan berikutnya mengisi ulang. Kalau diperbarui langsung, dua penulisan yang tertukar urutannya bisa meninggalkan nilai lama. Penghapusan pun bisa gagal, jadi TTL tetap dipasang sebagai pengaman."
+ },
+ {
+  "id": "antrean",
+  "track": "backend",
+  "topic": "Messaging",
+  "level": 1,
+  "prompt": "Kenapa kita mengirim email konfirmasi lewat message queue, bukan langsung di dalam request?",
+  "points": [
+   {
+    "label": "Respons ke pengguna lebih cepat",
+    "keywords": [
+     "lebih cepat",
+     "tidak menunggu",
+     "tanpa menunggu",
+     "asinkron",
+     "async",
+     "latar belakang",
+     "background"
+    ],
+    "probe": "Apa yang dirasakan pengguna kalau server email sedang lambat?"
+   },
+   {
+    "label": "Kegagalan bisa dicoba ulang tanpa menggagalkan transaksi",
+    "keywords": [
+     "retry",
+     "coba ulang",
+     "coba lagi",
+     "mencoba ulang",
+     "diulang",
+     "tidak ikut gagal",
+     "tidak gagal"
+    ],
+    "probe": "Server email mati lima menit. Apa nasib email-email itu?"
+   },
+   {
+    "label": "Menyerap lonjakan beban",
+    "keywords": [
+     "lonjakan",
+     "spike",
+     "buffer",
+     "menyangga",
+     "beban",
+     "consumer",
+     "worker"
+    ],
+    "probe": "Ada promo dan pesanan naik sepuluh kali. Apa peran antreannya?"
+   }
+  ],
+  "answer": "Mengirim email itu lambat dan bisa gagal, padahal pesanannya sudah sah. Dengan antrean, request selesai begitu pesanannya tersimpan, worker mengirim email di latar belakang, kegagalan dicoba ulang, dan lonjakan hanya membuat antrean memanjang. Harganya: konsistensi tertunda dan satu sistem lagi yang harus dipantau."
+ },
+ {
+  "id": "at-least-once",
+  "track": "backend",
+  "topic": "Messaging",
+  "level": 2,
+  "prompt": "Consumer Anda menerima pesan yang sama dua kali. Apakah itu bug, dan apa yang Anda lakukan?",
+  "points": [
+   {
+    "label": "Wajar pada pengiriman at-least-once",
+    "keywords": [
+     "at least once",
+     "at-least-once",
+     "minimal sekali",
+     "wajar",
+     "normal",
+     "bukan bug",
+     "ack"
+    ],
+    "probe": "Jaminan pengiriman apa yang umum diberikan message broker?"
+   },
+   {
+    "label": "Consumer dibuat idempoten",
+    "keywords": [
+     "idempoten",
+     "idempotent",
+     "aman diulang",
+     "tidak berpengaruh"
+    ],
+    "probe": "Bagaimana consumer dirancang supaya pemrosesan kedua tidak merusak apa pun?"
+   },
+   {
+    "label": "Catat ID pesan yang sudah diproses",
+    "keywords": [
+     "id pesan",
+     "message id",
+     "tabel",
+     "catat",
+     "dedup",
+     "unique",
+     "simpan id"
+    ],
+    "probe": "Secara konkret, bagaimana Anda tahu bahwa pesan itu sudah pernah ditangani?"
+   }
+  ],
+  "answer": "Bukan bug. Sebagian besar broker menjamin at-least-once: kalau consumer mati sebelum mengirim ack, pesan dikirim lagi. Jadi consumer harus idempoten, misalnya dengan menyimpan ID pesan di tabel ber-unique constraint dalam transaksi yang sama dengan perubahan datanya, atau memakai operasi yang hasilnya sama bila diulang."
+ },
+ {
+  "id": "dead-letter",
+  "track": "backend",
+  "topic": "Messaging",
+  "level": 2,
+  "prompt": "Satu pesan selalu gagal diproses dan membuat antreannya macet. Bagaimana Anda menanganinya?",
+  "points": [
+   {
+    "label": "Batasi jumlah percobaan dengan jeda",
+    "keywords": [
+     "batas",
+     "maksimal",
+     "maksimum",
+     "backoff",
+     "jeda",
+     "retry",
+     "kali percobaan"
+    ],
+    "probe": "Berapa lama dan seberapa sering pesan itu dicoba lagi?"
+   },
+   {
+    "label": "Pindahkan ke dead letter queue",
+    "keywords": [
+     "dead letter",
+     "dlq",
+     "dead-letter",
+     "antrean terpisah",
+     "antrian terpisah",
+     "queue terpisah",
+     "disisihkan"
+    ],
+    "probe": "Setelah percobaan habis, pesan itu ke mana?"
+   },
+   {
+    "label": "Pasang alert dan sediakan cara memproses ulang",
+    "keywords": [
+     "alert",
+     "alarm",
+     "notifikasi",
+     "pantau",
+     "monitor",
+     "proses ulang",
+     "replay",
+     "diperiksa"
+    ],
+    "probe": "Siapa yang tahu ada pesan yang gagal, dan apa langkah berikutnya?"
+   }
+  ],
+  "answer": "Bedakan kegagalan sementara dan permanen. Kegagalan sementara dicoba ulang dengan jeda yang makin panjang dan jumlah terbatas. Setelah itu pesan dipindah ke dead letter queue agar pesan lain tetap jalan. Pasang alert pada DLQ, simpan alasan kegagalannya, dan sediakan cara memproses ulang setelah bug diperbaiki."
+ },
+ {
+  "id": "outbox",
+  "track": "backend",
+  "topic": "Messaging",
+  "level": 3,
+  "prompt": "Layanan Anda menyimpan pesanan ke database lalu menerbitkan event. Bagaimana kalau prosesnya mati tepat di antara dua langkah itu?",
+  "points": [
+   {
+    "label": "Dua sistem tidak bisa dijamin dalam satu transaksi",
+    "keywords": [
+     "dual write",
+     "tidak konsisten",
+     "inkonsisten",
+     "dua sistem",
+     "event hilang",
+     "satu transaksi",
+     "tidak atomik"
+    ],
+    "probe": "Apa akibatnya bagi layanan lain yang menunggu event itu?"
+   },
+   {
+    "label": "Simpan event ke tabel outbox dalam transaksi yang sama",
+    "keywords": [
+     "outbox",
+     "tabel event",
+     "transaksi yang sama",
+     "transaksi sama"
+    ],
+    "probe": "Bagaimana caranya supaya keduanya pasti tersimpan bersama?"
+   },
+   {
+    "label": "Proses terpisah menerbitkannya, penerima harus idempoten",
+    "keywords": [
+     "relay",
+     "poller",
+     "polling",
+     "cdc",
+     "debezium",
+     "worker",
+     "proses terpisah",
+     "idempoten",
+     "idempotent",
+     "change data"
+    ],
+    "probe": "Lalu siapa yang mengirim event itu ke broker, dan apa efek sampingnya?"
+   }
+  ],
+  "answer": "Ini masalah dual write: pesanan tersimpan tetapi event hilang. Solusinya transactional outbox: event disimpan ke tabel outbox dalam transaksi database yang sama dengan pesanan. Proses terpisah, lewat polling atau change data capture, membaca tabel itu dan menerbitkannya ke broker. Event bisa terkirim lebih dari sekali, jadi penerima harus idempoten."
+ },
+ {
+  "id": "kafka-rabbit",
+  "track": "backend",
+  "topic": "Messaging",
+  "level": 2,
+  "prompt": "Apa perbedaan mendasar antara Kafka dan RabbitMQ, dan kapan Anda memakai masing-masing?",
+  "points": [
+   {
+    "label": "Kafka adalah log yang disimpan dan bisa dibaca ulang",
+    "keywords": [
+     "log",
+     "disimpan",
+     "retention",
+     "retensi",
+     "dibaca ulang",
+     "replay",
+     "offset"
+    ],
+    "probe": "Setelah sebuah pesan dibaca, apa yang terjadi padanya di kedua sistem itu?"
+   },
+   {
+    "label": "RabbitMQ adalah antrean dengan perutean fleksibel",
+    "keywords": [
+     "antrean",
+     "antrian",
+     "routing",
+     "perutean",
+     "exchange",
+     "dihapus",
+     "task queue",
+     "per pesan"
+    ],
+    "probe": "Kalau kebutuhannya membagi tugas ke banyak pekerja, mana yang lebih pas?"
+   },
+   {
+    "label": "Urutan di Kafka dijamin per partisi",
+    "keywords": [
+     "partisi",
+     "partition",
+     "ordering"
+    ],
+    "probe": "Bagaimana Anda menjaga supaya event milik satu pesanan diproses berurutan?"
+   }
+  ],
+  "answer": "Kafka menyimpan pesan sebagai log terpartisi. Pesan tetap ada selama masa retensi, banyak grup consumer bisa membacanya sendiri-sendiri dan mengulang dari posisi lama, dan urutan terjaga di dalam satu partisi. RabbitMQ adalah antrean klasik: pesan dirutekan, diproses satu worker, lalu hilang. Kafka untuk aliran event bervolume besar, RabbitMQ untuk pembagian tugas."
+ },
+ {
+  "id": "autentikasi-otorisasi",
+  "track": "backend",
+  "topic": "Keamanan",
+  "level": 1,
+  "prompt": "Apa beda autentikasi dan otorisasi? Beri contoh bug dari masing-masing.",
+  "points": [
+   {
+    "label": "Autentikasi membuktikan identitas",
+    "keywords": [
+     "siapa",
+     "identitas",
+     "login",
+     "membuktikan",
+     "password"
+    ],
+    "probe": "Autentikasi menjawab pertanyaan apa?"
+   },
+   {
+    "label": "Otorisasi memeriksa hak atas suatu aksi",
+    "keywords": [
+     "hak",
+     "izin",
+     "boleh",
+     "permission",
+     "role",
+     "akses"
+    ],
+    "probe": "Lalu otorisasi, pertanyaan apa yang dijawabnya?"
+   },
+   {
+    "label": "Contoh bug: mengganti ID untuk melihat data orang lain",
+    "keywords": [
+     "mengganti id",
+     "ganti id",
+     "idor",
+     "data orang lain",
+     "milik orang lain",
+     "punya orang lain",
+     "pengguna lain",
+     "user lain"
+    ],
+    "probe": "Saya login sebagai pelanggan biasa, lalu mengubah angka di URL. Apa yang bisa terjadi?"
+   }
+  ],
+  "answer": "Autentikasi membuktikan siapa penggunanya, otorisasi memutuskan apa yang boleh ia lakukan. Bug autentikasi: token kedaluwarsa masih diterima. Bug otorisasi: pengguna mengganti ID pesanan di URL dan melihat pesanan orang lain, yang disebut IDOR. Karena itu kepemilikan data harus diperiksa di server pada setiap request."
+ },
+ {
+  "id": "simpan-password",
+  "track": "backend",
+  "topic": "Keamanan",
+  "level": 1,
+  "prompt": "Bagaimana Anda menyimpan password pengguna dengan benar?",
+  "points": [
+   {
+    "label": "Di-hash, bukan dienkripsi atau teks biasa",
+    "keywords": [
+     "hash",
+     "satu arah",
+     "one way",
+     "one-way"
+    ],
+    "probe": "Kalau database bocor, apa yang seharusnya dilihat penyerang?"
+   },
+   {
+    "label": "Pakai algoritma lambat seperti bcrypt atau Argon2",
+    "keywords": [
+     "bcrypt",
+     "argon",
+     "scrypt",
+     "pbkdf2",
+     "lambat"
+    ],
+    "probe": "Kenapa SHA-256 saja tidak cukup?"
+   },
+   {
+    "label": "Salt berbeda untuk tiap pengguna",
+    "keywords": [
+     "salt",
+     "garam"
+    ],
+    "probe": "Dua pengguna memakai password yang sama. Apakah nilai yang tersimpan juga sama?"
+   }
+  ],
+  "answer": "Simpan hasil hash dari algoritma yang sengaja lambat, yaitu Argon2id, bcrypt, atau scrypt, dengan salt unik per pengguna yang biasanya sudah ditangani pustakanya. SHA-256 terlalu cepat, sehingga mudah ditebak secara massal. Naikkan faktor biayanya seiring waktu dan batasi percobaan login."
+ },
+ {
+  "id": "sql-injection",
+  "track": "backend",
+  "topic": "Keamanan",
+  "level": 1,
+  "prompt": "Bagaimana SQL injection terjadi dan apa pencegahan utamanya?",
+  "points": [
+   {
+    "label": "Input pengguna digabung menjadi bagian dari perintah SQL",
+    "keywords": [
+     "digabung",
+     "gabung string",
+     "concat",
+     "string",
+     "disisipkan",
+     "dijalankan sebagai"
+    ],
+    "probe": "Kode seperti apa yang membuka celah ini?"
+   },
+   {
+    "label": "Pakai parameterized query",
+    "keywords": [
+     "parameter",
+     "prepared statement",
+     "bind",
+     "placeholder",
+     "orm"
+    ],
+    "probe": "Bagaimana cara mengirim nilai ke database dengan aman?"
+   },
+   {
+    "label": "Batasi hak akun database",
+    "keywords": [
+     "least privilege",
+     "hak minimal",
+     "hak akses",
+     "hak akun",
+     "batasi hak",
+     "privilege",
+     "read only",
+     "seminimal"
+    ],
+    "probe": "Kalau celahnya tetap ada, apa yang membatasi kerusakannya?"
+   }
+  ],
+  "answer": "Celah ini muncul saat input pengguna digabung ke string SQL, sehingga isinya ikut dijalankan sebagai perintah. Pencegahan utamanya parameterized query, sehingga input selalu diperlakukan sebagai nilai. Nama kolom atau tabel dari input dicocokkan dengan daftar yang diizinkan. Sebagai lapisan tambahan, akun database aplikasi diberi hak seminimal mungkin."
+ },
+ {
+  "id": "jwt-session",
+  "track": "backend",
+  "topic": "Keamanan",
+  "level": 2,
+  "prompt": "Kapan Anda memakai JWT dan kapan memakai session di server? Apa kelemahan JWT?",
+  "points": [
+   {
+    "label": "JWT bisa diverifikasi tanpa menyimpan state",
+    "keywords": [
+     "stateless",
+     "tanpa state",
+     "tidak perlu menyimpan",
+     "tidak menyimpan",
+     "tanda tangan",
+     "signature",
+     "verifikasi",
+     "diverifikasi"
+    ],
+    "probe": "Apa yang membuat JWT menarik untuk banyak layanan?"
+   },
+   {
+    "label": "JWT sulit dicabut sebelum kedaluwarsa",
+    "keywords": [
+     "dicabut",
+     "revoke",
+     "mencabut",
+     "tidak bisa dibatalkan",
+     "logout",
+     "blacklist",
+     "sulit dihapus"
+    ],
+    "probe": "Akun seorang karyawan harus diblokir sekarang juga. Apa masalahnya?"
+   },
+   {
+    "label": "Umur token pendek dengan refresh token",
+    "keywords": [
+     "refresh",
+     "umur pendek",
+     "pendek",
+     "menit",
+     "short"
+    ],
+    "probe": "Bagaimana Anda memperkecil risiko token yang dicuri?"
+   }
+  ],
+  "answer": "Session di server mudah dicabut dan cocok untuk aplikasi web biasa. JWT bisa diverifikasi layanan mana pun tanpa bertanya ke penyimpanan pusat, tetapi sulit dicabut sebelum kedaluwarsa. Karena itu umur access token dibuat pendek, misalnya 15 menit, dengan refresh token yang bisa dicabut. Isi JWT hanya ditandatangani, tidak dirahasiakan, jadi jangan menaruh data sensitif."
+ },
+ {
+  "id": "cors-csrf",
+  "track": "backend",
+  "topic": "Keamanan",
+  "level": 2,
+  "prompt": "Apa itu CORS? Dan apakah CORS melindungi API Anda dari penyerang?",
+  "points": [
+   {
+    "label": "Aturan browser untuk request lintas origin",
+    "keywords": [
+     "browser",
+     "origin",
+     "lintas domain",
+     "domain lain",
+     "domain berbeda",
+     "beda domain"
+    ],
+    "probe": "Siapa yang sebenarnya menegakkan aturan ini?"
+   },
+   {
+    "label": "Tidak melindungi dari klien di luar browser",
+    "keywords": [
+     "postman",
+     "bukan perlindungan",
+     "tidak melindungi",
+     "server lain",
+     "di luar browser",
+     "script"
+    ],
+    "probe": "Apa yang terjadi kalau penyerang memakai curl?"
+   },
+   {
+    "label": "CSRF butuh perlindungan sendiri",
+    "keywords": [
+     "csrf",
+     "samesite",
+     "same-site",
+     "token csrf",
+     "cookie"
+    ],
+    "probe": "Pengguna yang sedang login membuka situs jahat. Perlindungan apa yang Anda butuhkan?"
+   }
+  ],
+  "answer": "CORS adalah aturan yang ditegakkan browser: server menyatakan origin mana yang boleh membaca responsnya dari JavaScript. Ia bukan pengaman API, karena curl atau server lain tidak memedulikannya, jadi autentikasi dan otorisasi tetap wajib. Untuk aplikasi berbasis cookie, CSRF ditangani terpisah dengan SameSite dan token CSRF."
+ },
+ {
+  "id": "thread-proses",
+  "track": "backend",
+  "topic": "Concurrency",
+  "level": 1,
+  "prompt": "Apa beda proses dan thread, dan apa risikonya saat beberapa thread berbagi data?",
+  "points": [
+   {
+    "label": "Thread berbagi memori, proses terpisah",
+    "keywords": [
+     "berbagi memori",
+     "shared memory",
+     "memori yang sama",
+     "memori sama",
+     "memori terpisah",
+     "memori sendiri",
+     "heap"
+    ],
+    "probe": "Dari sisi memori, apa bedanya?"
+   },
+   {
+    "label": "Risikonya race condition",
+    "keywords": [
+     "race",
+     "balapan",
+     "tidak konsisten",
+     "hasil salah",
+     "menimpa"
+    ],
+    "probe": "Dua thread menambah angka yang sama seratus kali. Hasilnya pasti dua ratus?"
+   },
+   {
+    "label": "Lindungi dengan lock, operasi atomik, atau hindari berbagi",
+    "keywords": [
+     "lock",
+     "mutex",
+     "synchronized",
+     "atomic",
+     "atomik",
+     "immutable",
+     "kunci",
+     "concurrent"
+    ],
+    "probe": "Bagaimana Anda mengamankannya?"
+   }
+  ],
+  "answer": "Proses punya ruang memori sendiri, sedangkan thread di dalam satu proses berbagi heap. Berbagi itu cepat, tetapi menimbulkan race condition, misalnya counter++ yang sebenarnya tiga langkah. Solusinya lock, tipe atomik, struktur data concurrent, atau lebih baik lagi data yang tidak bisa diubah sehingga tidak perlu dikunci."
+ },
+ {
+  "id": "blocking-async",
+  "track": "backend",
+  "topic": "Concurrency",
+  "level": 2,
+  "prompt": "Layanan Anda memanggil API luar yang lambat, dan semua request lain ikut macet. Kenapa bisa begitu?",
+  "points": [
+   {
+    "label": "Thread habis menunggu I/O",
+    "keywords": [
+     "thread pool",
+     "thread habis",
+     "blocking",
+     "blok",
+     "terblokir",
+     "tertahan",
+     "menahan",
+     "terpakai"
+    ],
+    "probe": "Apa yang dikerjakan thread selama menunggu balasan?"
+   },
+   {
+    "label": "Pasang timeout",
+    "keywords": [
+     "timeout",
+     "time out",
+     "batas waktu",
+     "tenggat"
+    ],
+    "probe": "Apa pengaturan pertama yang Anda periksa pada klien HTTP-nya?"
+   },
+   {
+    "label": "Isolasi atau pakai I/O non-blocking",
+    "keywords": [
+     "bulkhead",
+     "pool terpisah",
+     "isolasi",
+     "non-blocking",
+     "nonblocking",
+     "asinkron",
+     "async",
+     "virtual thread",
+     "event loop",
+     "circuit breaker"
+    ],
+    "probe": "Bagaimana supaya satu ketergantungan yang lambat tidak menyeret fitur lain?"
+   }
+  ],
+  "answer": "Tiap request menahan satu thread selama menunggu API luar. Bila balasannya lambat, semua thread terpakai untuk menunggu, sehingga endpoint yang sehat pun tidak terlayani. Langkahnya: pasang timeout yang masuk akal, batasi jumlah panggilan bersamaan ke API itu dengan pool terpisah, tambahkan circuit breaker, dan pertimbangkan I/O non-blocking atau virtual thread."
+ },
+ {
+  "id": "distributed-lock",
+  "track": "backend",
+  "topic": "Concurrency",
+  "level": 3,
+  "prompt": "Tugas terjadwal Anda berjalan di tiga server sekaligus, padahal seharusnya sekali saja. Apa solusinya?",
+  "points": [
+   {
+    "label": "Pakai kunci bersama di database atau Redis",
+    "keywords": [
+     "redis",
+     "database",
+     "advisory",
+     "distributed lock",
+     "kunci bersama",
+     "zookeeper",
+     "etcd",
+     "shedlock",
+     "leader",
+     "lock"
+    ],
+    "probe": "Bagaimana ketiga server itu sepakat siapa yang bekerja?"
+   },
+   {
+    "label": "Kunci punya masa berlaku",
+    "keywords": [
+     "ttl",
+     "masa berlaku",
+     "expire",
+     "kedaluwarsa",
+     "kadaluarsa",
+     "timeout",
+     "lease"
+    ],
+    "probe": "Server yang memegang kunci tiba-tiba mati. Lalu apa?"
+   },
+   {
+    "label": "Tugasnya tetap dibuat idempoten",
+    "keywords": [
+     "idempoten",
+     "idempotent",
+     "aman diulang",
+     "aman dijalankan dua kali",
+     "fencing"
+    ],
+    "probe": "Kuncinya habis tepat saat tugas belum selesai. Apa pengaman terakhirnya?"
+   }
+  ],
+  "answer": "Ambil kunci bersama sebelum bekerja, misalnya baris di database, advisory lock, atau SET NX di Redis, atau serahkan jadwalnya ke satu penjadwal seperti CronJob. Kunci perlu masa berlaku agar tidak tertahan saat pemegangnya mati. Karena masa berlaku bisa habis di tengah jalan, tugasnya tetap dibuat idempoten."
+ },
+ {
+  "id": "monolit-microservice",
+  "track": "backend",
+  "topic": "Arsitektur",
+  "level": 2,
+  "prompt": "Tim berisi lima orang ingin memecah aplikasinya menjadi microservice. Apa saran Anda?",
+  "points": [
+   {
+    "label": "Tanyakan masalah yang ingin diselesaikan",
+    "keywords": [
+     "masalah apa",
+     "kenapa",
+     "alasan",
+     "tujuan",
+     "masalahnya",
+     "kebutuhan"
+    ],
+    "probe": "Apa yang Anda tanyakan lebih dulu sebelum setuju atau menolak?"
+   },
+   {
+    "label": "Biayanya jaringan, data tersebar, dan operasional",
+    "keywords": [
+     "jaringan",
+     "network",
+     "konsistensi",
+     "operasional",
+     "observability",
+     "deploy",
+     "kompleks",
+     "rumit",
+     "overhead"
+    ],
+    "probe": "Apa harga yang mereka bayar setelah pindah?"
+   },
+   {
+    "label": "Monolit modular sering cukup sebagai awal",
+    "keywords": [
+     "modular",
+     "monolit dulu",
+     "monolith first",
+     "batas modul",
+     "monolit yang rapi",
+     "bertahap",
+     "satu per satu"
+    ],
+    "probe": "Adakah jalan tengahnya?"
+   }
+  ],
+  "answer": "Saya tanya dulu masalahnya. Microservice membantu bila banyak tim saling menghambat saat rilis, atau ada bagian yang skalanya sangat berbeda. Untuk lima orang, biayanya biasanya lebih besar: panggilan jaringan, data tersebar, tracing, dan banyak pipeline. Saya menyarankan monolit dengan batas modul yang jelas, lalu memisahkan satu bagian saat alasannya nyata."
+ },
+ {
+  "id": "circuit-breaker",
+  "track": "backend",
+  "topic": "Arsitektur",
+  "level": 2,
+  "prompt": "Apa itu circuit breaker dan kenapa retry saja tidak cukup?",
+  "points": [
+   {
+    "label": "Berhenti memanggil layanan yang sedang gagal",
+    "keywords": [
+     "berhenti memanggil",
+     "memutus",
+     "open",
+     "terbuka",
+     "langsung gagal",
+     "fail fast",
+     "tidak memanggil"
+    ],
+    "probe": "Apa yang dilakukan circuit breaker saat kegagalan sudah terlalu banyak?"
+   },
+   {
+    "label": "Retry bisa memperparah beban",
+    "keywords": [
+     "memperparah",
+     "menambah beban",
+     "beban bertambah",
+     "retry storm",
+     "makin berat",
+     "membanjiri",
+     "memperburuk",
+     "melipatgandakan"
+    ],
+    "probe": "Layanan tujuan sudah kewalahan, lalu semua klien mencoba lagi tiga kali. Apa akibatnya?"
+   },
+   {
+    "label": "Coba lagi sesekali, dan siapkan fallback",
+    "keywords": [
+     "half open",
+     "half-open",
+     "setengah",
+     "fallback",
+     "cadangan",
+     "nilai default"
+    ],
+    "probe": "Bagaimana ia tahu layanan itu sudah pulih, dan apa yang dilihat pengguna sementara itu?"
+   }
+  ],
+  "answer": "Circuit breaker menghitung kegagalan. Setelah melewati ambang, ia terbuka dan langsung menolak panggilan tanpa menunggu timeout. Setelah jeda, ia setengah terbuka dan mencoba beberapa panggilan untuk melihat apakah layanan pulih. Retry tanpa itu justru melipatgandakan beban ke layanan yang sudah sakit. Retry sebaiknya terbatas, dengan backoff dan jitter, disertai fallback."
+ },
+ {
+  "id": "url-shortener",
+  "track": "backend",
+  "topic": "Arsitektur",
+  "level": 3,
+  "prompt": "Rancang layanan pemendek URL. Mulai dari mana, dan apa keputusan pentingnya?",
+  "points": [
+   {
+    "label": "Perkirakan beban: pembacaan jauh lebih banyak",
+    "keywords": [
+     "lebih banyak baca",
+     "read heavy",
+     "baca lebih",
+     "per detik",
+     "perkiraan",
+     "estimasi",
+     "rasio",
+     "kebutuhan",
+     "redirect lebih"
+    ],
+    "probe": "Apa yang Anda tanyakan atau hitung sebelum menggambar apa pun?"
+   },
+   {
+    "label": "Cara membuat kode pendek yang unik",
+    "keywords": [
+     "base62",
+     "base 62",
+     "hash",
+     "counter",
+     "increment",
+     "sequence",
+     "acak",
+     "random",
+     "collision",
+     "tabrakan"
+    ],
+    "probe": "Bagaimana kodenya dibuat, dan bagaimana memastikan tidak bentrok?"
+   },
+   {
+    "label": "Cache untuk pengalihan yang cepat",
+    "keywords": [
+     "cache",
+     "redis",
+     "cdn",
+     "301",
+     "302"
+    ],
+    "probe": "Satu tautan viral diklik jutaan kali. Apa yang melindungi database?"
+   }
+  ],
+  "answer": "Mulai dari kebutuhan: berapa tautan per hari, rasio baca dan tulis, apakah perlu statistik dan masa berlaku. Pembacaan jauh lebih banyak. Kodenya bisa dari counter yang diubah ke base62, atau acak dengan unique constraint dan coba ulang. Simpan kode dan URL di database dengan kode sebagai kunci utama, letakkan cache di depannya, dan catat klik secara asinkron. Pakai 302 bila klik harus terhitung, karena 301 disimpan browser."
+ },
+ {
+  "id": "unggah-file",
+  "track": "backend",
+  "topic": "Arsitektur",
+  "level": 2,
+  "prompt": "Pengguna perlu mengunggah video berukuran besar. Bagaimana alurnya supaya server aplikasi tidak kewalahan?",
+  "points": [
+   {
+    "label": "Unggah langsung ke object storage dengan URL bertanda tangan",
+    "keywords": [
+     "presigned",
+     "pre-signed",
+     "signed url",
+     "object storage",
+     "s3",
+     "bertanda tangan",
+     "langsung ke storage"
+    ],
+    "probe": "Haruskah datanya lewat server aplikasi sama sekali?"
+   },
+   {
+    "label": "Proses di latar belakang",
+    "keywords": [
+     "latar belakang",
+     "background",
+     "queue",
+     "antrean",
+     "antrian",
+     "worker",
+     "asinkron",
+     "async"
+    ],
+    "probe": "Video itu perlu dikonversi. Kapan dan di mana dikerjakan?"
+   },
+   {
+    "label": "Validasi ukuran, tipe, dan isi",
+    "keywords": [
+     "validasi",
+     "ukuran maksimum",
+     "batas ukuran",
+     "tipe file",
+     "mime",
+     "virus",
+     "scan",
+     "malware"
+    ],
+    "probe": "Apa yang harus diperiksa sebelum file itu dipercaya?"
+   }
+  ],
+  "answer": "Server hanya membuat URL unggah bertanda tangan yang berlaku singkat, lalu browser mengunggah langsung ke object storage, sebaiknya per bagian agar bisa dilanjutkan. Setelah selesai, sebuah event memicu worker untuk memeriksa tipe dan isi file, mengonversi, lalu memperbarui status. Batas ukuran dan tipe dipasang sejak URL dibuat."
+ },
+ {
+  "id": "solid-di",
+  "track": "backend",
+  "topic": "Arsitektur",
+  "level": 1,
+  "prompt": "Apa itu dependency injection, dan apa manfaatnya sehari-hari?",
+  "points": [
+   {
+    "label": "Objek menerima kebutuhannya dari luar",
+    "keywords": [
+     "dari luar",
+     "constructor",
+     "konstruktor",
+     "diberikan",
+     "tidak membuat sendiri",
+     "disuntikkan"
+    ],
+    "probe": "Siapa yang membuat objek yang dibutuhkan sebuah kelas?"
+   },
+   {
+    "label": "Mudah diuji dengan pengganti",
+    "keywords": [
+     "diuji",
+     "test",
+     "mock",
+     "fake",
+     "stub",
+     "unit test"
+    ],
+    "probe": "Apa untungnya saat Anda ingin memeriksa kelas itu sendirian?"
+   },
+   {
+    "label": "Implementasi bisa diganti tanpa mengubah pemakainya",
+    "keywords": [
+     "diganti",
+     "interface",
+     "longgar",
+     "loose",
+     "coupling",
+     "menukar",
+     "antarmuka"
+    ],
+    "probe": "Besok penyedia emailnya berganti. Apa yang perlu berubah?"
+   }
+  ],
+  "answer": "Sebuah kelas tidak membuat sendiri ketergantungannya, tetapi menerimanya dari luar, biasanya lewat constructor. Saat diuji, ketergantungan itu bisa diganti tiruan. Implementasinya juga bisa ditukar tanpa menyentuh pemakainya. Framework seperti Spring hanya mengotomatiskan perakitannya; prinsipnya tetap berlaku tanpa framework."
+ },
+ {
+  "id": "piramida-test",
+  "track": "backend",
+  "topic": "Testing",
+  "level": 1,
+  "prompt": "Jenis test apa saja yang Anda tulis untuk sebuah fitur backend, dan bagaimana porsinya?",
+  "points": [
+   {
+    "label": "Unit test banyak dan cepat untuk logika",
+    "keywords": [
+     "unit"
+    ],
+    "probe": "Untuk aturan bisnis seperti hitungan diskon, test jenis apa yang Anda pakai?"
+   },
+   {
+    "label": "Integration test dengan database sungguhan",
+    "keywords": [
+     "integration",
+     "integrasi",
+     "testcontainers",
+     "database sungguhan",
+     "database asli"
+    ],
+    "probe": "Bagaimana Anda yakin kuerinya benar?"
+   },
+   {
+    "label": "Sedikit end-to-end untuk alur penting",
+    "keywords": [
+     "end to end",
+     "end-to-end",
+     "e2e",
+     "alur utama",
+     "alur penting",
+     "alur kritis"
+    ],
+    "probe": "Bagaimana Anda memastikan seluruh alur pembelian bekerja?"
+   }
+  ],
+  "answer": "Banyak unit test untuk logika bisnis karena cepat dan tepat menunjuk kesalahan. Sejumlah integration test untuk kueri, transaksi, dan API, dengan database sungguhan di container. Sedikit end-to-end untuk alur yang paling penting, karena lambat dan rapuh. Porsinya mengikuti risiko, bukan mengejar angka coverage."
+ },
+ {
+  "id": "flaky-test",
+  "track": "backend",
+  "topic": "Testing",
+  "level": 2,
+  "prompt": "Ada test yang kadang lulus dan kadang gagal. Bagaimana Anda menanganinya?",
+  "points": [
+   {
+    "label": "Cari sumber ketidakpastian: waktu, urutan, data bersama",
+    "keywords": [
+     "waktu",
+     "jam",
+     "urutan",
+     "data bersama",
+     "shared state",
+     "sleep",
+     "race",
+     "acak",
+     "random",
+     "jaringan"
+    ],
+    "probe": "Apa saja penyebab yang biasa Anda curigai?"
+   },
+   {
+    "label": "Jangan dibiarkan atau sekadar diulang",
+    "keywords": [
+     "jangan dibiarkan",
+     "tidak dibiarkan",
+     "kepercayaan",
+     "diabaikan",
+     "percaya",
+     "karantina",
+     "sekadar retry",
+     "hanya retry"
+    ],
+    "probe": "Rekan Anda bilang, \"jalankan ulang saja pipeline-nya\". Apa jawaban Anda?"
+   },
+   {
+    "label": "Buat terkendali: jam palsu, data terpisah, tunggu kondisi",
+    "keywords": [
+     "jam palsu",
+     "fake clock",
+     "mock",
+     "isolasi",
+     "data terpisah",
+     "menunggu kondisi",
+     "tunggu kondisi",
+     "polling",
+     "seed",
+     "bersihkan data"
+    ],
+    "probe": "Setelah ketemu, bagaimana memperbaikinya supaya tidak kambuh?"
+   }
+  ],
+  "answer": "Test yang tidak stabil merusak kepercayaan tim pada semua test. Saya ulang test itu berkali-kali untuk mereproduksi, lalu mencari ketergantungan pada waktu, urutan, data bersama, atau jaringan. Perbaikannya: jam yang bisa dikendalikan, data terpisah per test, dan menunggu kondisi, bukan sleep. Bila belum sempat, test dikarantina dengan tiket dan tenggat."
+ },
+ {
+  "id": "test-eksternal",
+  "track": "backend",
+  "topic": "Testing",
+  "level": 2,
+  "prompt": "Kode Anda memanggil API pembayaran pihak ketiga. Bagaimana Anda mengujinya?",
+  "points": [
+   {
+    "label": "Ganti dengan stub atau server tiruan",
+    "keywords": [
+     "mock",
+     "stub",
+     "tiruan",
+     "fake",
+     "wiremock",
+     "palsu"
+    ],
+    "probe": "Apakah test Anda memanggil server mereka setiap kali dijalankan?"
+   },
+   {
+    "label": "Uji kegagalan: timeout, error, dan respons aneh",
+    "keywords": [
+     "timeout",
+     "error",
+     "gagal",
+     "500",
+     "lambat",
+     "respons aneh",
+     "kasus gagal"
+    ],
+    "probe": "Selain kasus berhasil, apa lagi yang Anda simulasikan?"
+   },
+   {
+    "label": "Pastikan tiruannya sesuai yang asli",
+    "keywords": [
+     "sandbox",
+     "contract",
+     "kontrak",
+     "sesuai yang asli",
+     "berkala",
+     "rekaman"
+    ],
+    "probe": "Bagaimana Anda tahu tiruan itu masih cocok dengan API aslinya?"
+   }
+  ],
+  "answer": "Di unit dan integration test, API itu diganti server tiruan seperti WireMock, sehingga test cepat dan stabil. Yang penting justru kasus buruknya: timeout, error 500, respons ganda, dan body yang rusak. Agar tiruannya tidak melenceng, jalankan contract test atau test berkala terhadap sandbox penyedia, terpisah dari pipeline utama."
+ },
+ {
+  "id": "memori-bocor",
+  "track": "backend",
+  "topic": "Performa",
+  "level": 3,
+  "prompt": "Pemakaian memori layanan Anda naik terus sampai prosesnya mati setiap beberapa hari. Apa langkah Anda?",
+  "points": [
+   {
+    "label": "Bandingkan pola grafik memori dan waktu kejadiannya",
+    "keywords": [
+     "grafik",
+     "metrik",
+     "pola",
+     "tren",
+     "sejak kapan",
+     "gc",
+     "garbage",
+     "rilis"
+    ],
+    "probe": "Apa yang Anda lihat dulu untuk membedakan kebocoran dari beban yang memang naik?"
+   },
+   {
+    "label": "Ambil heap dump atau profil",
+    "keywords": [
+     "heap dump",
+     "dump",
+     "profil",
+     "profiler",
+     "profiling",
+     "pprof"
+    ],
+    "probe": "Bagaimana Anda tahu objek apa yang menumpuk?"
+   },
+   {
+    "label": "Penyebab umum: cache tanpa batas, listener, koneksi",
+    "keywords": [
+     "cache",
+     "tanpa batas",
+     "listener",
+     "static",
+     "koneksi",
+     "tidak ditutup",
+     "map",
+     "threadlocal",
+     "unbounded"
+    ],
+    "probe": "Sebutkan penyebab yang sering Anda temui."
+   }
+  ],
+  "answer": "Lihat grafik memori setelah garbage collection: bila garis dasarnya terus naik, itu kebocoran. Cocokkan dengan waktu rilis. Ambil dua heap dump pada waktu berbeda dan bandingkan objek yang bertambah. Penyebab yang sering: cache tanpa batas, map statis, listener yang tidak dilepas, dan koneksi yang tidak ditutup. Sementara diperbaiki, restart terjadwal boleh dipakai asal diakui sebagai tambalan."
+ },
+ {
+  "id": "api-lambat",
+  "track": "backend",
+  "topic": "Performa",
+  "level": 2,
+  "prompt": "Pengguna bilang \"aplikasinya lambat\". Bagaimana Anda mengubah keluhan itu menjadi perbaikan?",
+  "points": [
+   {
+    "label": "Ukur dulu, lihat persentil, bukan rata-rata",
+    "keywords": [
+     "p95",
+     "p99",
+     "persentil",
+     "percentile",
+     "ukur",
+     "mengukur",
+     "latensi",
+     "metrik"
+    ],
+    "probe": "Angka apa yang Anda cari, dan kenapa rata-rata bisa menyesatkan?"
+   },
+   {
+    "label": "Persempit: endpoint mana, langkah mana",
+    "keywords": [
+     "tracing",
+     "trace",
+     "endpoint mana",
+     "halaman mana",
+     "persempit",
+     "langkah mana",
+     "apm",
+     "bagian mana"
+    ],
+    "probe": "Bagaimana Anda tahu waktunya habis di mana?"
+   },
+   {
+    "label": "Perbaiki yang terbesar lalu ukur lagi",
+    "keywords": [
+     "ukur lagi",
+     "ukur ulang",
+     "bandingkan",
+     "bottleneck",
+     "terbesar",
+     "sebelum dan sesudah"
+    ],
+    "probe": "Setelah perbaikan dirilis, bagaimana Anda tahu itu berhasil?"
+   }
+  ],
+  "answer": "Tanyakan halaman mana, kapan, dan siapa yang terdampak. Lihat p95 dan p99 per endpoint, karena rata-rata menyembunyikan pengguna yang paling lambat. Pakai tracing untuk melihat waktunya habis di database, API luar, atau kode sendiri. Perbaiki penyebab terbesar, lalu bandingkan angkanya sebelum dan sesudah."
+ },
+ {
+  "id": "load-test",
+  "track": "backend",
+  "topic": "Performa",
+  "level": 2,
+  "prompt": "Minggu depan ada promo besar dan trafik diperkirakan naik sepuluh kali. Apa persiapan Anda?",
+  "points": [
+   {
+    "label": "Uji beban dengan skenario yang mirip nyata",
+    "keywords": [
+     "load test",
+     "uji beban",
+     "k6",
+     "jmeter",
+     "gatling",
+     "simulasi",
+     "stress"
+    ],
+    "probe": "Bagaimana Anda tahu sistemnya kuat sebelum harinya tiba?"
+   },
+   {
+    "label": "Cari titik yang pertama jebol",
+    "keywords": [
+     "bottleneck",
+     "titik lemah",
+     "jebol",
+     "database",
+     "koneksi",
+     "batas",
+     "pihak ketiga"
+    ],
+    "probe": "Komponen mana yang biasanya menyerah duluan?"
+   },
+   {
+    "label": "Siapkan rencana menurunkan layanan dengan anggun",
+    "keywords": [
+     "graceful",
+     "degrad",
+     "matikan fitur",
+     "feature flag",
+     "antrean",
+     "antrian",
+     "rate limit",
+     "fallback",
+     "scale"
+    ],
+    "probe": "Kalau ternyata trafiknya dua puluh kali, apa rencana cadangannya?"
+   }
+  ],
+  "answer": "Jalankan uji beban dengan pola pengguna yang realistis sampai melewati target, di lingkungan yang mirip produksi. Biasanya yang jebol duluan database, connection pool, atau pihak ketiga. Perbaiki, lalu tambah kapasitas lebih awal, hangatkan cache, dan bekukan rilis. Siapkan tombol mematikan fitur sampingan, rate limit, dan antrean agar alur pembayaran tetap hidup."
+ },
+ {
+  "id": "big-o",
+  "track": "backend",
+  "topic": "Dasar",
+  "level": 1,
+  "prompt": "Anda perlu memeriksa apakah sebuah email ada di daftar satu juta email, ribuan kali. Struktur data apa yang Anda pakai?",
+  "points": [
+   {
+    "label": "Hash set atau hash map",
+    "keywords": [
+     "hash",
+     "set",
+     "map",
+     "dictionary"
+    ],
+    "probe": "Struktur apa yang bisa menjawab \"ada atau tidak\" tanpa menelusuri semuanya?"
+   },
+   {
+    "label": "Pencarian rata-rata waktu konstan, bukan linear",
+    "keywords": [
+     "o(1)",
+     "konstan",
+     "linear",
+     "o(n)",
+     "o 1",
+     "o n"
+    ],
+    "probe": "Bandingkan waktu pencariannya dengan menelusuri daftar biasa."
+   },
+   {
+    "label": "Harganya memori",
+    "keywords": [
+     "memori",
+     "memory",
+     "ram",
+     "ruang"
+    ],
+    "probe": "Apa yang kita korbankan?"
+   }
+  ],
+  "answer": "Masukkan semuanya ke hash set sekali, lalu setiap pemeriksaan rata-rata O(1), dibanding O(n) bila menelusuri daftar. Harganya memori tambahan dan tidak ada urutan. Bila datanya sudah di database, cukup indeks pada kolom email. Bila memori sangat terbatas, Bloom filter bisa menyaring yang pasti tidak ada."
+ },
+ {
+  "id": "url-browser",
+  "track": "backend",
+  "topic": "Dasar",
+  "level": 1,
+  "prompt": "Apa yang terjadi sejak pengguna mengetik alamat situs sampai halamannya muncul? Ceritakan dari sisi server dan jaringan.",
+  "points": [
+   {
+    "label": "DNS menerjemahkan nama menjadi IP",
+    "keywords": [
+     "dns",
+     "ip",
+     "nama domain"
+    ],
+    "probe": "Bagaimana browser tahu harus menghubungi komputer yang mana?"
+   },
+   {
+    "label": "Koneksi TCP lalu TLS",
+    "keywords": [
+     "tcp",
+     "tls",
+     "ssl",
+     "handshake",
+     "https",
+     "sertifikat"
+    ],
+    "probe": "Apa yang dilakukan kedua pihak sebelum request pertama dikirim?"
+   },
+   {
+    "label": "Load balancer, aplikasi, database, lalu respons",
+    "keywords": [
+     "load balancer",
+     "reverse proxy",
+     "nginx",
+     "web server",
+     "database",
+     "aplikasi"
+    ],
+    "probe": "Setelah sampai di sisi kita, request itu melewati apa saja?"
+   }
+  ],
+  "answer": "Browser mencari IP lewat DNS, membuka koneksi TCP, lalu berjabat tangan TLS untuk memeriksa sertifikat dan menyepakati kunci. Request HTTP dikirim, melewati CDN atau load balancer ke server aplikasi, yang mungkin membaca cache atau database. Responsnya dikirim balik, browser mengurai HTML, lalu meminta CSS, JavaScript, dan gambar."
+ },
+ {
+  "id": "logging",
+  "track": "backend",
+  "topic": "Operasional",
+  "level": 1,
+  "prompt": "Apa ciri log yang berguna saat ada masalah di produksi?",
+  "points": [
+   {
+    "label": "Terstruktur dan punya konteks",
+    "keywords": [
+     "terstruktur",
+     "structured",
+     "json",
+     "konteks",
+     "key value",
+     "level"
+    ],
+    "probe": "Ada sejuta baris log. Bagaimana bentuknya supaya mudah dicari?"
+   },
+   {
+    "label": "Punya ID korelasi antarlayanan",
+    "keywords": [
+     "correlation",
+     "korelasi",
+     "trace id",
+     "request id",
+     "trace",
+     "id request"
+    ],
+    "probe": "Satu request melewati lima layanan. Bagaimana Anda merangkai lognya?"
+   },
+   {
+    "label": "Tidak memuat data rahasia",
+    "keywords": [
+     "rahasia",
+     "password",
+     "token",
+     "pii",
+     "data pribadi",
+     "sensitif",
+     "masking",
+     "disensor"
+    ],
+    "probe": "Apa yang tidak boleh ada di dalam log?"
+   }
+  ],
+  "answer": "Log sebaiknya terstruktur, misalnya JSON, dengan waktu, level, nama layanan, dan konteks seperti ID pesanan. Setiap request membawa trace ID yang sama di semua layanan. Pesannya menjelaskan apa yang gagal dan dengan nilai apa. Password, token, dan data pribadi tidak boleh masuk log."
+ },
+ {
+  "id": "graceful-shutdown",
+  "track": "backend",
+  "topic": "Operasional",
+  "level": 2,
+  "prompt": "Setiap kali rilis, ada beberapa request yang gagal. Apa kemungkinan penyebabnya?",
+  "points": [
+   {
+    "label": "Proses dimatikan saat masih melayani request",
+    "keywords": [
+     "sigterm",
+     "sedang diproses",
+     "masih melayani",
+     "dimatikan",
+     "kill",
+     "in-flight",
+     "in flight",
+     "belum selesai"
+    ],
+    "probe": "Apa yang terjadi pada request yang sedang berjalan saat server lama dihentikan?"
+   },
+   {
+    "label": "Terapkan graceful shutdown",
+    "keywords": [
+     "graceful",
+     "menunggu selesai",
+     "tunggu selesai",
+     "menyelesaikan",
+     "draining",
+     "drain",
+     "berhenti menerima"
+    ],
+    "probe": "Apa yang harus dilakukan aplikasi saat menerima sinyal berhenti?"
+   },
+   {
+    "label": "Trafik baru hanya setelah siap",
+    "keywords": [
+     "readiness",
+     "health check",
+     "healthcheck",
+     "siap menerima",
+     "siap",
+     "warm"
+    ],
+    "probe": "Bagaimana dengan server yang baru menyala?"
+   }
+  ],
+  "answer": "Dua kemungkinan utama. Pertama, proses lama dihentikan saat request masih berjalan. Solusinya graceful shutdown: saat menerima SIGTERM, berhenti menerima request baru, selesaikan yang berjalan, tutup koneksi, baru keluar. Kedua, instance baru menerima trafik sebelum siap, yang dicegah dengan readiness check. Load balancer juga perlu waktu untuk berhenti mengirim trafik."
+ },
+ {
+  "id": "feature-flag",
+  "track": "backend",
+  "topic": "Operasional",
+  "level": 2,
+  "prompt": "Bagaimana Anda merilis fitur berisiko tinggi ke jutaan pengguna?",
+  "points": [
+   {
+    "label": "Pisahkan deploy dari rilis dengan feature flag",
+    "keywords": [
+     "feature flag",
+     "flag",
+     "toggle",
+     "dimatikan",
+     "dinyalakan"
+    ],
+    "probe": "Bagaimana kodenya bisa ada di produksi tanpa dilihat pengguna?"
+   },
+   {
+    "label": "Buka bertahap sambil melihat metrik",
+    "keywords": [
+     "bertahap",
+     "persen",
+     "canary",
+     "sebagian pengguna",
+     "sebagian user",
+     "internal dulu",
+     "sedikit demi sedikit"
+    ],
+    "probe": "Siapa yang pertama melihat fiturnya, dan bagaimana diperluas?"
+   },
+   {
+    "label": "Ada cara mundur yang cepat",
+    "keywords": [
+     "rollback",
+     "mundur",
+     "matikan",
+     "kembalikan",
+     "membatalkan"
+    ],
+    "probe": "Error naik dua menit setelah dibuka. Apa yang Anda lakukan?"
+   }
+  ],
+  "answer": "Kodenya dirilis lebih dulu dalam keadaan mati di balik feature flag. Lalu dinyalakan untuk tim internal, 1 persen, 10 persen, dan seterusnya sambil membandingkan tingkat error dan metrik bisnis. Bila memburuk, flag dimatikan tanpa deploy ulang. Setelah stabil, flag-nya dihapus agar tidak menumpuk."
+ },
+ {
+  "id": "bug-produksi",
+  "track": "backend",
+  "topic": "Operasional",
+  "level": 3,
+  "prompt": "Jam dua pagi, endpoint checkout mengembalikan error 500 untuk sebagian pengguna. Ceritakan langkah Anda.",
+  "points": [
+   {
+    "label": "Nilai dampak dan kabari pihak terkait",
+    "keywords": [
+     "dampak",
+     "berapa pengguna",
+     "seberapa",
+     "kabari",
+     "komunikasi",
+     "memberi tahu",
+     "status",
+     "eskalasi"
+    ],
+    "probe": "Sebelum membuka kode, apa yang ingin Anda ketahui lebih dulu?"
+   },
+   {
+    "label": "Pulihkan dulu, misalnya rollback",
+    "keywords": [
+     "rollback",
+     "pulihkan",
+     "mitigasi",
+     "kembalikan",
+     "matikan fitur",
+     "memulihkan",
+     "feature flag"
+    ],
+    "probe": "Baru saja ada rilis satu jam lalu. Apa tindakan tercepat Anda?"
+   },
+   {
+    "label": "Cari akar masalah lalu tulis postmortem",
+    "keywords": [
+     "akar masalah",
+     "root cause",
+     "postmortem",
+     "post mortem",
+     "blameless",
+     "mencegah",
+     "tindak lanjut",
+     "log"
+    ],
+    "probe": "Setelah layanannya normal, pekerjaannya selesai?"
+   }
+  ],
+  "answer": "Nilai dampaknya: berapa banyak pengguna, sejak kapan, dan apa yang berubah. Kabari tim. Pulihkan dulu dengan tindakan tercepat, misalnya rollback rilis terakhir atau mematikan fitur lewat flag, sambil menyimpan log dan bukti. Setelah stabil, cari akar masalahnya, tambahkan test dan alert, lalu tulis postmortem tanpa menyalahkan orang."
+ },
+ {
+  "id": "code-review",
+  "track": "backend",
+  "topic": "Kerja tim",
+  "level": 1,
+  "prompt": "Apa yang Anda perhatikan saat meninjau kode rekan Anda?",
+  "points": [
+   {
+    "label": "Kebenaran dan kasus tepi dulu, gaya belakangan",
+    "keywords": [
+     "kasus tepi",
+     "edge case",
+     "benar",
+     "bug",
+     "logika",
+     "kebenaran",
+     "null"
+    ],
+    "probe": "Mana yang Anda periksa paling dulu?"
+   },
+   {
+    "label": "Test, keamanan, dan dampak ke produksi",
+    "keywords": [
+     "test",
+     "keamanan",
+     "security",
+     "performa",
+     "migrasi",
+     "rollback"
+    ],
+    "probe": "Selain logikanya, risiko apa lagi yang Anda cari?"
+   },
+   {
+    "label": "Komentar jelas, sopan, dan menjelaskan alasan",
+    "keywords": [
+     "sopan",
+     "alasan",
+     "saran",
+     "menjelaskan",
+     "nada",
+     "pertanyaan",
+     "menghargai",
+     "konstruktif"
+    ],
+    "probe": "Bagaimana cara Anda menyampaikan ketidaksetujuan?"
+   }
+  ],
+  "answer": "Saya mulai dari tujuan perubahannya, lalu kebenaran logika dan kasus tepi, keamanan, test, dan dampak saat dirilis. Urusan format diserahkan ke alat otomatis. Komentar saya jelaskan alasannya, saya bedakan yang wajib dan yang sekadar saran, dan saya minta perubahan dipecah bila terlalu besar."
+ },
+ {
+  "id": "utang-teknis",
+  "track": "backend",
+  "topic": "Kerja tim",
+  "level": 2,
+  "prompt": "Manajer produk menolak waktu untuk merapikan kode lama. Bagaimana Anda meyakinkannya?",
+  "points": [
+   {
+    "label": "Terjemahkan ke dampak bisnis",
+    "keywords": [
+     "dampak bisnis",
+     "bisnis",
+     "biaya",
+     "waktu rilis",
+     "lebih lama",
+     "insiden",
+     "bug",
+     "kecepatan",
+     "uang"
+    ],
+    "probe": "Bahasa apa yang dipahami manajer produk?"
+   },
+   {
+    "label": "Tunjukkan data",
+    "keywords": [
+     "data",
+     "angka",
+     "berapa jam",
+     "ukur",
+     "statistik",
+     "contoh nyata"
+    ],
+    "probe": "Apa buktinya bahwa ini memang masalah?"
+   },
+   {
+    "label": "Usulkan langkah kecil bersama pekerjaan fitur",
+    "keywords": [
+     "bertahap",
+     "kecil",
+     "sambil",
+     "sebagian",
+     "dicicil",
+     "sedikit",
+     "20 persen",
+     "porsi"
+    ],
+    "probe": "Kalau jawabannya tetap tidak untuk proyek besar, apa tawaran Anda?"
+   }
+  ],
+  "answer": "Saya tidak menjual \"kode rapi\", tetapi akibatnya: fitur di modul ini butuh dua kali lebih lama, dan tiga dari lima insiden terakhir berasal dari sana. Tunjukkan datanya, lalu usulkan langkah kecil yang menempel pada pekerjaan fitur, dengan hasil yang bisa dilihat dalam beberapa minggu. Saya juga siap menerima bahwa sebagian utang memang layak dibiarkan."
+ },
+ {
+  "id": "estimasi",
+  "track": "backend",
+  "topic": "Kerja tim",
+  "level": 2,
+  "prompt": "Anda diminta memperkirakan waktu untuk fitur yang belum pernah Anda kerjakan. Apa yang Anda lakukan?",
+  "points": [
+   {
+    "label": "Pecah menjadi bagian kecil",
+    "keywords": [
+     "pecah",
+     "bagian kecil",
+     "breakdown",
+     "rinci",
+     "tugas kecil",
+     "langkah"
+    ],
+    "probe": "Bagaimana Anda mengubah sesuatu yang besar dan kabur menjadi angka?"
+   },
+   {
+    "label": "Kurangi yang tidak diketahui lewat percobaan singkat",
+    "keywords": [
+     "spike",
+     "percobaan",
+     "riset",
+     "prototipe",
+     "poc",
+     "eksplorasi",
+     "mencoba dulu",
+     "proof",
+     "mencoba bagian"
+    ],
+    "probe": "Bagian yang paling tidak Anda pahami, apa yang Anda lakukan dengannya?"
+   },
+   {
+    "label": "Beri rentang dan sebutkan asumsinya",
+    "keywords": [
+     "rentang",
+     "asumsi",
+     "risiko",
+     "range",
+     "buffer",
+     "antara",
+     "perbarui"
+    ],
+    "probe": "Angkanya Anda sampaikan seperti apa?"
+   }
+  ],
+  "answer": "Saya pecah pekerjaannya, tandai bagian yang belum diketahui, lalu minta satu atau dua hari untuk mencoba bagian itu. Hasilnya saya sampaikan sebagai rentang beserta asumsi dan risikonya, misalnya dua sampai tiga minggu bila API pihak ketiga sesuai dokumentasinya. Begitu ada informasi baru, perkiraannya saya perbarui lebih awal."
+ },
+ {
+  "id": "beda-pendapat",
+  "track": "backend",
+  "topic": "Kerja tim",
+  "level": 2,
+  "prompt": "Ceritakan bagaimana Anda menyelesaikan perbedaan pendapat teknis dengan rekan yang lebih senior.",
+  "points": [
+   {
+    "label": "Pahami alasannya dulu",
+    "keywords": [
+     "memahami",
+     "pahami",
+     "mendengar",
+     "dengar",
+     "alasan",
+     "bertanya",
+     "tanya",
+     "konteks"
+    ],
+    "probe": "Apa yang Anda lakukan sebelum menyampaikan pendapat Anda?"
+   },
+   {
+    "label": "Bandingkan pilihan dengan kriteria atau bukti",
+    "keywords": [
+     "data",
+     "bukti",
+     "kriteria",
+     "trade-off",
+     "tradeoff",
+     "prototipe",
+     "benchmark",
+     "kelebihan",
+     "percobaan"
+    ],
+    "probe": "Bagaimana supaya diskusinya tidak menjadi adu senioritas?"
+   },
+   {
+    "label": "Setelah diputuskan, dukung dan catat",
+    "keywords": [
+     "dukung",
+     "mendukung",
+     "commit",
+     "catat",
+     "dokumentasi",
+     "adr",
+     "menjalankan",
+     "sepakat"
+    ],
+    "probe": "Keputusannya ternyata bukan pilihan Anda. Lalu?"
+   }
+  ],
+  "answer": "Saya tanyakan dulu konteks dan kekhawatirannya, karena sering ada sejarah yang belum saya tahu. Lalu kami tulis kriterianya, membandingkan pilihan dengan data atau percobaan kecil, dan mencatat keputusan beserta alasannya. Bila keputusannya bukan pilihan saya, saya tetap menjalankannya sungguh-sungguh dan menyepakati tanda yang membuat kami meninjaunya lagi. Di interview, isi dengan satu kejadian nyata Anda."
+ },
+ {
+  "id": "saga",
+  "track": "backend",
+  "topic": "Arsitektur",
+  "level": 3,
+  "prompt": "Pemesanan melibatkan layanan pembayaran, stok, dan pengiriman, masing-masing dengan database sendiri. Bagaimana kalau stok gagal setelah pembayaran berhasil?",
+  "points": [
+   {
+    "label": "Pakai saga: rangkaian transaksi lokal",
+    "keywords": [
+     "saga",
+     "transaksi lokal",
+     "orkestrasi",
+     "orchestrat",
+     "koreografi",
+     "choreograph"
+    ],
+    "probe": "Tidak ada satu transaksi yang mencakup ketiganya. Pola apa yang Anda pakai?"
+   },
+   {
+    "label": "Batalkan dengan transaksi kompensasi",
+    "keywords": [
+     "kompensasi",
+     "compensat",
+     "refund",
+     "mengembalikan uang",
+     "kembalikan uang",
+     "membatalkan"
+    ],
+    "probe": "Uang pelanggan sudah terpotong. Apa langkah berikutnya?"
+   },
+   {
+    "label": "Simpan status, langkah harus bisa diulang",
+    "keywords": [
+     "status",
+     "state",
+     "idempoten",
+     "idempotent",
+     "retry",
+     "diulang",
+     "pending"
+    ],
+    "probe": "Prosesnya sendiri mati di tengah jalan. Bagaimana ia melanjutkan?"
+   }
+  ],
+  "answer": "Pakai saga: tiap layanan menjalankan transaksi lokalnya, dan bila satu langkah gagal, langkah sebelumnya dikompensasi, misalnya pembayaran di-refund. Koordinasinya bisa lewat orkestrator atau event. Status saga disimpan agar bisa dilanjutkan, setiap langkah idempoten, dan pengguna melihat status \"diproses\". Urutannya juga bisa diubah: pesan stok dulu, baru tagih."
+ },
+ {
+  "id": "webhook",
+  "track": "backend",
+  "topic": "API",
+  "level": 2,
+  "prompt": "Anda membangun endpoint yang menerima webhook dari penyedia pembayaran. Apa yang harus diperhatikan?",
+  "points": [
+   {
+    "label": "Verifikasi tanda tangan pengirim",
+    "keywords": [
+     "tanda tangan",
+     "signature",
+     "hmac",
+     "secret",
+     "verifikasi",
+     "keaslian"
+    ],
+    "probe": "Endpoint itu terbuka di internet. Bagaimana Anda tahu pengirimnya asli?"
+   },
+   {
+    "label": "Balas cepat, proses di belakang",
+    "keywords": [
+     "cepat",
+     "queue",
+     "antrean",
+     "antrian",
+     "latar belakang",
+     "background",
+     "asinkron",
+     "async",
+     "200"
+    ],
+    "probe": "Pemrosesannya butuh sepuluh detik. Apa yang Anda lakukan?"
+   },
+   {
+    "label": "Siap menerima kiriman ganda dan tidak berurutan",
+    "keywords": [
+     "duplikat",
+     "ganda",
+     "idempoten",
+     "idempotent",
+     "tidak berurutan",
+     "urutan",
+     "event id"
+    ],
+    "probe": "Kiriman yang sama datang dua kali, atau \"lunas\" datang sebelum \"dibuat\". Bagaimana?"
+   }
+  ],
+  "answer": "Verifikasi tanda tangan HMAC terhadap body mentah dan tolak yang waktunya terlalu lama. Simpan event-nya, balas 200 secepatnya, lalu proses lewat antrean. Karena penyedia akan mengirim ulang, simpan ID event untuk membuang duplikat, dan jangan mengandalkan urutan: bila ragu, tanyakan status terbaru ke API mereka."
+ },
+ {
+  "id": "multi-tenant",
+  "track": "backend",
+  "topic": "Arsitektur",
+  "level": 3,
+  "prompt": "Aplikasi Anda dipakai banyak perusahaan. Bagaimana Anda memastikan data satu perusahaan tidak bocor ke yang lain?",
+  "points": [
+   {
+    "label": "Pilih model pemisahan data",
+    "keywords": [
+     "skema terpisah",
+     "schema terpisah",
+     "database terpisah",
+     "kolom tenant",
+     "tenant_id",
+     "tenant id",
+     "tabel yang sama",
+     "satu database"
+    ],
+    "probe": "Datanya Anda simpan dengan pemisahan seperti apa?"
+   },
+   {
+    "label": "Tegakkan di satu tempat, bukan di tiap kueri",
+    "keywords": [
+     "row level security",
+     "row-level",
+     "rls",
+     "middleware",
+     "filter otomatis",
+     "otomatis",
+     "satu tempat",
+     "terpusat"
+    ],
+    "probe": "Seorang developer lupa menulis filternya di satu kueri. Apa yang mencegah kebocoran?"
+   },
+   {
+    "label": "Uji akses silang",
+    "keywords": [
+     "test",
+     "uji",
+     "menguji",
+     "silang",
+     "audit"
+    ],
+    "probe": "Bagaimana Anda membuktikan pemisahannya benar-benar bekerja?"
+   }
+  ],
+  "answer": "Pilihannya database terpisah, skema terpisah, atau tabel bersama dengan tenant_id. Makin terpisah makin aman tetapi makin mahal dioperasikan. Untuk tabel bersama, filternya ditegakkan di satu tempat, misalnya row level security di PostgreSQL, dengan tenant diambil dari token, bukan dari parameter klien. Tambahkan test otomatis yang mencoba membaca data milik tenant lain."
+ },
+ {
+  "id": "waktu-zona",
+  "track": "backend",
+  "topic": "Dasar",
+  "level": 2,
+  "prompt": "Pengguna di Jakarta dan London melihat jadwal rapat yang salah. Bagaimana Anda menyimpan dan menampilkan waktu dengan benar?",
+  "points": [
+   {
+    "label": "Simpan dalam UTC",
+    "keywords": [
+     "utc",
+     "timestamptz",
+     "epoch",
+     "gmt"
+    ],
+    "probe": "Di database, waktunya disimpan dalam bentuk apa?"
+   },
+   {
+    "label": "Ubah ke zona pengguna saat ditampilkan",
+    "keywords": [
+     "saat ditampilkan",
+     "tampilan",
+     "zona pengguna",
+     "zona waktu pengguna",
+     "lokal",
+     "frontend",
+     "klien",
+     "konversi"
+    ],
+    "probe": "Kapan waktunya diubah menjadi jam setempat?"
+   },
+   {
+    "label": "Jadwal mendatang perlu nama zona karena DST",
+    "keywords": [
+     "dst",
+     "daylight",
+     "musim panas",
+     "asia/jakarta",
+     "europe/london",
+     "nama zona",
+     "iana",
+     "offset"
+    ],
+    "probe": "Rapat rutin pukul sembilan pagi waktu London. Kenapa jamnya bisa bergeser di bulan Maret?"
+   }
+  ],
+  "answer": "Kejadian yang sudah lewat disimpan dalam UTC dan diubah ke zona pengguna saat ditampilkan. Untuk jadwal mendatang, simpan juga jam setempat dan nama zona seperti Europe/London, bukan offset, karena aturan musim panas mengubah selisihnya. Jangan mengandalkan zona waktu server, dan uji di sekitar tanggal pergantian jam."
+ },
+ {
+  "id": "search",
+  "track": "backend",
+  "topic": "Arsitektur",
+  "level": 2,
+  "prompt": "Pencarian produk dengan LIKE '%kata%' mulai lambat. Apa pilihan Anda?",
+  "points": [
+   {
+    "label": "Indeks biasa tidak terpakai karena wildcard di depan",
+    "keywords": [
+     "wildcard",
+     "di depan",
+     "diawali",
+     "indeks tidak",
+     "index tidak",
+     "full scan",
+     "seluruh tabel",
+     "tidak memakai indeks"
+    ],
+    "probe": "Kolomnya sudah berindeks. Kenapa tetap lambat?"
+   },
+   {
+    "label": "Pakai full-text search bawaan database dulu",
+    "keywords": [
+     "full text",
+     "full-text",
+     "fulltext",
+     "tsvector",
+     "trigram",
+     "pg_trgm",
+     "inverted"
+    ],
+    "probe": "Sebelum menambah sistem baru, apa yang sudah disediakan database Anda?"
+   },
+   {
+    "label": "Mesin khusus bila perlu, dengan biaya sinkronisasi",
+    "keywords": [
+     "elasticsearch",
+     "opensearch",
+     "meilisearch",
+     "typesense",
+     "elastic",
+     "sinkron"
+    ],
+    "probe": "Kapan Anda pindah ke mesin pencari tersendiri, dan apa konsekuensinya?"
+   }
+  ],
+  "answer": "B-tree tidak bisa dipakai bila polanya diawali wildcard, jadi seluruh tabel dibaca. Langkah pertama: full-text search atau indeks trigram di PostgreSQL, yang cukup untuk banyak kasus. Bila butuh toleransi salah ketik, peringkat relevansi, atau skala besar, pakai Elasticsearch atau sejenisnya, dengan konsekuensi datanya harus disinkronkan dan bisa sedikit tertinggal."
+ },
+ {
+  "id": "konfigurasi-app",
+  "track": "backend",
+  "topic": "Operasional",
+  "level": 1,
+  "prompt": "Aplikasi yang sama harus berjalan di laptop, staging, dan produksi. Bagaimana Anda mengatur konfigurasinya?",
+  "points": [
+   {
+    "label": "Konfigurasi dipisah dari kode",
+    "keywords": [
+     "environment variable",
+     "variabel lingkungan",
+     "env",
+     "dipisah",
+     "di luar kode",
+     "terpisah dari kode"
+    ],
+    "probe": "Di mana alamat database ditulis, supaya kodenya tidak berubah di tiap tempat?"
+   },
+   {
+    "label": "Rahasia tidak masuk repositori",
+    "keywords": [
+     "secret manager",
+     "vault",
+     "gitignore",
+     "rahasia",
+     "tidak di-commit",
+     "jangan commit",
+     "tidak masuk git"
+    ],
+    "probe": "Bagaimana dengan password dan kunci API?"
+   },
+   {
+    "label": "Gagal sejak awal bila ada yang kurang",
+    "keywords": [
+     "saat start",
+     "saat startup",
+     "validasi",
+     "gagal di awal",
+     "gagal sejak awal",
+     "fail fast",
+     "langsung berhenti",
+     "saat menyala"
+    ],
+    "probe": "Satu nilai wajib lupa diisi di produksi. Kapan sebaiknya itu ketahuan?"
+   }
+  ],
+  "answer": "Konfigurasi dipisah dari kode, biasanya lewat environment variable, sehingga satu artefak yang sama bisa dipakai di semua tempat. Rahasia disimpan di secret manager dan tidak pernah di-commit; di repositori cukup ada contoh tanpa nilai. Saat startup, aplikasi memeriksa semua nilai wajib dan langsung berhenti dengan pesan jelas bila ada yang kurang."
+ },
+ {
+  "id": "apa-devops",
+  "track": "devops",
+  "topic": "Budaya",
+  "level": 1,
+  "prompt": "Menurut Anda, masalah apa yang sebenarnya ingin diselesaikan DevOps?",
+  "points": [
+   {
+    "label": "Tembok antara tim pengembang dan operasional",
+    "keywords": [
+     "silo",
+     "tembok",
+     "dev dan ops",
+     "developer dan operasi",
+     "kolaborasi",
+     "kerja sama",
+     "terpisah",
+     "pengembang dan operasi",
+     "jarak antara"
+    ],
+    "probe": "Sebelum ada DevOps, bagaimana hubungan dua tim itu?"
+   },
+   {
+    "label": "Rilis kecil, sering, dan otomatis",
+    "keywords": [
+     "otomatis",
+     "otomasi",
+     "sering",
+     "rilis kecil",
+     "lebih cepat",
+     "ci/cd",
+     "pipeline"
+    ],
+    "probe": "Apa yang berubah pada cara perangkat lunak dirilis?"
+   },
+   {
+    "label": "Umpan balik dan tanggung jawab bersama atas produksi",
+    "keywords": [
+     "umpan balik",
+     "feedback",
+     "monitoring",
+     "memantau",
+     "belajar",
+     "you build it"
+    ],
+    "probe": "Setelah kodenya dirilis, siapa yang bertanggung jawab?"
+   }
+  ],
+  "answer": "DevOps mengurangi jarak antara yang membuat dan yang menjalankan perangkat lunak. Caranya: tanggung jawab bersama, rilis kecil yang sering dan otomatis, serta umpan balik cepat dari produksi. Alat seperti Docker atau Kubernetes hanya sarana. Hasilnya bisa diukur, misalnya dari frekuensi deploy dan waktu pemulihan."
+ },
+ {
+  "id": "dora",
+  "track": "devops",
+  "topic": "Budaya",
+  "level": 2,
+  "prompt": "Bagaimana Anda mengukur apakah praktik DevOps di sebuah tim membaik?",
+  "points": [
+   {
+    "label": "Frekuensi deploy dan lead time",
+    "keywords": [
+     "frekuensi deploy",
+     "deployment frequency",
+     "lead time",
+     "seberapa sering",
+     "waktu dari commit"
+    ],
+    "probe": "Dari sisi kecepatan, angka apa yang Anda lihat?"
+   },
+   {
+    "label": "Tingkat kegagalan perubahan dan waktu pemulihan",
+    "keywords": [
+     "change failure",
+     "tingkat kegagalan",
+     "mttr",
+     "waktu pemulihan",
+     "waktu pulih",
+     "kegagalan rilis",
+     "recovery"
+    ],
+    "probe": "Cepat saja tidak cukup. Angka apa yang mewakili kestabilan?"
+   },
+   {
+    "label": "Jangan dijadikan target individu",
+    "keywords": [
+     "individu",
+     "target",
+     "gaming",
+     "diakali",
+     "perorangan",
+     "menghukum",
+     "tren",
+     "goodhart"
+    ],
+    "probe": "Apa bahayanya kalau angka ini dipakai untuk menilai orang?"
+   }
+  ],
+  "answer": "Saya memakai metrik DORA: frekuensi deploy, lead time dari commit sampai produksi, tingkat kegagalan perubahan, dan waktu pemulihan. Dua yang pertama mengukur kecepatan, dua berikutnya kestabilan, dan keduanya dilihat bersama. Yang penting trennya dalam satu tim. Bila dijadikan target perorangan, angkanya akan diakali."
+ },
+ {
+  "id": "toil",
+  "track": "devops",
+  "topic": "Budaya",
+  "level": 2,
+  "prompt": "Tim Anda menghabiskan separuh waktunya untuk pekerjaan manual yang berulang. Bagaimana Anda memperbaikinya?",
+  "points": [
+   {
+    "label": "Catat dan ukur dulu pekerjaannya",
+    "keywords": [
+     "catat",
+     "ukur",
+     "hitung",
+     "daftar",
+     "inventaris",
+     "berapa jam",
+     "data"
+    ],
+    "probe": "Ada puluhan tugas kecil. Dari mana Anda mulai?"
+   },
+   {
+    "label": "Prioritaskan yang paling sering dan berisiko",
+    "keywords": [
+     "prioritas",
+     "paling sering",
+     "paling lama",
+     "paling banyak",
+     "risiko",
+     "dampak"
+    ],
+    "probe": "Mana yang diotomatisasi lebih dulu?"
+   },
+   {
+    "label": "Hilangkan sebabnya, bukan hanya menulis skrip",
+    "keywords": [
+     "akar",
+     "sebab",
+     "penyebab",
+     "hilangkan",
+     "self service",
+     "self-service",
+     "menghapus kebutuhan"
+    ],
+    "probe": "Apakah semua harus dibuatkan skrip, atau ada cara lain?"
+   }
+  ],
+  "answer": "Catat selama dua minggu: tugasnya apa, seberapa sering, berapa lama. Urutkan menurut total waktu dan risiko salah. Untuk tiap tugas, tanyakan dulu apakah bisa dihapus dengan memperbaiki penyebabnya. Bila tidak, otomatisasi atau jadikan layanan mandiri untuk tim lain. Sisihkan porsi waktu tetap, karena pekerjaan ini selalu kalah oleh yang mendesak."
+ },
+ {
+  "id": "server-lambat",
+  "track": "devops",
+  "topic": "Linux",
+  "level": 2,
+  "prompt": "Sebuah server Linux terasa sangat lambat. Anda baru masuk lewat SSH. Apa yang Anda periksa?",
+  "points": [
+   {
+    "label": "Beban CPU dan load average",
+    "keywords": [
+     "top",
+     "htop",
+     "load average",
+     "uptime",
+     "cpu",
+     "vmstat"
+    ],
+    "probe": "Perintah pertama apa yang Anda ketik?"
+   },
+   {
+    "label": "Memori dan swap",
+    "keywords": [
+     "free",
+     "memory",
+     "swap",
+     "oom",
+     "ram"
+    ],
+    "probe": "Bagaimana Anda tahu servernya kekurangan memori?"
+   },
+   {
+    "label": "Disk penuh atau I/O lambat",
+    "keywords": [
+     "df",
+     "iostat",
+     "disk",
+     "iotop",
+     "i/o",
+     "inode"
+    ],
+    "probe": "CPU-nya menganggur, tetapi load-nya tinggi. Apa yang Anda curigai?"
+   }
+  ],
+  "answer": "Mulai dari gambaran umum: uptime dan top untuk load, CPU, dan proses teratas. Lalu free -h untuk memori dan swap, df -h untuk ruang disk, dan iostat untuk I/O. Load tinggi dengan CPU menganggur biasanya berarti proses menunggu disk. Periksa juga dmesg atau journalctl untuk tanda OOM, dan tanyakan apa yang baru berubah."
+ },
+ {
+  "id": "izin-file",
+  "track": "devops",
+  "topic": "Linux",
+  "level": 1,
+  "prompt": "Apa arti izin 640 pada sebuah file, dan kenapa chmod 777 berbahaya?",
+  "points": [
+   {
+    "label": "Pemilik baca tulis, grup baca, lainnya tidak ada",
+    "keywords": [
+     "pemilik",
+     "owner",
+     "grup",
+     "group",
+     "baca tulis",
+     "rw",
+     "other",
+     "lainnya"
+    ],
+    "probe": "Uraikan ketiga angka itu satu per satu."
+   },
+   {
+    "label": "777 mengizinkan siapa pun menulis dan menjalankan",
+    "keywords": [
+     "siapa pun",
+     "siapapun",
+     "semua orang",
+     "semua user",
+     "semua pengguna",
+     "semua bisa",
+     "execute",
+     "mengeksekusi"
+    ],
+    "probe": "Siapa saja yang bisa mengubah file itu?"
+   },
+   {
+    "label": "Solusinya perbaiki kepemilikan, beri hak minimal",
+    "keywords": [
+     "chown",
+     "kepemilikan",
+     "hak minimal",
+     "least privilege",
+     "seperlunya",
+     "secukupnya"
+    ],
+    "probe": "Aplikasi gagal membaca file. Apa yang Anda lakukan sebagai gantinya?"
+   }
+  ],
+  "answer": "Angka 6 berarti pemilik boleh membaca dan menulis, 4 berarti grup boleh membaca, dan 0 berarti yang lain tidak punya akses. Mode 777 membuat siapa pun bisa mengubah dan menjalankan file itu, termasuk proses yang sudah dibobol. Bila aplikasi gagal membaca, perbaiki pemilik atau grupnya dengan chown dan beri izin seperlunya."
+ },
+ {
+  "id": "disk-penuh",
+  "track": "devops",
+  "topic": "Linux",
+  "level": 2,
+  "prompt": "Alert berbunyi: disk server 100 persen penuh. Anda menghapus log besar, tetapi ruangnya tidak kembali. Kenapa?",
+  "points": [
+   {
+    "label": "File masih dibuka oleh proses",
+    "keywords": [
+     "masih dibuka",
+     "dibuka proses",
+     "dipegang",
+     "file descriptor",
+     "descriptor",
+     "masih digunakan",
+     "masih dipakai",
+     "masih membuka"
+    ],
+    "probe": "Proses yang menulis log itu masih berjalan. Apa hubungannya?"
+   },
+   {
+    "label": "Temukan dengan lsof lalu restart atau truncate",
+    "keywords": [
+     "lsof",
+     "restart",
+     "truncate",
+     "deleted",
+     "reload"
+    ],
+    "probe": "Bagaimana Anda menemukan dan membebaskannya?"
+   },
+   {
+    "label": "Cegah dengan rotasi log dan alert lebih awal",
+    "keywords": [
+     "logrotate",
+     "rotasi",
+     "rotate",
+     "retensi",
+     "80 persen",
+     "ambang"
+    ],
+    "probe": "Apa yang Anda pasang supaya tidak terulang?"
+   }
+  ],
+  "answer": "Menghapus file hanya melepas namanya. Selama ada proses yang masih membukanya, ruangnya belum bebas. Cari dengan lsof +L1, lalu restart atau reload proses itu, atau kosongkan isinya dengan truncate. Kalau df penuh tetapi du kecil, itulah tandanya; periksa juga inode. Untuk pencegahan, pasang logrotate dan alert di sekitar 80 persen."
+ },
+ {
+  "id": "proses-sinyal",
+  "track": "devops",
+  "topic": "Linux",
+  "level": 1,
+  "prompt": "Apa beda SIGTERM dan SIGKILL, dan kenapa urutannya penting saat menghentikan aplikasi?",
+  "points": [
+   {
+    "label": "SIGTERM meminta berhenti dan bisa ditangani",
+    "keywords": [
+     "meminta",
+     "bisa ditangani",
+     "ditangkap",
+     "sopan",
+     "baik-baik",
+     "graceful",
+     "membersihkan",
+     "beres-beres",
+     "kill 15",
+     "-15"
+    ],
+    "probe": "Saat menerima sinyal yang pertama, apa yang sempat dilakukan aplikasi?"
+   },
+   {
+    "label": "SIGKILL langsung mematikan, tidak bisa ditangani",
+    "keywords": [
+     "langsung",
+     "paksa",
+     "tidak bisa ditangkap",
+     "tidak bisa ditangani",
+     "kernel",
+     "kill -9",
+     "-9"
+    ],
+    "probe": "Lalu yang kedua?"
+   },
+   {
+    "label": "Paksa hanya setelah tenggat habis",
+    "keywords": [
+     "tenggat",
+     "grace period",
+     "30 detik",
+     "setelah beberapa",
+     "menunggu",
+     "tunggu",
+     "timeout",
+     "docker stop"
+    ],
+    "probe": "Bagaimana Docker atau Kubernetes memakai keduanya?"
+   }
+  ],
+  "answer": "SIGTERM adalah permintaan berhenti yang bisa ditangani: aplikasi menyelesaikan request, menutup koneksi, lalu keluar. SIGKILL dijalankan kernel dan tidak bisa ditangkap, jadi data bisa tertinggal setengah jadi. Docker dan Kubernetes mengirim SIGTERM dulu, menunggu tenggat, baru SIGKILL. Proses utama di container harus benar-benar menerima sinyalnya, jangan terhalang shell."
+ },
+ {
+  "id": "dns-masalah",
+  "track": "devops",
+  "topic": "Jaringan",
+  "level": 2,
+  "prompt": "Aplikasi tidak bisa menghubungi layanan lain, padahal layanannya hidup. Bagaimana Anda melacak masalah jaringannya?",
+  "points": [
+   {
+    "label": "Periksa DNS",
+    "keywords": [
+     "dns",
+     "dig",
+     "nslookup",
+     "resolve",
+     "nama"
+    ],
+    "probe": "Langkah paling awal: apakah alamatnya benar? Bagaimana memeriksanya?"
+   },
+   {
+    "label": "Periksa apakah port terjangkau",
+    "keywords": [
+     "port",
+     "telnet",
+     "nc",
+     "netcat",
+     "curl",
+     "ping",
+     "ss",
+     "listen"
+    ],
+    "probe": "Alamatnya sudah benar. Lalu apa yang Anda uji?"
+   },
+   {
+    "label": "Periksa firewall, security group, atau network policy",
+    "keywords": [
+     "firewall",
+     "security group",
+     "network policy",
+     "iptables",
+     "routing",
+     "route",
+     "subnet"
+    ],
+    "probe": "Koneksinya menggantung sampai timeout, bukan ditolak. Apa artinya?"
+   }
+  ],
+  "answer": "Saya periksa dari bawah ke atas. Nama diterjemahkan dengan benar? Pakai dig. Port terjangkau? Pakai nc atau curl dari mesin yang sama dengan aplikasinya. \"Connection refused\" berarti mesinnya terjangkau tetapi tidak ada yang mendengarkan; timeout biasanya berarti paketnya dibuang firewall, security group, atau network policy. Terakhir, periksa TLS dan log di kedua sisi."
+ },
+ {
+  "id": "load-balancer",
+  "track": "devops",
+  "topic": "Jaringan",
+  "level": 1,
+  "prompt": "Apa beda load balancer layer 4 dan layer 7?",
+  "points": [
+   {
+    "label": "Layer 4 meneruskan berdasarkan IP dan port",
+    "keywords": [
+     "tcp",
+     "ip dan port",
+     "transport",
+     "udp",
+     "port"
+    ],
+    "probe": "Informasi apa yang dilihat load balancer layer 4?"
+   },
+   {
+    "label": "Layer 7 memahami HTTP: path, host, header",
+    "keywords": [
+     "http",
+     "path",
+     "header",
+     "host",
+     "cookie",
+     "url",
+     "aplikasi"
+    ],
+    "probe": "Saya ingin /api ke satu layanan dan /gambar ke layanan lain. Mana yang bisa?"
+   },
+   {
+    "label": "Keduanya perlu health check",
+    "keywords": [
+     "health check",
+     "healthcheck",
+     "kesehatan",
+     "sehat",
+     "tidak sehat"
+    ],
+    "probe": "Salah satu server di belakangnya mati. Bagaimana load balancer tahu?"
+   }
+  ],
+  "answer": "Layer 4 bekerja di tingkat TCP atau UDP: ia meneruskan koneksi menurut IP dan port, cepat, tanpa membaca isinya. Layer 7 memahami HTTP, jadi bisa merutekan menurut host, path, atau header, menangani TLS, dan mengulang request. Keduanya memakai health check agar trafik tidak dikirim ke server yang rusak."
+ },
+ {
+  "id": "tls",
+  "track": "devops",
+  "topic": "Jaringan",
+  "level": 1,
+  "prompt": "Apa saja yang dijamin HTTPS, dan apa yang terjadi kalau sertifikatnya kedaluwarsa?",
+  "points": [
+   {
+    "label": "Kerahasiaan dan keutuhan data",
+    "keywords": [
+     "enkripsi",
+     "dienkripsi",
+     "terenkripsi",
+     "disadap",
+     "rahasia",
+     "diubah",
+     "integritas"
+    ],
+    "probe": "Orang di jaringan Wi-Fi yang sama mengintip trafiknya. Apa yang ia lihat?"
+   },
+   {
+    "label": "Identitas server lewat sertifikat",
+    "keywords": [
+     "identitas",
+     "ca",
+     "certificate authority",
+     "sertifikat ditandatangani",
+     "asli",
+     "keaslian"
+    ],
+    "probe": "Bagaimana browser tahu servernya bukan penipu?"
+   },
+   {
+    "label": "Perpanjang otomatis dan pasang alert",
+    "keywords": [
+     "otomatis",
+     "certbot",
+     "let's encrypt",
+     "lets encrypt",
+     "acme",
+     "cert-manager",
+     "alert",
+     "diperpanjang",
+     "renew"
+    ],
+    "probe": "Bagaimana Anda memastikan itu tidak pernah terjadi?"
+   }
+  ],
+  "answer": "HTTPS menjaga isi komunikasi tetap rahasia dan tidak berubah, serta membuktikan identitas server lewat sertifikat yang ditandatangani CA tepercaya. Saat sertifikat habis, browser menolak dengan peringatan dan klien API gagal tersambung, jadi layanannya praktis mati. Karena itu perpanjangan dibuat otomatis, misalnya ACME, dan masa berlakunya dipantau."
+ },
+ {
+  "id": "git-strategi",
+  "track": "devops",
+  "topic": "Git",
+  "level": 2,
+  "prompt": "Strategi branching apa yang Anda sarankan untuk tim yang ingin rilis setiap hari?",
+  "points": [
+   {
+    "label": "Trunk-based atau branch berumur pendek",
+    "keywords": [
+     "trunk",
+     "branch pendek",
+     "umur pendek",
+     "berumur pendek",
+     "github flow",
+     "short-lived",
+     "sering digabung",
+     "sering merge"
+    ],
+    "probe": "Berapa lama sebaiknya sebuah branch hidup?"
+   },
+   {
+    "label": "CI wajib lulus sebelum digabung",
+    "keywords": [
+     "ci",
+     "test otomatis",
+     "pipeline",
+     "pull request",
+     "review",
+     "protected",
+     "wajib lulus"
+    ],
+    "probe": "Apa yang menjaga branch utama selalu bisa dirilis?"
+   },
+   {
+    "label": "Fitur belum selesai disembunyikan dengan flag",
+    "keywords": [
+     "feature flag",
+     "flag",
+     "toggle",
+     "disembunyikan"
+    ],
+    "probe": "Fiturnya butuh tiga minggu. Bagaimana kodenya bisa digabung tiap hari?"
+   }
+  ],
+  "answer": "Trunk-based development atau GitHub Flow: branch berumur satu atau dua hari, digabung lewat pull request kecil, dan branch utama dilindungi dengan CI serta review. Pekerjaan panjang dipecah dan disembunyikan di balik feature flag. Git Flow dengan branch develop dan release lebih cocok untuk perangkat lunak yang dirilis per versi."
+ },
+ {
+  "id": "git-rahasia",
+  "track": "devops",
+  "topic": "Git",
+  "level": 2,
+  "prompt": "Seorang rekan tidak sengaja meng-commit kunci API ke repositori. Apa yang Anda lakukan?",
+  "points": [
+   {
+    "label": "Cabut dan ganti kuncinya lebih dulu",
+    "keywords": [
+     "rotate",
+     "rotasi",
+     "cabut",
+     "revoke",
+     "mencabut",
+     "ganti kunci",
+     "mengganti kunci",
+     "kunci baru"
+    ],
+    "probe": "Apa tindakan pertama, sebelum menyentuh Git sama sekali?"
+   },
+   {
+    "label": "Commit baru tidak menghapus riwayat",
+    "keywords": [
+     "riwayat",
+     "history",
+     "filter-repo",
+     "bfg",
+     "filter-branch",
+     "masih ada di"
+    ],
+    "probe": "Ia langsung menghapus baris itu dan commit lagi. Cukupkah?"
+   },
+   {
+    "label": "Cegah dengan pemindai dan secret manager",
+    "keywords": [
+     "pre-commit",
+     "gitleaks",
+     "pemindai",
+     "scan",
+     "secret manager",
+     "vault",
+     "push protection",
+     "hook"
+    ],
+    "probe": "Bagaimana supaya tidak terulang?"
+   }
+  ],
+  "answer": "Anggap kuncinya sudah bocor: cabut dan ganti dulu, lalu periksa log pemakaiannya. Menghapusnya di commit baru tidak cukup karena masih ada di riwayat; riwayat bisa dibersihkan dengan git filter-repo, tetapi salinan orang lain tetap ada. Untuk pencegahan, pasang gitleaks di pre-commit dan CI, dan simpan rahasia di secret manager."
+ },
+ {
+  "id": "image-kecil",
+  "track": "devops",
+  "topic": "Container",
+  "level": 1,
+  "prompt": "Image Docker Anda berukuran 1,5 GB. Bagaimana Anda memperkecilnya?",
+  "points": [
+   {
+    "label": "Multi-stage build",
+    "keywords": [
+     "multi-stage",
+     "multistage",
+     "multi stage",
+     "tahap",
+     "dua stage",
+     "stage"
+    ],
+    "probe": "Kompiler dan alat build, apakah perlu ikut ke produksi?"
+   },
+   {
+    "label": "Base image yang ramping",
+    "keywords": [
+     "alpine",
+     "slim",
+     "distroless",
+     "base image",
+     "ramping",
+     "jre"
+    ],
+    "probe": "Apa yang Anda periksa di baris FROM?"
+   },
+   {
+    "label": "Urutan layer dan .dockerignore",
+    "keywords": [
+     "dockerignore",
+     "layer",
+     "urutan",
+     "cache",
+     "menggabungkan run"
+    ],
+    "probe": "File apa yang tidak seharusnya ikut masuk, dan bagaimana build-nya dibuat cepat?"
+   }
+  ],
+  "answer": "Pakai multi-stage build, sehingga alat build tertinggal di tahap pertama dan hanya hasilnya yang disalin. Pilih base image ramping seperti slim atau distroless. Tambahkan .dockerignore untuk node_modules, .git, dan rahasia, lalu bersihkan cache paket di layer yang sama. Salin file dependensi sebelum kode agar cache terpakai. Image kecil juga memperkecil celah keamanan."
+ },
+ {
+  "id": "container-vm",
+  "track": "devops",
+  "topic": "Container",
+  "level": 1,
+  "prompt": "Apa beda container dan virtual machine?",
+  "points": [
+   {
+    "label": "Container berbagi kernel dengan host",
+    "keywords": [
+     "kernel",
+     "host"
+    ],
+    "probe": "Apa yang dipakai bersama oleh container tetapi tidak oleh VM?"
+   },
+   {
+    "label": "VM punya sistem operasi sendiri lewat hypervisor",
+    "keywords": [
+     "hypervisor",
+     "sistem operasi sendiri",
+     "os sendiri",
+     "guest",
+     "virtualisasi"
+    ],
+    "probe": "Bagaimana dengan VM, apa yang ia bawa?"
+   },
+   {
+    "label": "Container lebih ringan, isolasi VM lebih kuat",
+    "keywords": [
+     "ringan",
+     "cepat",
+     "isolasi",
+     "lebih kecil",
+     "lebih aman",
+     "detik"
+    ],
+    "probe": "Kapan Anda tetap memilih VM?"
+   }
+  ],
+  "answer": "Container adalah proses yang diisolasi dengan namespace dan cgroup, tetapi berbagi kernel host, jadi ringan dan menyala dalam hitungan detik. VM menjalankan sistem operasi lengkap di atas hypervisor, lebih berat, tetapi isolasinya lebih kuat. VM dipilih bila butuh kernel berbeda atau menjalankan kode yang tidak dipercaya. Di cloud, keduanya biasa dipakai bersama."
+ },
+ {
+  "id": "container-restart",
+  "track": "devops",
+  "topic": "Container",
+  "level": 2,
+  "prompt": "Container aplikasi Anda terus-menerus restart. Bagaimana Anda mencari penyebabnya?",
+  "points": [
+   {
+    "label": "Baca log dari container sebelumnya",
+    "keywords": [
+     "log",
+     "logs",
+     "previous",
+     "docker logs"
+    ],
+    "probe": "Apa perintah pertama Anda?"
+   },
+   {
+    "label": "Lihat exit code, misalnya 137 untuk OOM",
+    "keywords": [
+     "exit code",
+     "137",
+     "oom",
+     "oomkilled",
+     "kode keluar",
+     "describe",
+     "inspect"
+    ],
+    "probe": "Lognya kosong. Petunjuk apa lagi yang tersedia?"
+   },
+   {
+    "label": "Periksa konfigurasi, dependensi, dan probe",
+    "keywords": [
+     "konfigurasi",
+     "config",
+     "environment",
+     "env",
+     "variabel",
+     "probe",
+     "liveness",
+     "dependensi",
+     "database belum"
+    ],
+    "probe": "Aplikasinya jalan di laptop Anda. Apa yang mungkin berbeda?"
+   }
+  ],
+  "answer": "Baca log container yang mati, dengan docker logs atau kubectl logs --previous. Lalu lihat statusnya: exit code 137 berarti dibunuh, biasanya karena melewati batas memori, sedangkan 1 berarti aplikasinya sendiri yang gagal. Penyebab umum lainnya variabel lingkungan hilang, database belum siap, atau liveness probe terlalu ketat."
+ },
+ {
+  "id": "container-root",
+  "track": "devops",
+  "topic": "Container",
+  "level": 2,
+  "prompt": "Kenapa container sebaiknya tidak berjalan sebagai root, dan apa lagi yang Anda lakukan untuk mengamankannya?",
+  "points": [
+   {
+    "label": "Root mempermudah penyerang keluar ke host",
+    "keywords": [
+     "keluar",
+     "escape",
+     "host",
+     "hak lebih",
+     "kernel"
+    ],
+    "probe": "Aplikasinya dibobol. Apa bedanya kalau ia berjalan sebagai root?"
+   },
+   {
+    "label": "Pakai user biasa dan filesystem hanya baca",
+    "keywords": [
+     "user biasa",
+     "non-root",
+     "nonroot",
+     "user 1000",
+     "read-only",
+     "read only",
+     "capabilities",
+     "capability",
+     "perintah user"
+    ],
+    "probe": "Apa yang Anda tulis di Dockerfile atau manifestnya?"
+   },
+   {
+    "label": "Pindai image dan perbarui",
+    "keywords": [
+     "scan",
+     "pindai",
+     "trivy",
+     "grype",
+     "cve",
+     "kerentanan",
+     "perbarui",
+     "signed"
+    ],
+    "probe": "Bagaimana dengan celah di pustaka di dalam image-nya?"
+   }
+  ],
+  "answer": "Container berbagi kernel dengan host, jadi proses root yang lolos dari isolasi punya kuasa besar. Tetapkan USER biasa, larang privilege escalation, buang capability, dan pakai filesystem hanya baca. Pindai image dengan Trivy di pipeline, bangun ulang secara rutin, dan pakai base image sekecil mungkin. Rahasia tidak boleh ada di dalam image."
+ },
+ {
+  "id": "compose-k8s",
+  "track": "devops",
+  "topic": "Container",
+  "level": 2,
+  "prompt": "Kapan Docker Compose sudah cukup, dan kapan Anda butuh Kubernetes?",
+  "points": [
+   {
+    "label": "Compose cukup untuk satu mesin",
+    "keywords": [
+     "satu mesin",
+     "satu server",
+     "single host",
+     "lokal",
+     "sederhana",
+     "pengembangan",
+     "development"
+    ],
+    "probe": "Untuk skala seperti apa Compose masih nyaman?"
+   },
+   {
+    "label": "Kubernetes untuk banyak mesin, pulih sendiri, dan penskalaan",
+    "keywords": [
+     "banyak mesin",
+     "banyak node",
+     "banyak server",
+     "self-healing",
+     "pulih sendiri",
+     "autoscal",
+     "skala",
+     "high availability",
+     "ketersediaan"
+    ],
+    "probe": "Apa yang Anda dapat dari Kubernetes yang tidak ada di Compose?"
+   },
+   {
+    "label": "Timbang biaya belajar dan operasionalnya",
+    "keywords": [
+     "biaya",
+     "kompleks",
+     "rumit",
+     "belajar",
+     "tim",
+     "operasional",
+     "overkill",
+     "managed"
+    ],
+    "probe": "Manajer Anda bilang, \"semua orang pakai Kubernetes\". Apa jawaban Anda?"
+   }
+  ],
+  "answer": "Compose cukup untuk pengembangan dan layanan kecil di satu server yang boleh berhenti sebentar. Kubernetes layak bila aplikasinya tersebar di banyak mesin, harus tetap hidup saat satu mesin mati, atau dirilis oleh banyak tim. Harganya kerumitan yang nyata, jadi pertimbangkan layanan terkelola, atau platform yang lebih sederhana, lebih dulu."
+ },
+ {
+  "id": "pipeline-tahap",
+  "track": "devops",
+  "topic": "CI/CD",
+  "level": 1,
+  "prompt": "Gambarkan pipeline CI/CD yang Anda anggap sehat, dari commit sampai produksi.",
+  "points": [
+   {
+    "label": "Test dan pemeriksaan cepat di awal",
+    "keywords": [
+     "test",
+     "lint",
+     "unit",
+     "cepat gagal",
+     "fail fast",
+     "build"
+    ],
+    "probe": "Apa yang berjalan paling dulu, dan kenapa itu?"
+   },
+   {
+    "label": "Satu artefak yang sama untuk semua lingkungan",
+    "keywords": [
+     "artefak",
+     "artifact",
+     "image yang sama",
+     "sekali build",
+     "build sekali",
+     "registry",
+     "build once"
+    ],
+    "probe": "Apakah Anda membangun ulang untuk staging dan produksi?"
+   },
+   {
+    "label": "Deploy otomatis dengan pemeriksaan dan cara mundur",
+    "keywords": [
+     "rollback",
+     "smoke test",
+     "staging",
+     "canary",
+     "persetujuan",
+     "approval",
+     "health check",
+     "deploy otomatis"
+    ],
+    "probe": "Setelah deploy, bagaimana pipeline tahu hasilnya baik?"
+   }
+  ],
+  "answer": "Setiap push menjalankan lint, unit test, dan build, diurutkan dari yang paling cepat gagal. Hasilnya satu artefak, misalnya image dengan tag commit, yang dipindai lalu disimpan di registry. Artefak yang sama naik dari staging ke produksi, hanya konfigurasinya yang berbeda. Setelah deploy ada smoke test dan pemantauan, dan rollback cukup memakai artefak sebelumnya."
+ },
+ {
+  "id": "ci-beda-cd",
+  "track": "devops",
+  "topic": "CI/CD",
+  "level": 1,
+  "prompt": "Apa beda continuous integration, continuous delivery, dan continuous deployment?",
+  "points": [
+   {
+    "label": "CI: menggabungkan kode sering dengan test otomatis",
+    "keywords": [
+     "menggabungkan",
+     "gabung",
+     "merge",
+     "test otomatis",
+     "diuji",
+     "integrasi kode"
+    ],
+    "probe": "Apa inti dari yang pertama?"
+   },
+   {
+    "label": "Delivery: selalu siap rilis, keputusan oleh orang",
+    "keywords": [
+     "siap rilis",
+     "manual",
+     "persetujuan",
+     "approval",
+     "keputusan",
+     "siap dirilis"
+    ],
+    "probe": "Pada yang kedua, siapa yang menekan tombol ke produksi?"
+   },
+   {
+    "label": "Deployment: setiap perubahan yang lulus langsung ke produksi",
+    "keywords": [
+     "langsung ke produksi",
+     "otomatis ke produksi",
+     "tanpa persetujuan",
+     "tanpa campur tangan",
+     "tanpa manual",
+     "langsung masuk produksi"
+    ],
+    "probe": "Dan yang ketiga?"
+   }
+  ],
+  "answer": "CI berarti semua orang menggabungkan kode sesering mungkin dan tiap gabungan diuji otomatis. Continuous delivery berarti hasilnya selalu siap dirilis, tetapi orang yang memutuskan kapan. Continuous deployment menghapus langkah itu: setiap perubahan yang lulus semua pemeriksaan langsung masuk produksi. Yang terakhir butuh test dan pemantauan yang benar-benar dipercaya."
+ },
+ {
+  "id": "pipeline-lambat",
+  "track": "devops",
+  "topic": "CI/CD",
+  "level": 2,
+  "prompt": "Pipeline tim Anda butuh 45 menit, dan developer mulai melewatinya. Apa yang Anda lakukan?",
+  "points": [
+   {
+    "label": "Ukur tahap mana yang paling lama",
+    "keywords": [
+     "ukur",
+     "tahap mana",
+     "paling lama",
+     "durasi",
+     "bottleneck",
+     "profil",
+     "analisis"
+    ],
+    "probe": "Sebelum mengubah apa pun, apa yang Anda cari tahu?"
+   },
+   {
+    "label": "Jalankan paralel dan pakai cache",
+    "keywords": [
+     "paralel",
+     "parallel",
+     "cache",
+     "bersamaan",
+     "shard",
+     "dibagi"
+    ],
+    "probe": "Langkah apa yang biasanya paling besar hasilnya?"
+   },
+   {
+    "label": "Pindahkan test berat, hapus yang tidak berguna",
+    "keywords": [
+     "test berat",
+     "malam",
+     "nightly",
+     "hanya yang berubah",
+     "affected",
+     "hapus",
+     "setelah merge",
+     "pisahkan",
+     "e2e"
+    ],
+    "probe": "Apakah semua test harus berjalan di setiap commit?"
+   }
+  ],
+  "answer": "Ukur dulu durasi tiap tahap. Lalu simpan cache dependensi dan layer Docker, jalankan test secara paralel, dan hanya uji bagian yang berubah. Test end-to-end yang berat dipindah ke setelah penggabungan atau jadwal malam. Targetnya umpan balik pertama di bawah sepuluh menit, dan pemeriksaan wajib tidak bisa dilewati."
+ },
+ {
+  "id": "strategi-deploy",
+  "track": "devops",
+  "topic": "CI/CD",
+  "level": 2,
+  "prompt": "Jelaskan rolling update, blue-green, dan canary. Kapan Anda memilih masing-masing?",
+  "points": [
+   {
+    "label": "Rolling mengganti instance sedikit demi sedikit",
+    "keywords": [
+     "sedikit demi sedikit",
+     "satu per satu",
+     "bertahap mengganti",
+     "satu demi satu",
+     "secara bergantian",
+     "bergantian",
+     "pelan",
+     "satu satu",
+     "satu-satu"
+    ],
+    "probe": "Pada rolling update, apa yang terjadi pada instance yang lama?"
+   },
+   {
+    "label": "Blue-green punya dua lingkungan dan pindah sekaligus",
+    "keywords": [
+     "dua lingkungan",
+     "dua environment",
+     "pindah sekaligus",
+     "dialihkan",
+     "switch",
+     "biaya dua kali",
+     "sekaligus"
+    ],
+    "probe": "Apa kelebihan dan harga dari blue-green?"
+   },
+   {
+    "label": "Canary mencoba ke sebagian kecil pengguna dulu",
+    "keywords": [
+     "sebagian kecil",
+     "persen",
+     "sebagian pengguna",
+     "sebagian user",
+     "sebagian trafik",
+     "metrik"
+    ],
+    "probe": "Perubahan ini berisiko, dan Anda ingin tahu dampaknya pada pengguna nyata. Yang mana?"
+   }
+  ],
+  "answer": "Rolling update mengganti instance bergantian; sederhana dan hemat, tetapi dua versi berjalan bersama dan mundurnya perlahan. Blue-green menyiapkan lingkungan kedua lalu memindahkan trafik sekaligus; mundurnya seketika, tetapi sumber dayanya dua kali lipat. Canary mengirim sebagian kecil trafik ke versi baru sambil membandingkan metrik; paling aman untuk perubahan berisiko, tetapi butuh pemantauan yang baik."
+ },
+ {
+  "id": "rollback-db",
+  "track": "devops",
+  "topic": "CI/CD",
+  "level": 3,
+  "prompt": "Rilis baru bermasalah, tetapi rilis itu sudah mengubah skema database. Bagaimana Anda melakukan rollback?",
+  "points": [
+   {
+    "label": "Skema harus kompatibel dengan dua versi aplikasi",
+    "keywords": [
+     "kompatibel",
+     "backward",
+     "dua versi",
+     "versi lama tetap",
+     "expand",
+     "masih bisa dipakai"
+    ],
+    "probe": "Apa yang seharusnya sudah disiapkan sebelum rilis itu?"
+   },
+   {
+    "label": "Kembalikan aplikasinya saja, biarkan skemanya",
+    "keywords": [
+     "aplikasinya saja",
+     "biarkan skema",
+     "tanpa mengubah database",
+     "hanya aplikasi",
+     "kode saja",
+     "tidak perlu rollback database",
+     "skema dibiarkan"
+    ],
+    "probe": "Apa yang Anda mundurkan dan apa yang dibiarkan?"
+   },
+   {
+    "label": "Perubahan yang merusak dipisah ke rilis lain",
+    "keywords": [
+     "dipisah",
+     "rilis lain",
+     "rilis terpisah",
+     "drop",
+     "contract",
+     "fix forward",
+     "roll forward",
+     "memperbaiki maju",
+     "rilis berikutnya"
+    ],
+    "probe": "Kolom lamanya sudah terhapus. Masih bisakah mundur?"
+   }
+  ],
+  "answer": "Kuncinya disiapkan sebelum rilis: perubahan skema harus tetap bisa dipakai versi lama, yaitu pola expand and contract. Saat bermasalah, cukup kembalikan aplikasinya dan biarkan skemanya. Penghapusan kolom dilakukan di rilis terpisah setelah yakin. Bila perubahan merusak sudah terlanjur, biasanya lebih aman memperbaiki maju daripada memulihkan backup dan kehilangan data baru."
+ },
+ {
+  "id": "oidc-pipeline",
+  "track": "devops",
+  "topic": "CI/CD",
+  "level": 3,
+  "prompt": "Pipeline Anda perlu akses ke AWS. Kenapa menyimpan access key di secret repositori kurang baik, dan apa gantinya?",
+  "points": [
+   {
+    "label": "Kunci berumur panjang berisiko bocor",
+    "keywords": [
+     "berumur panjang",
+     "tidak kedaluwarsa",
+     "bocor",
+     "permanen",
+     "statis",
+     "long-lived",
+     "lama berlaku",
+     "berlaku terus",
+     "jarang diganti"
+    ],
+    "probe": "Apa yang terjadi kalau kunci itu dicuri hari ini dan ketahuan tiga bulan lagi?"
+   },
+   {
+    "label": "Pakai OIDC untuk kredensial sementara",
+    "keywords": [
+     "oidc",
+     "openid",
+     "sementara",
+     "assume role",
+     "temporary",
+     "federasi",
+     "federation"
+    ],
+    "probe": "Bisakah pipeline membuktikan identitasnya tanpa menyimpan kunci?"
+   },
+   {
+    "label": "Batasi ke repositori dan branch tertentu dengan hak minimal",
+    "keywords": [
+     "branch",
+     "repositori tertentu",
+     "repo tertentu",
+     "hak minimal",
+     "least privilege",
+     "kondisi",
+     "trust policy"
+    ],
+    "probe": "Siapa saja yang boleh memakai akses itu, dan untuk apa?"
+   }
+  ],
+  "answer": "Access key berlaku terus sampai dicabut, mudah tersalin, dan jarang diganti. Dengan OIDC, GitHub Actions menunjukkan token identitas berumur pendek, lalu AWS memberi kredensial sementara lewat IAM role. Trust policy-nya dibatasi ke repositori dan branch tertentu, dan hak role dibuat seminimal mungkin, sebaiknya terpisah untuk plan dan apply."
+ },
+ {
+  "id": "k8s-objek",
+  "track": "devops",
+  "topic": "Kubernetes",
+  "level": 1,
+  "prompt": "Jelaskan hubungan Pod, Deployment, dan Service.",
+  "points": [
+   {
+    "label": "Pod adalah unit terkecil berisi container",
+    "keywords": [
+     "unit terkecil",
+     "container",
+     "kontainer",
+     "berisi"
+    ],
+    "probe": "Apa yang sebenarnya dijalankan Kubernetes?"
+   },
+   {
+    "label": "Deployment menjaga jumlah dan versi Pod",
+    "keywords": [
+     "jumlah",
+     "replica",
+     "replika",
+     "rolling",
+     "versi",
+     "replicaset",
+     "menjaga"
+    ],
+    "probe": "Pod saya mati tengah malam. Siapa yang membuat gantinya?"
+   },
+   {
+    "label": "Service memberi alamat tetap",
+    "keywords": [
+     "alamat tetap",
+     "ip tetap",
+     "label",
+     "selector",
+     "load balance",
+     "dns",
+     "stabil"
+    ],
+    "probe": "IP Pod selalu berubah. Bagaimana layanan lain menemukannya?"
+   }
+  ],
+  "answer": "Pod adalah unit terkecil, berisi satu atau beberapa container yang berbagi jaringan, dan sifatnya sementara. Deployment menyatakan berapa replika dan versi yang diinginkan, lalu menggantikan Pod yang mati dan mengatur pembaruan bergantian. Service memberi nama dan alamat tetap, lalu meneruskan trafik ke Pod yang cocok dengan labelnya dan siap menerima."
+ },
+ {
+  "id": "k8s-probe",
+  "track": "devops",
+  "topic": "Kubernetes",
+  "level": 2,
+  "prompt": "Apa beda liveness dan readiness probe? Apa akibatnya kalau tertukar?",
+  "points": [
+   {
+    "label": "Liveness gagal berarti container di-restart",
+    "keywords": [
+     "restart",
+     "dihidupkan ulang",
+     "dimatikan",
+     "dibunuh",
+     "mulai ulang"
+    ],
+    "probe": "Apa yang dilakukan Kubernetes saat liveness gagal?"
+   },
+   {
+    "label": "Readiness gagal berarti tidak dikirimi trafik",
+    "keywords": [
+     "trafik",
+     "traffic",
+     "endpoint",
+     "tidak menerima request",
+     "dikeluarkan",
+     "service"
+    ],
+    "probe": "Lalu saat readiness gagal?"
+   },
+   {
+    "label": "Jangan memeriksa database di liveness",
+    "keywords": [
+     "dependensi",
+     "restart massal",
+     "semua pod",
+     "ketergantungan",
+     "cascading",
+     "beruntun",
+     "memperparah",
+     "ikut mati",
+     "restart bersamaan"
+    ],
+    "probe": "Liveness Anda ikut memeriksa database, lalu databasenya lambat. Apa yang terjadi?"
+   }
+  ],
+  "answer": "Liveness menjawab \"apakah prosesnya macet\"; bila gagal, container di-restart. Readiness menjawab \"apakah siap menerima trafik\"; bila gagal, Pod dikeluarkan dari Service tanpa di-restart. Jika liveness memeriksa database, gangguan kecil di database membuat semua Pod restart bersamaan dan memperparah keadaan. Untuk aplikasi yang lama menyala, tambahkan startup probe."
+ },
+ {
+  "id": "k8s-pending",
+  "track": "devops",
+  "topic": "Kubernetes",
+  "level": 2,
+  "prompt": "Sebuah Pod terjebak di status Pending, dan yang lain CrashLoopBackOff. Apa arti keduanya dan bagaimana Anda menanganinya?",
+  "points": [
+   {
+    "label": "Pending: belum mendapat node, periksa event",
+    "keywords": [
+     "describe",
+     "event",
+     "node",
+     "sumber daya",
+     "resource",
+     "scheduler",
+     "dijadwalkan",
+     "taint",
+     "kapasitas"
+    ],
+    "probe": "Mulai dari yang Pending. Apa yang belum terjadi pada Pod itu?"
+   },
+   {
+    "label": "CrashLoopBackOff: aplikasinya mulai lalu mati berulang",
+    "keywords": [
+     "mati berulang",
+     "berulang kali",
+     "mati terus",
+     "gagal terus",
+     "mulai lalu mati",
+     "keluar"
+    ],
+    "probe": "Lalu yang satunya, apa yang sedang dialami container-nya?"
+   },
+   {
+    "label": "Baca log sebelumnya dan exit code",
+    "keywords": [
+     "log",
+     "previous",
+     "exit code",
+     "oom",
+     "konfigurasi",
+     "config"
+    ],
+    "probe": "Apa yang Anda baca untuk menemukan penyebabnya?"
+   }
+  ],
+  "answer": "Pending berarti belum ada node yang cocok: kubectl describe pod menunjukkan alasannya, misalnya CPU tidak cukup, taint, atau volume belum tersedia. CrashLoopBackOff berarti container menyala lalu mati berulang, dan Kubernetes menunggu makin lama sebelum mencoba lagi. Baca kubectl logs --previous dan exit code-nya, lalu periksa konfigurasi, secret, dan batas memori."
+ },
+ {
+  "id": "k8s-resource",
+  "track": "devops",
+  "topic": "Kubernetes",
+  "level": 2,
+  "prompt": "Apa beda requests dan limits di Kubernetes, dan bagaimana Anda menentukan angkanya?",
+  "points": [
+   {
+    "label": "Requests dipakai untuk penjadwalan",
+    "keywords": [
+     "penjadwalan",
+     "scheduler",
+     "menjadwalkan",
+     "dijamin",
+     "jaminan",
+     "menempatkan",
+     "dipesan"
+    ],
+    "probe": "Saat memilih node, angka mana yang dipakai Kubernetes?"
+   },
+   {
+    "label": "Lewat batas memori dibunuh, lewat batas CPU diperlambat",
+    "keywords": [
+     "oom",
+     "dibunuh",
+     "throttl",
+     "diperlambat",
+     "dibatasi",
+     "oomkilled",
+     "mati"
+    ],
+    "probe": "Apa yang terjadi bila batas memori terlewati? Bagaimana dengan CPU?"
+   },
+   {
+    "label": "Ambil dari pemakaian nyata",
+    "keywords": [
+     "metrik",
+     "pemakaian nyata",
+     "prometheus",
+     "pengukuran",
+     "ukur",
+     "load test",
+     "vpa",
+     "monitoring",
+     "observasi"
+    ],
+    "probe": "Dari mana Anda mendapat angkanya?"
+   }
+  ],
+  "answer": "Requests adalah jatah yang dijamin dan dipakai scheduler untuk memilih node. Limits adalah batas atasnya: melewati limit memori membuat container dibunuh (OOMKilled), sedangkan melewati limit CPU membuatnya diperlambat. Angkanya diambil dari pemakaian nyata di metrik dan uji beban, lalu ditinjau berkala. Banyak tim sengaja tidak memasang limit CPU agar tidak diperlambat tanpa perlu."
+ },
+ {
+  "id": "k8s-node-mati",
+  "track": "devops",
+  "topic": "Kubernetes",
+  "level": 3,
+  "prompt": "Satu node Kubernetes mati mendadak. Apa yang terjadi pada aplikasinya, dan bagaimana rancangan Anda supaya pengguna tidak merasakannya?",
+  "points": [
+   {
+    "label": "Pod dibuat ulang di node lain, tetapi ada jeda",
+    "keywords": [
+     "node lain",
+     "dibuat ulang",
+     "dijadwalkan ulang",
+     "dipindah",
+     "jeda",
+     "beberapa menit",
+     "5 menit",
+     "lima menit"
+    ],
+    "probe": "Apakah penggantinya muncul seketika?"
+   },
+   {
+    "label": "Lebih dari satu replika yang tersebar",
+    "keywords": [
+     "replica",
+     "anti-affinity",
+     "anti affinity",
+     "topology",
+     "tersebar",
+     "disebar",
+     "zona",
+     "zone"
+    ],
+    "probe": "Ketiga replika ternyata ada di node yang sama. Apa yang Anda ubah?"
+   },
+   {
+    "label": "Simpan state di luar Pod",
+    "keywords": [
+     "state",
+     "stateless",
+     "volume",
+     "persistent",
+     "database di luar",
+     "di luar pod",
+     "penyimpanan"
+    ],
+    "probe": "Bagaimana dengan data yang ditulis aplikasi ke disk lokal?"
+   }
+  ],
+  "answer": "Node ditandai tidak siap, lalu setelah beberapa menit Pod-nya dibuat ulang di node lain. Selama jeda itu, replika lain yang melayani, jadi jalankan minimal dua atau tiga replika yang disebar antar-node dan zona dengan topology spread constraints. Aplikasinya stateless, data disimpan di database atau volume yang bisa dipasang ulang. Uji dengan sengaja mematikan node."
+ },
+ {
+  "id": "k8s-config",
+  "track": "devops",
+  "topic": "Kubernetes",
+  "level": 1,
+  "prompt": "Bagaimana Anda mengelola konfigurasi dan rahasia aplikasi di Kubernetes?",
+  "points": [
+   {
+    "label": "ConfigMap untuk konfigurasi, Secret untuk data sensitif",
+    "keywords": [
+     "configmap",
+     "config map",
+     "secret"
+    ],
+    "probe": "Objek apa saja yang disediakan Kubernetes?"
+   },
+   {
+    "label": "Secret hanya base64, bukan enkripsi",
+    "keywords": [
+     "base64",
+     "bukan enkripsi",
+     "tidak dienkripsi",
+     "tidak terenkripsi",
+     "encryption at rest",
+     "encoded"
+    ],
+    "probe": "Apakah isi Secret aman kalau saya commit ke Git?"
+   },
+   {
+    "label": "Pakai pengelola rahasia di luar atau enkripsi",
+    "keywords": [
+     "vault",
+     "sealed",
+     "external secret",
+     "sops",
+     "secret manager",
+     "secrets manager",
+     "kms"
+    ],
+    "probe": "Anda memakai GitOps, jadi semuanya ada di Git. Lalu rahasianya di mana?"
+   }
+  ],
+  "answer": "Konfigurasi biasa di ConfigMap, data sensitif di Secret, dan keduanya dimasukkan sebagai variabel atau file. Secret hanya di-encode base64, jadi jangan di-commit mentah. Simpan di Vault atau secret manager cloud lalu sinkronkan dengan External Secrets, atau enkripsi dengan SOPS atau Sealed Secrets. Nyalakan enkripsi etcd dan batasi akses dengan RBAC."
+ },
+ {
+  "id": "k8s-autoscale",
+  "track": "devops",
+  "topic": "Kubernetes",
+  "level": 3,
+  "prompt": "HPA Anda sudah menambah Pod, tetapi aplikasinya tetap lambat. Apa yang mungkin terjadi?",
+  "points": [
+   {
+    "label": "Hambatannya bukan di Pod, misalnya database",
+    "keywords": [
+     "database",
+     "koneksi",
+     "dependensi",
+     "bottleneck",
+     "pihak ketiga",
+     "hambatan",
+     "bukan di aplikasi"
+    ],
+    "probe": "Apakah menambah Pod selalu menyelesaikan masalah?"
+   },
+   {
+    "label": "Metriknya salah, misalnya CPU padahal menunggu I/O",
+    "keywords": [
+     "metrik",
+     "cpu",
+     "i/o",
+     "antrean",
+     "antrian",
+     "queue",
+     "custom metric",
+     "latensi",
+     "request per"
+    ],
+    "probe": "HPA memakai angka apa, dan apakah itu mewakili bebannya?"
+   },
+   {
+    "label": "Pod baru lambat siap atau tidak ada node",
+    "keywords": [
+     "lambat siap",
+     "startup",
+     "node",
+     "cluster autoscaler",
+     "pending",
+     "readiness",
+     "warm up",
+     "image besar",
+     "karpenter"
+    ],
+    "probe": "Pod barunya sudah dibuat, tetapi kapan ia benar-benar melayani?"
+   }
+  ],
+  "answer": "Pertama, hambatannya bisa di tempat lain: database atau connection pool, dan Pod tambahan justru memperparah. Kedua, metriknya tidak mewakili beban: aplikasi yang menunggu I/O tidak menaikkan CPU, jadi lebih tepat memakai panjang antrean atau latensi. Ketiga, Pod baru belum siap karena image besar, startup lambat, atau node habis sehingga menunggu cluster autoscaler."
+ },
+ {
+  "id": "iac-manfaat",
+  "track": "devops",
+  "topic": "IaC",
+  "level": 1,
+  "prompt": "Kenapa kita menulis infrastruktur sebagai kode, bukan mengeklik di konsol cloud?",
+  "points": [
+   {
+    "label": "Bisa diulang dan sama di semua lingkungan",
+    "keywords": [
+     "diulang",
+     "konsisten",
+     "sama di semua",
+     "reproducible",
+     "environment",
+     "identik",
+     "hasil yang sama",
+     "dibangun ulang"
+    ],
+    "probe": "Anda diminta membuat lingkungan staging yang persis seperti produksi. Apa bedanya?"
+   },
+   {
+    "label": "Ada riwayat dan review",
+    "keywords": [
+     "riwayat",
+     "git",
+     "review",
+     "versi",
+     "pull request",
+     "audit",
+     "siapa yang mengubah"
+    ],
+    "probe": "Seseorang membuka port ke internet. Bagaimana kita tahu siapa dan kenapa?"
+   },
+   {
+    "label": "Pulih lebih cepat dan terdokumentasi",
+    "keywords": [
+     "pulih",
+     "disaster",
+     "dokumentasi",
+     "bencana",
+     "bangun ulang",
+     "membangun ulang",
+     "recovery"
+    ],
+    "probe": "Satu region cloud hilang. Apa manfaatnya?"
+   }
+  ],
+  "answer": "Infrastruktur sebagai kode membuat lingkungan bisa dibangun ulang dengan hasil yang sama, sehingga staging mirip produksi. Perubahannya lewat pull request, jadi ada review dan riwayat. Kodenya sekaligus dokumentasi, dan pemulihan bencana menjadi menjalankan ulang, bukan mengingat-ingat. Syaratnya, tidak ada lagi perubahan manual di konsol."
+ },
+ {
+  "id": "terraform-state",
+  "track": "devops",
+  "topic": "IaC",
+  "level": 2,
+  "prompt": "Apa fungsi state di Terraform, dan bagaimana mengelolanya dalam tim?",
+  "points": [
+   {
+    "label": "State memetakan kode ke sumber daya nyata",
+    "keywords": [
+     "memetakan",
+     "mapping",
+     "sumber daya nyata",
+     "resource nyata",
+     "mencatat",
+     "kondisi",
+     "membandingkan",
+     "catatan",
+     "udah dibuat",
+     "sudah dibuat"
+    ],
+    "probe": "Bagaimana Terraform tahu server mana yang ia buat kemarin?"
+   },
+   {
+    "label": "Simpan di remote backend dengan kunci",
+    "keywords": [
+     "remote",
+     "backend",
+     "s3",
+     "lock",
+     "kunci",
+     "dynamodb",
+     "terraform cloud",
+     "gcs"
+    ],
+    "probe": "Dua orang menjalankan apply bersamaan. Apa yang mencegah kekacauan?"
+   },
+   {
+    "label": "State bisa memuat rahasia",
+    "keywords": [
+     "rahasia",
+     "sensitif",
+     "password",
+     "jangan di git",
+     "jangan commit",
+     "dienkripsi",
+     "enkripsi"
+    ],
+    "probe": "Bolehkah file state di-commit ke Git?"
+   }
+  ],
+  "answer": "State mencatat hubungan antara kode dan sumber daya nyata, sehingga Terraform tahu apa yang harus dibuat, diubah, atau dihapus. Dalam tim, simpan di remote backend seperti S3 dengan locking, enkripsi, dan versioning. Jangan di-commit, karena bisa memuat password. Pisahkan state per lingkungan agar kesalahan di staging tidak menyentuh produksi."
+ },
+ {
+  "id": "terraform-drift",
+  "track": "devops",
+  "topic": "IaC",
+  "level": 2,
+  "prompt": "Seseorang mengubah security group lewat konsol, padahal dikelola Terraform. Apa yang terjadi dan apa langkah Anda?",
+  "points": [
+   {
+    "label": "Muncul drift yang terlihat di plan",
+    "keywords": [
+     "drift",
+     "plan",
+     "berbeda",
+     "selisih",
+     "tidak sesuai"
+    ],
+    "probe": "Apa yang akan Anda lihat saat menjalankan perintah Terraform berikutnya?"
+   },
+   {
+    "label": "Apply akan mengembalikan, jadi pahami dulu alasannya",
+    "keywords": [
+     "mengembalikan",
+     "dikembalikan",
+     "menimpa",
+     "tertimpa",
+     "alasan",
+     "tanya dulu",
+     "ditanyakan",
+     "bertanya"
+    ],
+    "probe": "Anda langsung menjalankan apply. Apa risikonya?"
+   },
+   {
+    "label": "Masukkan ke kode dan batasi akses konsol",
+    "keywords": [
+     "masukkan ke kode",
+     "ke dalam kode",
+     "read only",
+     "read-only",
+     "batasi",
+     "hak akses",
+     "deteksi",
+     "terjadwal",
+     "import"
+    ],
+    "probe": "Bagaimana supaya ini tidak terulang?"
+   }
+  ],
+  "answer": "Ini drift: terraform plan menampilkan selisihnya, dan apply akan mengembalikan ke isi kode. Jangan langsung apply; tanyakan dulu, karena bisa jadi itu perbaikan darurat. Bila perubahannya benar, tulis di kode. Bila tidak, kembalikan lewat apply. Untuk pencegahan, akses konsol produksi dibuat hanya baca dan plan dijalankan terjadwal untuk mendeteksi drift."
+ },
+ {
+  "id": "ansible-terraform",
+  "track": "devops",
+  "topic": "IaC",
+  "level": 1,
+  "prompt": "Apa beda Terraform dan Ansible? Apakah keduanya bisa dipakai bersama?",
+  "points": [
+   {
+    "label": "Terraform membuat infrastruktur",
+    "keywords": [
+     "membuat infrastruktur",
+     "provisioning",
+     "provision",
+     "menyediakan",
+     "membuat server",
+     "cloud",
+     "jaringan"
+    ],
+    "probe": "Kalau saya butuh VPC, subnet, dan tiga server, alat mana?"
+   },
+   {
+    "label": "Ansible mengatur isi server",
+    "keywords": [
+     "isi server",
+     "configuration",
+     "paket",
+     "menginstal",
+     "install",
+     "mengatur server"
+    ],
+    "probe": "Servernya sudah ada. Siapa yang memasang Nginx dan menyalin konfigurasinya?"
+   },
+   {
+    "label": "Keduanya saling melengkapi",
+    "keywords": [
+     "melengkapi",
+     "lalu ansible",
+     "setelah terraform",
+     "dua-duanya",
+     "kombinasi",
+     "state"
+    ],
+    "probe": "Bagaimana urutan kerjanya kalau dipakai sekaligus?"
+   }
+  ],
+  "answer": "Terraform mendeklarasikan infrastruktur, seperti jaringan, server, dan database, lalu menyimpan state untuk menghitung perubahan. Ansible mengatur isi server: paket, file konfigurasi, dan layanan, tanpa agen lewat SSH. Biasanya Terraform membuat servernya, lalu Ansible mengisinya. Bila memakai container atau image siap pakai, kebutuhan akan Ansible berkurang."
+ },
+ {
+  "id": "idempoten-ansible",
+  "track": "devops",
+  "topic": "IaC",
+  "level": 2,
+  "prompt": "Apa arti idempoten dalam otomatisasi server, dan bagaimana Anda memastikan playbook Anda begitu?",
+  "points": [
+   {
+    "label": "Dijalankan berkali-kali hasilnya sama",
+    "keywords": [
+     "berkali-kali",
+     "hasilnya sama",
+     "hasil yang sama",
+     "diulang",
+     "berulang",
+     "kondisi akhir",
+     "keadaan akhir"
+    ],
+    "probe": "Saya menjalankan playbook yang sama tiga kali. Apa yang seharusnya terjadi?"
+   },
+   {
+    "label": "Pakai modul, hindari shell mentah",
+    "keywords": [
+     "modul",
+     "module",
+     "command",
+     "creates",
+     "changed_when"
+    ],
+    "probe": "Tugas dengan perintah shell biasa, apa masalahnya?"
+   },
+   {
+    "label": "Uji dengan menjalankan dua kali",
+    "keywords": [
+     "dua kali",
+     "changed=0",
+     "changed 0",
+     "tanpa perubahan",
+     "molecule",
+     "check mode",
+     "--check",
+     "kedua kali"
+    ],
+    "probe": "Bagaimana Anda membuktikannya?"
+   }
+  ],
+  "answer": "Idempoten berarti menjalankannya sekali atau sepuluh kali menghasilkan keadaan akhir yang sama. Di Ansible, modul seperti apt, copy, dan service sudah memeriksa keadaan sebelum mengubah, sedangkan shell dan command tidak, jadi perlu creates atau changed_when. Ujinya: jalankan dua kali, dan yang kedua harus melaporkan changed=0. Molecule bisa mengotomatiskannya di CI."
+ },
+ {
+  "id": "gitops",
+  "track": "devops",
+  "topic": "GitOps",
+  "level": 2,
+  "prompt": "Apa itu GitOps, dan apa bedanya dengan pipeline yang menjalankan kubectl apply?",
+  "points": [
+   {
+    "label": "Git menjadi sumber kebenaran",
+    "keywords": [
+     "sumber kebenaran",
+     "source of truth",
+     "git menjadi",
+     "isi git",
+     "di git",
+     "repositori"
+    ],
+    "probe": "Kalau saya ingin tahu apa yang berjalan di produksi, saya melihat ke mana?"
+   },
+   {
+    "label": "Agen di dalam cluster menarik perubahan",
+    "keywords": [
+     "argo",
+     "flux",
+     "menarik",
+     "pull",
+     "agen",
+     "agent",
+     "di dalam cluster",
+     "controller"
+    ],
+    "probe": "Siapa yang menerapkan perubahan ke cluster?"
+   },
+   {
+    "label": "Perbedaan dikoreksi otomatis, mundur dengan revert",
+    "keywords": [
+     "drift",
+     "dikoreksi",
+     "otomatis",
+     "self-heal",
+     "self heal",
+     "revert",
+     "sinkron",
+     "sync",
+     "rollback"
+    ],
+    "probe": "Seseorang mengubah Deployment langsung dengan kubectl edit. Lalu apa?"
+   }
+  ],
+  "answer": "Dalam GitOps, keadaan yang diinginkan disimpan di Git, dan agen di cluster seperti Argo CD terus menyamakan cluster dengan isinya. Pipeline hanya memperbarui Git, jadi ia tidak perlu memegang kredensial cluster. Perubahan manual terdeteksi dan bisa dikembalikan, dan rollback cukup dengan git revert. Riwayat Git sekaligus menjadi catatan audit."
+ },
+ {
+  "id": "tiga-pilar",
+  "track": "devops",
+  "topic": "Observability",
+  "level": 1,
+  "prompt": "Apa beda metrik, log, dan trace, dan kapan Anda memakai masing-masing?",
+  "points": [
+   {
+    "label": "Metrik: angka dari waktu ke waktu untuk tren dan alert",
+    "keywords": [
+     "angka",
+     "tren",
+     "grafik",
+     "prometheus",
+     "dari waktu ke waktu",
+     "agregat"
+    ],
+    "probe": "Mana yang paling cocok untuk memicu alert?"
+   },
+   {
+    "label": "Log: catatan rinci satu kejadian",
+    "keywords": [
+     "kejadian",
+     "rinci",
+     "detail",
+     "pesan error",
+     "catatan",
+     "event"
+    ],
+    "probe": "Anda tahu ada error. Di mana Anda membaca pesannya?"
+   },
+   {
+    "label": "Trace: perjalanan satu request lintas layanan",
+    "keywords": [
+     "perjalanan",
+     "request lintas",
+     "lintas layanan",
+     "antar layanan",
+     "antarlayanan",
+     "span",
+     "alur request",
+     "mengikuti satu",
+     "melintasi"
+    ],
+    "probe": "Satu request melewati enam layanan dan lambat. Apa yang menunjukkan letaknya?"
+   }
+  ],
+  "answer": "Metrik adalah angka dari waktu ke waktu, murah disimpan, dan cocok untuk tren serta alert. Log mencatat rincian satu kejadian. Trace mengikuti satu request melintasi banyak layanan dan menunjukkan di mana waktunya habis. Biasanya dipakai berurutan: metrik memberi tahu ada masalah, trace menunjukkan letaknya, log menjelaskan sebabnya."
+ },
+ {
+  "id": "slo",
+  "track": "devops",
+  "topic": "Observability",
+  "level": 2,
+  "prompt": "Apa itu SLI, SLO, dan error budget? Bagaimana tim memakainya?",
+  "points": [
+   {
+    "label": "SLI ukurannya, SLO targetnya",
+    "keywords": [
+     "ukuran",
+     "target",
+     "indikator",
+     "indicator",
+     "objective",
+     "99"
+    ],
+    "probe": "Mana yang diukur, mana yang dijanjikan?"
+   },
+   {
+    "label": "Error budget adalah jatah kegagalan",
+    "keywords": [
+     "jatah",
+     "boleh gagal",
+     "toleransi",
+     "43 menit",
+     "budget adalah"
+    ],
+    "probe": "Target 99,9 persen. Lalu sisa 0,1 persennya disebut apa dan untuk apa?"
+   },
+   {
+    "label": "Jatah habis berarti fokus ke kestabilan",
+    "keywords": [
+     "kestabilan",
+     "stabil",
+     "berhenti rilis",
+     "menunda fitur",
+     "tunda fitur",
+     "reliabil",
+     "bekukan",
+     "freeze",
+     "perbaikan"
+    ],
+    "probe": "Jatah bulan ini habis di minggu kedua. Apa yang berubah dalam prioritas tim?"
+   }
+  ],
+  "answer": "SLI adalah ukurannya, misalnya persentase request checkout yang berhasil di bawah 500 milidetik. SLO adalah targetnya, misalnya 99,9 persen per 30 hari. Sisa 0,1 persen adalah error budget, sekitar 43 menit gangguan total sebulan. Selama masih ada, tim bebas bereksperimen; bila habis, prioritas pindah ke kestabilan. SLA adalah janji ke pelanggan dengan konsekuensi."
+ },
+ {
+  "id": "alert-bising",
+  "track": "devops",
+  "topic": "Observability",
+  "level": 2,
+  "prompt": "Tim on-call menerima 200 alert semalam dan mulai mengabaikannya. Bagaimana Anda memperbaikinya?",
+  "points": [
+   {
+    "label": "Alert pada gejala yang dirasakan pengguna",
+    "keywords": [
+     "gejala",
+     "dirasakan pengguna",
+     "symptom",
+     "pengguna terdampak",
+     "error rate",
+     "latensi",
+     "slo",
+     "dampak"
+    ],
+    "probe": "Alert seperti apa yang layak membangunkan orang?"
+   },
+   {
+    "label": "Setiap alert harus bisa ditindaklanjuti",
+    "keywords": [
+     "ditindaklanjuti",
+     "actionable",
+     "tindakan",
+     "runbook",
+     "hapus",
+     "bisa dilakukan"
+    ],
+    "probe": "Alert berbunyi, tetapi tidak ada yang perlu dilakukan. Apa yang Anda lakukan dengannya?"
+   },
+   {
+    "label": "Kelompokkan dan bedakan tingkatnya",
+    "keywords": [
+     "kelompok",
+     "group",
+     "tingkat",
+     "severity",
+     "prioritas",
+     "tiket",
+     "dedup",
+     "digabung"
+    ],
+    "probe": "Satu database mati dan seratus layanan ikut berteriak. Bagaimana?"
+   }
+  ],
+  "answer": "Tinjau alert seminggu terakhir dan tanyakan: apakah pengguna terdampak, dan apa tindakan yang diambil? Alert tanpa tindakan dihapus atau dijadikan tiket. Yang membangunkan orang hanya gejala yang dirasakan pengguna, seperti tingkat error dan latensi, idealnya berbasis SLO. Kelompokkan alert dari satu sebab, dan setiap alert menautkan runbook."
+ },
+ {
+  "id": "prometheus",
+  "track": "devops",
+  "topic": "Observability",
+  "level": 2,
+  "prompt": "Bagaimana cara kerja Prometheus, dan apa yang membuatnya tiba-tiba kehabisan memori?",
+  "points": [
+   {
+    "label": "Menarik metrik secara berkala dari target",
+    "keywords": [
+     "menarik",
+     "pull",
+     "scrape",
+     "berkala",
+     "/metrics",
+     "mengambil"
+    ],
+    "probe": "Apakah aplikasi mengirim metrik, atau sebaliknya?"
+   },
+   {
+    "label": "Kardinalitas label yang terlalu tinggi",
+    "keywords": [
+     "kardinalitas",
+     "cardinality",
+     "terlalu banyak label",
+     "kombinasi",
+     "time series",
+     "banyak series"
+    ],
+    "probe": "Apa hubungan label dengan jumlah data yang disimpan?"
+   },
+   {
+    "label": "Jangan jadikan ID pengguna sebagai label",
+    "keywords": [
+     "user id",
+     "id pengguna",
+     "user_id",
+     "id request",
+     "unik",
+     "email",
+     "url lengkap"
+    ],
+    "probe": "Beri contoh label yang sebaiknya tidak pernah dipakai."
+   }
+  ],
+  "answer": "Prometheus menarik metrik dari endpoint /metrics tiap target secara berkala dan menyimpannya sebagai deret waktu. Setiap kombinasi label adalah deret baru. Bila label berisi nilai tak terbatas, seperti ID pengguna atau URL lengkap, jumlah deretnya meledak dan memorinya habis. Pakai label dengan nilai terbatas dan buang yang tidak perlu saat scrape."
+ },
+ {
+  "id": "insiden-peran",
+  "track": "devops",
+  "topic": "Insiden",
+  "level": 2,
+  "prompt": "Terjadi gangguan besar dan sepuluh orang masuk ke satu panggilan, semuanya bicara. Bagaimana Anda mengaturnya?",
+  "points": [
+   {
+    "label": "Tunjuk satu pemimpin insiden",
+    "keywords": [
+     "incident commander",
+     "pemimpin",
+     "komandan",
+     "commander",
+     "koordinator",
+     "satu orang yang",
+     "memimpin"
+    ],
+    "probe": "Siapa yang mengambil keputusan?"
+   },
+   {
+    "label": "Pisahkan yang memperbaiki dan yang berkomunikasi",
+    "keywords": [
+     "komunikasi",
+     "pembagian peran",
+     "peran",
+     "juru bicara",
+     "pencatat",
+     "scribe"
+    ],
+    "probe": "Manajemen terus bertanya ke engineer yang sedang memperbaiki. Apa solusinya?"
+   },
+   {
+    "label": "Pulihkan dulu dan catat kronologi",
+    "keywords": [
+     "pulihkan",
+     "mitigasi",
+     "kronologi",
+     "timeline",
+     "catat waktu",
+     "mencatat",
+     "rollback"
+    ],
+    "probe": "Fokus utamanya mencari penyebab atau hal lain?"
+   }
+  ],
+  "answer": "Tunjuk seorang incident commander yang memutuskan dan membagi tugas, tetapi tidak ikut memperbaiki. Ada yang fokus memperbaiki, ada yang memberi kabar berkala ke manajemen dan pelanggan, dan ada yang mencatat kronologi. Tujuan pertama memulihkan layanan, bukan mencari akar masalah. Orang yang tidak berperan dipersilakan keluar dari panggilan."
+ },
+ {
+  "id": "postmortem",
+  "track": "devops",
+  "topic": "Insiden",
+  "level": 1,
+  "prompt": "Apa isi postmortem yang baik, dan kenapa harus tanpa menyalahkan?",
+  "points": [
+   {
+    "label": "Kronologi, dampak, dan akar masalah",
+    "keywords": [
+     "kronologi",
+     "timeline",
+     "dampak",
+     "akar masalah",
+     "penyebab",
+     "root cause"
+    ],
+    "probe": "Bagian apa saja yang wajib ada?"
+   },
+   {
+    "label": "Tindakan dengan penanggung jawab dan tenggat",
+    "keywords": [
+     "tindak lanjut",
+     "action item",
+     "penanggung jawab",
+     "tenggat",
+     "pemilik",
+     "pic",
+     "deadline",
+     "perbaikan"
+    ],
+    "probe": "Bagaimana supaya dokumennya tidak sekadar disimpan?"
+   },
+   {
+    "label": "Orang berani jujur, sistemnya yang diperbaiki",
+    "keywords": [
+     "jujur",
+     "terbuka",
+     "takut",
+     "menyembunyikan",
+     "sistem",
+     "belajar",
+     "aman"
+    ],
+    "probe": "Seorang engineer salah ketik dan produksi mati. Apa yang Anda tulis tentang itu?"
+   }
+  ],
+  "answer": "Isinya ringkasan, dampak dalam angka, kronologi, akar masalah dan faktor pendukung, hal yang berjalan baik, serta tindakan dengan pemilik dan tenggat. Tanpa menyalahkan, karena orang yang takut akan menyembunyikan fakta. Kalau satu salah ketik bisa mematikan produksi, pertanyaannya: kenapa sistemnya mengizinkan itu?"
+ },
+ {
+  "id": "backup-pulih",
+  "track": "devops",
+  "topic": "Insiden",
+  "level": 2,
+  "prompt": "Bagaimana Anda tahu backup database Anda benar-benar bisa dipakai?",
+  "points": [
+   {
+    "label": "Uji pemulihan secara rutin",
+    "keywords": [
+     "uji pemulihan",
+     "uji restore",
+     "restore",
+     "dicoba",
+     "latihan",
+     "memulihkan",
+     "rutin",
+     "pulihkan"
+    ],
+    "probe": "Job backup selalu hijau. Apakah itu cukup?"
+   },
+   {
+    "label": "Tetapkan RPO dan RTO",
+    "keywords": [
+     "rpo",
+     "rto",
+     "kehilangan data",
+     "kehilangan berapa"
+    ],
+    "probe": "Berapa banyak data yang boleh hilang, dan berapa lama boleh mati? Apa istilahnya?"
+   },
+   {
+    "label": "Simpan terpisah dan tidak bisa dihapus",
+    "keywords": [
+     "terpisah",
+     "region lain",
+     "akun lain",
+     "offsite",
+     "immutable",
+     "3-2-1",
+     "lokasi lain",
+     "ransomware"
+    ],
+    "probe": "Penyerang mendapat akses admin dan menghapus semuanya, termasuk backup. Bagaimana mencegahnya?"
+   }
+  ],
+  "answer": "Backup yang belum pernah dipulihkan belum bisa dipercaya. Pulihkan secara terjadwal ke lingkungan terpisah, periksa isinya, dan catat waktunya. Bandingkan dengan RPO, yaitu batas data yang boleh hilang, dan RTO, yaitu batas lama pemulihan. Simpan salinan di akun atau region lain dengan perlindungan hapus, agar tidak ikut hilang oleh penyerang atau salah perintah."
+ },
+ {
+  "id": "tagihan-cloud",
+  "track": "devops",
+  "topic": "Cloud",
+  "level": 2,
+  "prompt": "Tagihan cloud bulan ini naik dua kali lipat. Bagaimana Anda menyelidiki dan menurunkannya?",
+  "points": [
+   {
+    "label": "Uraikan per layanan dan pemilik dengan tag",
+    "keywords": [
+     "tag",
+     "cost explorer",
+     "per layanan",
+     "uraikan",
+     "label",
+     "rincian",
+     "pemilik",
+     "per tim"
+    ],
+    "probe": "Dari mana Anda mulai mencari kenaikannya?"
+   },
+   {
+    "label": "Cari sumber daya menganggur atau kebesaran",
+    "keywords": [
+     "menganggur",
+     "idle",
+     "kebesaran",
+     "tidak dipakai",
+     "tidak terpakai",
+     "rightsizing",
+     "right-sizing",
+     "oversized",
+     "snapshot"
+    ],
+    "probe": "Pemborosan apa yang biasanya Anda temukan?"
+   },
+   {
+    "label": "Cegah dengan anggaran, alert, dan jadwal mati",
+    "keywords": [
+     "budget",
+     "anggaran",
+     "alert",
+     "jadwal",
+     "reserved",
+     "spot",
+     "savings",
+     "autoscal",
+     "mati malam"
+    ],
+    "probe": "Bagaimana supaya tidak kaget lagi bulan depan?"
+   }
+  ],
+  "answer": "Buka laporan biaya, bandingkan per layanan, region, dan tag untuk menemukan apa yang naik dan sejak kapan. Penyebab umum: mesin menganggur, ukuran berlebihan, snapshot lama, trafik antarzona, atau log yang membengkak. Perbaiki ukurannya, matikan lingkungan uji di malam hari, dan pakai komitmen atau spot untuk beban yang cocok. Pasang anggaran dengan alert dan wajibkan tag."
+ },
+ {
+  "id": "iam",
+  "track": "devops",
+  "topic": "Cloud",
+  "level": 1,
+  "prompt": "Bagaimana Anda mengatur hak akses di cloud untuk tim dan aplikasi?",
+  "points": [
+   {
+    "label": "Hak minimal",
+    "keywords": [
+     "hak minimal",
+     "least privilege",
+     "seperlunya",
+     "secukupnya",
+     "minimum",
+     "seminimal"
+    ],
+    "probe": "Seorang developer meminta akses admin supaya gampang. Apa prinsip Anda?"
+   },
+   {
+    "label": "Role dan kredensial sementara, bukan kunci tetap",
+    "keywords": [
+     "role",
+     "sementara",
+     "temporary",
+     "bukan access key",
+     "instance profile",
+     "service account",
+     "workload identity",
+     "assume"
+    ],
+    "probe": "Aplikasi di server perlu membaca S3. Apakah Anda memberinya access key?"
+   },
+   {
+    "label": "MFA dan audit berkala",
+    "keywords": [
+     "mfa",
+     "2fa",
+     "audit",
+     "cloudtrail",
+     "tinjau",
+     "review berkala",
+     "log",
+     "dua faktor"
+    ],
+    "probe": "Bagaimana Anda tahu haknya masih tepat setahun kemudian?"
+   }
+  ],
+  "answer": "Prinsipnya hak minimal: mulai dari nol, tambah seperlunya, dan beri lewat grup atau role, bukan langsung ke orang. Manusia masuk lewat SSO dengan MFA dan akses sementara. Aplikasi memakai role yang melekat pada servernya, bukan access key. Akun root disimpan dan hampir tidak pernah dipakai. Semua aktivitas dicatat dan haknya ditinjau berkala."
+ },
+ {
+  "id": "vpc",
+  "track": "devops",
+  "topic": "Cloud",
+  "level": 2,
+  "prompt": "Rancang jaringan di cloud untuk aplikasi web dengan database. Apa yang Anda letakkan di mana?",
+  "points": [
+   {
+    "label": "Load balancer di subnet publik",
+    "keywords": [
+     "public",
+     "publik"
+    ],
+    "probe": "Komponen apa saja yang boleh dijangkau langsung dari internet?"
+   },
+   {
+    "label": "Aplikasi dan database di subnet privat",
+    "keywords": [
+     "private",
+     "privat"
+    ],
+    "probe": "Lalu database-nya diletakkan di mana?"
+   },
+   {
+    "label": "Security group seperlunya dan lebih dari satu zona",
+    "keywords": [
+     "security group",
+     "firewall",
+     "zona",
+     "availability zone",
+     "multi-az",
+     "multi az",
+     "port 5432",
+     "hanya dari"
+    ],
+    "probe": "Siapa yang boleh membuka koneksi ke database, dan bagaimana kalau satu pusat data mati?"
+   }
+  ],
+  "answer": "Satu VPC dengan subnet publik dan privat di minimal dua availability zone. Hanya load balancer yang ada di subnet publik. Aplikasi dan database di subnet privat, dan aplikasi keluar lewat NAT bila perlu. Security group mengizinkan database hanya dari aplikasi, dan aplikasi hanya dari load balancer. Akses administrasi lewat session manager atau VPN, bukan SSH terbuka."
+ },
+ {
+  "id": "ha-dr",
+  "track": "devops",
+  "topic": "Cloud",
+  "level": 3,
+  "prompt": "Atasan meminta sistem Anda \"tidak pernah mati\". Bagaimana Anda menanggapinya?",
+  "points": [
+   {
+    "label": "Tanyakan kebutuhan dan biaya tiap tingkat",
+    "keywords": [
+     "biaya",
+     "kebutuhan",
+     "angka",
+     "berapa",
+     "99",
+     "target",
+     "bisnis",
+     "mahal",
+     "seberapa penting"
+    ],
+    "probe": "Apakah Anda langsung menyanggupi? Apa yang Anda tanyakan?"
+   },
+   {
+    "label": "Hilangkan titik kegagalan tunggal",
+    "keywords": [
+     "single point",
+     "titik kegagalan",
+     "redundan",
+     "replika",
+     "multi-az",
+     "zona",
+     "lebih dari satu",
+     "cadangan"
+    ],
+    "probe": "Secara teknis, apa yang Anda cari lebih dulu di arsitekturnya?"
+   },
+   {
+    "label": "Siapkan dan latih pemulihan bencana",
+    "keywords": [
+     "disaster",
+     "dr",
+     "pemulihan",
+     "failover",
+     "latihan",
+     "backup",
+     "chaos",
+     "diuji"
+    ],
+    "probe": "Satu region penuh hilang. Apa rencananya, dan apakah pernah dicoba?"
+   }
+  ],
+  "answer": "Tidak ada sistem yang tidak pernah mati, jadi saya ubah menjadi angka: berapa kerugian per jam, dan apakah 99,9 atau 99,99 persen sepadan dengan biayanya. Lalu hilangkan titik kegagalan tunggal dengan banyak instance di beberapa zona dan database dengan failover otomatis. Untuk kehilangan region, pilih strategi sesuai RTO dan RPO, dan latih failover-nya secara rutin."
+ },
+ {
+  "id": "devsecops",
+  "track": "devops",
+  "topic": "Keamanan",
+  "level": 2,
+  "prompt": "Di mana saja Anda menempatkan pemeriksaan keamanan di dalam pipeline?",
+  "points": [
+   {
+    "label": "Sebelum commit dan saat pull request: rahasia dan SAST",
+    "keywords": [
+     "gitleaks",
+     "sast",
+     "pre-commit",
+     "semgrep",
+     "sonar",
+     "rahasia",
+     "secret scan",
+     "analisis kode",
+     "static"
+    ],
+    "probe": "Apa yang bisa ditemukan hanya dengan membaca kodenya?"
+   },
+   {
+    "label": "Saat build: dependensi dan image",
+    "keywords": [
+     "dependensi",
+     "sca",
+     "trivy",
+     "image",
+     "cve",
+     "dependabot",
+     "kerentanan",
+     "sbom",
+     "pustaka"
+    ],
+    "probe": "Sebagian besar kode kita ditulis orang lain. Bagaimana memeriksanya?"
+   },
+   {
+    "label": "Setelah deploy: DAST, dengan ambang yang masuk akal",
+    "keywords": [
+     "dast",
+     "zap",
+     "ambang",
+     "threshold",
+     "runtime",
+     "blokir",
+     "critical",
+     "kritis",
+     "false positive",
+     "setelah deploy"
+    ],
+    "probe": "Aplikasinya sudah berjalan. Apa lagi yang bisa diuji, dan temuan mana yang menghentikan rilis?"
+   }
+  ],
+  "answer": "Di pre-commit dan pull request: pemindai rahasia dan SAST. Saat build: pemindaian dependensi, image, dan konfigurasi IaC, ditambah SBOM. Di staging: DAST terhadap aplikasi yang berjalan. Hanya temuan kritis yang punya perbaikan yang memblokir rilis; sisanya menjadi tiket dengan tenggat. Terlalu banyak alarm palsu membuat tim mengabaikannya."
+ },
+ {
+  "id": "cve-kritis",
+  "track": "devops",
+  "topic": "Keamanan",
+  "level": 3,
+  "prompt": "Pagi ini diumumkan celah kritis di pustaka yang banyak dipakai, seperti Log4Shell. Apa langkah Anda?",
+  "points": [
+   {
+    "label": "Cari tahu di mana saja pustaka itu dipakai",
+    "keywords": [
+     "sbom",
+     "inventaris",
+     "di mana saja",
+     "dipakai di mana",
+     "daftar",
+     "scan",
+     "pindai",
+     "mencari"
+    ],
+    "probe": "Anda punya delapan puluh layanan. Bagaimana tahu mana yang terdampak?"
+   },
+   {
+    "label": "Mitigasi cepat lalu perbarui",
+    "keywords": [
+     "mitigasi",
+     "waf",
+     "patch",
+     "perbarui",
+     "update",
+     "upgrade",
+     "matikan fitur",
+     "workaround"
+    ],
+    "probe": "Perbaikan resminya baru keluar besok. Apa yang Anda lakukan hari ini?"
+   },
+   {
+    "label": "Prioritaskan yang terbuka ke internet dan cari tanda eksploitasi",
+    "keywords": [
+     "terbuka ke internet",
+     "internet",
+     "publik",
+     "eksploitasi",
+     "prioritas",
+     "log",
+     "sudah diserang",
+     "tanda serangan",
+     "indikator"
+    ],
+    "probe": "Mana yang didahulukan, dan bagaimana tahu Anda sudah terlanjur diserang?"
+   }
+  ],
+  "answer": "Gunakan SBOM atau pemindaian untuk menemukan layanan yang memuat pustaka itu, termasuk sebagai dependensi tidak langsung. Dahulukan yang terjangkau dari internet. Pasang mitigasi sementara, seperti aturan WAF atau mematikan fiturnya, lalu perbarui dan rilis. Periksa log untuk tanda eksploitasi sejak sebelum pengumuman, dan kabari pihak terkait secara berkala."
+ },
+ {
+  "id": "supply-chain",
+  "track": "devops",
+  "topic": "Keamanan",
+  "level": 3,
+  "prompt": "Bagaimana Anda memastikan image yang berjalan di produksi memang hasil pipeline Anda dan tidak diubah?",
+  "points": [
+   {
+    "label": "Tanda tangani image",
+    "keywords": [
+     "tanda tangan",
+     "ditandatangani",
+     "menandatangani",
+     "sign",
+     "cosign",
+     "sigstore",
+     "signature"
+    ],
+    "probe": "Bagaimana sebuah image bisa membuktikan asalnya?"
+   },
+   {
+    "label": "Verifikasi saat masuk cluster",
+    "keywords": [
+     "admission",
+     "kyverno",
+     "verifikasi",
+     "policy",
+     "gatekeeper",
+     "ditolak",
+     "diverifikasi"
+    ],
+    "probe": "Siapa yang menolak image yang tidak sah?"
+   },
+   {
+    "label": "Rujuk dengan digest dan catat asal build",
+    "keywords": [
+     "digest",
+     "sha256",
+     "provenance",
+     "attestation",
+     "slsa",
+     "sbom",
+     "asal"
+    ],
+    "probe": "Tag \"v1.2\" bisa ditimpa. Apa rujukan yang lebih pasti?"
+   }
+  ],
+  "answer": "Pipeline menandatangani image dengan cosign memakai identitas OIDC-nya, dan melampirkan provenance serta SBOM. Di cluster, admission controller seperti Kyverno menolak image tanpa tanda tangan yang sah. Manifest merujuk digest sha256, bukan tag yang bisa ditimpa. Hak menulis ke registry hanya dimiliki pipeline."
+ },
+ {
+  "id": "rahasia-runtime",
+  "track": "devops",
+  "topic": "Keamanan",
+  "level": 2,
+  "prompt": "Di mana aplikasi sebaiknya mendapatkan password database-nya?",
+  "points": [
+   {
+    "label": "Dari secret manager saat berjalan, bukan dari kode",
+    "keywords": [
+     "secret manager",
+     "secrets manager",
+     "vault",
+     "saat berjalan",
+     "runtime",
+     "parameter store",
+     "key vault",
+     "bukan di kode"
+    ],
+    "probe": "Apa pilihan selain menulisnya di file konfigurasi?"
+   },
+   {
+    "label": "Rotasi berkala",
+    "keywords": [
+     "rotasi",
+     "rotate",
+     "diganti berkala",
+     "berkala",
+     "berumur pendek",
+     "dinamis",
+     "dynamic"
+    ],
+    "probe": "Password itu sudah tiga tahun tidak berubah. Apa yang Anda sarankan?"
+   },
+   {
+    "label": "Batasi dan catat siapa yang mengaksesnya",
+    "keywords": [
+     "audit",
+     "dibatasi",
+     "batasi",
+     "hak akses",
+     "catat",
+     "log akses",
+     "per layanan",
+     "iam"
+    ],
+    "probe": "Bagaimana Anda tahu siapa saja yang pernah membacanya?"
+   }
+  ],
+  "answer": "Aplikasi mengambilnya dari secret manager saat berjalan, memakai identitas servernya sendiri, jadi tidak ada rahasia di kode, image, atau repositori. Rahasianya diganti berkala, atau lebih baik lagi dibuat dinamis dan berumur pendek. Tiap layanan hanya bisa membaca miliknya, dan setiap akses tercatat. Pastikan juga nilainya tidak tercetak di log."
+ },
+ {
+  "id": "bash-skrip",
+  "track": "devops",
+  "topic": "Otomatisasi",
+  "level": 1,
+  "prompt": "Apa yang Anda lakukan supaya skrip Bash aman dijalankan di produksi?",
+  "points": [
+   {
+    "label": "Berhenti saat ada kesalahan",
+    "keywords": [
+     "set -e",
+     "set -euo",
+     "pipefail",
+     "berhenti saat",
+     "exit",
+     "berhenti jika",
+     "berhenti kalau"
+    ],
+    "probe": "Baris ketiga gagal. Apa yang terjadi pada baris keempat?"
+   },
+   {
+    "label": "Kutip variabel dan periksa input",
+    "keywords": [
+     "kutip",
+     "quote",
+     "tanda petik",
+     "validasi",
+     "periksa input",
+     "variabel kosong",
+     "argumen"
+    ],
+    "probe": "Variabel DIR kosong, lalu skrip menjalankan rm -rf $DIR/*. Apa yang terjadi?"
+   },
+   {
+    "label": "Aman diulang dan diperiksa shellcheck",
+    "keywords": [
+     "shellcheck",
+     "idempoten",
+     "diulang",
+     "dry run",
+     "dry-run",
+     "log",
+     "trap",
+     "dites",
+     "diuji"
+    ],
+    "probe": "Skripnya putus di tengah jalan dan dijalankan lagi. Amankah?"
+   }
+  ],
+  "answer": "Awali dengan set -euo pipefail agar berhenti pada kesalahan dan variabel yang belum diisi. Kutip semua variabel, periksa argumen, dan beri mode dry-run untuk tindakan yang menghapus. Buat aman diulang, bersihkan file sementara dengan trap, dan jalankan shellcheck di CI. Bila sudah ratusan baris, saya pindah ke Python atau alat khusus."
+ },
+ {
+  "id": "server-migrasi",
+  "track": "devops",
+  "topic": "Operasional",
+  "level": 3,
+  "prompt": "Anda diminta memindahkan aplikasi lama dari server kantor ke cloud. Bagaimana rencana Anda?",
+  "points": [
+   {
+    "label": "Petakan dependensi dan trafiknya",
+    "keywords": [
+     "petakan",
+     "dependensi",
+     "inventaris",
+     "ketergantungan",
+     "mendata",
+     "audit",
+     "memetakan"
+    ],
+    "probe": "Dokumentasinya tidak ada. Apa langkah pertama Anda?"
+   },
+   {
+    "label": "Pilih pendekatan: pindah apa adanya atau diubah",
+    "keywords": [
+     "lift and shift",
+     "rehost",
+     "replatform",
+     "refactor",
+     "apa adanya",
+     "container",
+     "managed",
+     "ditulis ulang",
+     "sekecil mungkin",
+     "terkelola"
+    ],
+    "probe": "Apakah aplikasinya dipindah begitu saja atau dirombak dulu?"
+   },
+   {
+    "label": "Sinkronkan data, pindah bertahap, siap mundur",
+    "keywords": [
+     "sinkron",
+     "replikasi",
+     "bertahap",
+     "cutover",
+     "mundur",
+     "rollback",
+     "ttl dns",
+     "uji coba",
+     "paralel"
+    ],
+    "probe": "Bagaimana momen perpindahannya supaya downtime sesingkat mungkin?"
+   }
+  ],
+  "answer": "Mulai dengan memetakan: layanan apa, bergantung pada apa, seberapa besar data dan trafiknya. Untuk tahap awal, pindahkan dengan perubahan sekecil mungkin, lalu tingkatkan kemudian, misalnya memakai database terkelola. Replikasi data lebih dulu, uji di lingkungan baru, turunkan TTL DNS, lalu alihkan trafik bertahap. Sistem lama tetap siap sampai yang baru terbukti stabil."
+ },
+ {
+  "id": "deploy-jumat",
+  "track": "devops",
+  "topic": "Budaya",
+  "level": 2,
+  "prompt": "\"Jangan deploy di hari Jumat.\" Setuju atau tidak? Jelaskan alasan Anda.",
+  "points": [
+   {
+    "label": "Gejala dari kurangnya kepercayaan pada proses",
+    "keywords": [
+     "kepercayaan",
+     "percaya diri",
+     "gejala",
+     "proses",
+     "tidak yakin",
+     "belum matang"
+    ],
+    "probe": "Kenapa orang takut pada hari Jumat?"
+   },
+   {
+    "label": "Yang penting perubahan kecil, pemantauan, dan cara mundur",
+    "keywords": [
+     "kecil",
+     "rollback",
+     "monitoring",
+     "pemantauan",
+     "otomatis",
+     "flag",
+     "mundur"
+    ],
+    "probe": "Apa yang harus ada supaya deploy kapan pun terasa aman?"
+   },
+   {
+    "label": "Tetap pertimbangkan risiko dan orang yang siaga",
+    "keywords": [
+     "risiko",
+     "siaga",
+     "on-call",
+     "on call",
+     "akhir pekan",
+     "besar",
+     "migrasi",
+     "weekend"
+    ],
+    "probe": "Apakah ada perubahan yang tetap Anda tunda?"
+   }
+  ],
+  "answer": "Aturan itu masuk akal bila rilis masih menegangkan, tetapi ia gejala, bukan solusi. Dengan perubahan kecil, test otomatis, canary, dan rollback cepat, hari Jumat sama saja. Menunda justru menumpuk perubahan untuk Senin. Meski begitu, perubahan berisiko seperti migrasi data besar tetap saya jadwalkan saat orangnya lengkap. Yang dinilai pewawancara adalah alasannya."
+ },
+ {
+  "id": "staging-beda",
+  "track": "devops",
+  "topic": "Operasional",
+  "level": 2,
+  "prompt": "Semua test lulus di staging, tetapi rilisnya gagal di produksi. Apa saja penyebab yang Anda curigai?",
+  "points": [
+   {
+    "label": "Perbedaan konfigurasi atau versi",
+    "keywords": [
+     "konfigurasi",
+     "config",
+     "environment",
+     "versi",
+     "variabel",
+     "secret",
+     "env"
+    ],
+    "probe": "Apa yang mungkin tidak sama di antara keduanya?"
+   },
+   {
+    "label": "Perbedaan data dan beban",
+    "keywords": [
+     "data",
+     "volume",
+     "beban",
+     "trafik",
+     "traffic",
+     "skala",
+     "lebih besar"
+    ],
+    "probe": "Di staging hanya ada seratus baris. Apa pengaruhnya?"
+   },
+   {
+    "label": "Samakan lewat IaC dan uji bertahap di produksi",
+    "keywords": [
+     "iac",
+     "terraform",
+     "infrastruktur sebagai kode",
+     "canary",
+     "parity",
+     "disamakan",
+     "smoke test",
+     "bertahap"
+    ],
+    "probe": "Bagaimana Anda memperkecil jarak itu untuk seterusnya?"
+   }
+  ],
+  "answer": "Yang sering: variabel lingkungan atau rahasia yang berbeda, versi dependensi yang tidak sama, hak akses, data produksi yang jauh lebih besar dan lebih kotor, serta beban nyata. Perkecil jaraknya dengan kode infrastruktur dan image yang sama, serta data uji yang mirip dan sudah disamarkan. Karena tidak akan pernah persis sama, rilis tetap dilakukan bertahap dengan canary."
+ },
+ {
+  "id": "zero-downtime-k8s",
+  "track": "devops",
+  "topic": "Kubernetes",
+  "level": 3,
+  "prompt": "Saat rolling update di Kubernetes, sebagian pengguna menerima error 502. Apa yang Anda periksa?",
+  "points": [
+   {
+    "label": "Pod baru menerima trafik sebelum siap",
+    "keywords": [
+     "readiness",
+     "sebelum siap",
+     "belum siap",
+     "probe"
+    ],
+    "probe": "Kapan Pod baru mulai menerima request?"
+   },
+   {
+    "label": "Pod lama mati saat masih melayani",
+    "keywords": [
+     "prestop",
+     "pre-stop",
+     "sigterm",
+     "graceful",
+     "masih melayani",
+     "drain",
+     "terminationgrace",
+     "grace period",
+     "belum selesai"
+    ],
+    "probe": "Lalu bagaimana dengan Pod lama yang sedang dihentikan?"
+   },
+   {
+    "label": "Atur maxUnavailable dan pastikan cukup replika",
+    "keywords": [
+     "maxunavailable",
+     "max unavailable",
+     "maxsurge",
+     "max surge",
+     "pdb",
+     "disruption",
+     "replika",
+     "replica"
+    ],
+    "probe": "Berapa Pod yang boleh hilang selama pembaruan?"
+   }
+  ],
+  "answer": "Dua sisi yang diperiksa. Pod baru: readiness probe harus benar-benar mewakili kesiapan. Pod lama: endpoint dicabut secara asinkron, jadi trafik masih bisa datang setelah SIGTERM; tambahkan preStop beberapa detik, graceful shutdown di aplikasi, dan terminationGracePeriod yang cukup. Terakhir, maxUnavailable 0 dengan maxSurge 1 dan minimal dua replika."
+ },
+ {
+  "id": "platform-tim",
+  "track": "devops",
+  "topic": "Budaya",
+  "level": 3,
+  "prompt": "Sepuluh tim pengembang masing-masing punya cara deploy sendiri. Anda diminta merapikannya. Bagaimana pendekatan Anda?",
+  "points": [
+   {
+    "label": "Dengarkan kebutuhan tim sebagai pengguna",
+    "keywords": [
+     "wawancara",
+     "kebutuhan",
+     "dengar",
+     "pengguna",
+     "bertanya",
+     "survei",
+     "keluhan",
+     "pelanggan"
+    ],
+    "probe": "Dari mana Anda mulai, menulis standar atau yang lain?"
+   },
+   {
+    "label": "Sediakan jalur standar yang mudah dipakai",
+    "keywords": [
+     "golden path",
+     "jalur standar",
+     "template",
+     "self-service",
+     "self service",
+     "mandiri",
+     "platform",
+     "paved"
+    ],
+    "probe": "Apa bentuk konkret yang Anda tawarkan ke mereka?"
+   },
+   {
+    "label": "Buat menarik, bukan dipaksa, lalu ukur pemakaiannya",
+    "keywords": [
+     "dipaksa",
+     "memaksa",
+     "adopsi",
+     "sukarela",
+     "ukur",
+     "pilot",
+     "percontohan",
+     "satu tim dulu",
+     "menarik"
+    ],
+    "probe": "Dua tim menolak pindah. Apa sikap Anda?"
+   }
+  ],
+  "answer": "Perlakukan platform sebagai produk. Wawancarai tim untuk tahu apa yang paling menyita waktu mereka, lalu buat satu jalur standar: template pipeline, deploy mandiri, dan pemantauan bawaan. Mulai dengan satu tim percontohan, perbaiki, lalu perluas. Jalur itu harus lebih mudah daripada cara lama, sehingga orang pindah karena untung. Ukur adopsi dan waktu rilis, dan beri ruang untuk pengecualian yang beralasan."
+ },
+ {
+  "id": "systemd-service",
+  "track": "devops",
+  "topic": "Linux",
+  "level": 1,
+  "prompt": "Anda punya program yang harus selalu berjalan di server Linux, termasuk setelah server dinyalakan ulang. Bagaimana caranya?",
+  "points": [
+   {
+    "label": "Jadikan layanan systemd",
+    "keywords": [
+     "systemd",
+     "unit file",
+     "service file",
+     ".service",
+     "systemctl"
+    ],
+    "probe": "Alat bawaan Linux apa yang mengurus program latar belakang?"
+   },
+   {
+    "label": "Aktif saat boot dan hidup lagi bila mati",
+    "keywords": [
+     "enable",
+     "restart=",
+     "on-failure",
+     "restart always",
+     "restart otomatis",
+     "always",
+     "wantedby"
+    ],
+    "probe": "Pengaturan apa yang membuatnya bangkit sendiri?"
+   },
+   {
+    "label": "Jalankan dengan user khusus dan baca lognya",
+    "keywords": [
+     "user khusus",
+     "user sendiri",
+     "non-root",
+     "bukan root",
+     "journalctl",
+     "journal"
+    ],
+    "probe": "Program itu sebaiknya berjalan sebagai siapa, dan di mana Anda melihat keluarannya?"
+   }
+  ],
+  "answer": "Buat unit file systemd dengan ExecStart, Restart=on-failure, dan User khusus yang bukan root. Jalankan systemctl daemon-reload, lalu systemctl enable --now agar aktif sekarang dan setiap boot. Periksa statusnya dengan systemctl status dan lognya dengan journalctl -u. Menjalankannya dengan nohup atau di dalam screen tidak bertahan setelah reboot."
+ },
+ {
+  "id": "volume-container",
+  "track": "devops",
+  "topic": "Container",
+  "level": 1,
+  "prompt": "Anda menjalankan PostgreSQL di container. Setelah container dibuat ulang, datanya hilang. Kenapa, dan apa solusinya?",
+  "points": [
+   {
+    "label": "Filesystem container bersifat sementara",
+    "keywords": [
+     "sementara",
+     "ephemeral",
+     "ikut terhapus",
+     "ikut hilang",
+     "layer",
+     "tidak permanen"
+    ],
+    "probe": "Di mana data itu sebenarnya tersimpan tadi?"
+   },
+   {
+    "label": "Simpan di volume",
+    "keywords": [
+     "volume",
+     "bind mount",
+     "mount",
+     "persistent"
+    ],
+    "probe": "Apa yang harus dipasang supaya datanya bertahan?"
+   },
+   {
+    "label": "Volume bukan backup",
+    "keywords": [
+     "backup",
+     "cadangan",
+     "pg_dump",
+     "snapshot",
+     "disalin"
+    ],
+    "probe": "Disk servernya rusak. Apakah datanya masih selamat?"
+   }
+  ],
+  "answer": "Data ditulis ke lapisan tulis milik container, yang ikut terhapus saat container dihapus. Pasang named volume di direktori data PostgreSQL agar umurnya terpisah dari container. Volume tetap berada di satu disk, jadi backup seperti pg_dump ke lokasi lain tetap perlu. Untuk produksi, pertimbangkan database terkelola."
+ },
+ {
+  "id": "ingress",
+  "track": "devops",
+  "topic": "Kubernetes",
+  "level": 2,
+  "prompt": "Bagaimana request dari internet sampai ke Pod aplikasi Anda di Kubernetes?",
+  "points": [
+   {
+    "label": "Masuk lewat load balancer dan Ingress",
+    "keywords": [
+     "ingress",
+     "load balancer",
+     "loadbalancer",
+     "gateway"
+    ],
+    "probe": "Pintu masuk pertamanya apa?"
+   },
+   {
+    "label": "Ingress merutekan host dan path ke Service",
+    "keywords": [
+     "host",
+     "path",
+     "service",
+     "domain",
+     "aturan",
+     "rule"
+    ],
+    "probe": "Ada sepuluh aplikasi di satu alamat IP. Bagaimana trafiknya dibagi?"
+   },
+   {
+    "label": "Service meneruskan hanya ke Pod yang siap",
+    "keywords": [
+     "endpoint",
+     "selector",
+     "label",
+     "pod yang siap",
+     "readiness",
+     "kube-proxy"
+    ],
+    "probe": "Lalu bagaimana Pod yang tepat dipilih?"
+   }
+  ],
+  "answer": "DNS mengarah ke load balancer, yang meneruskan ke Ingress controller atau Gateway di dalam cluster. Di sana TLS biasanya dihentikan, lalu request dirutekan menurut host dan path ke Service yang sesuai. Service memilih Pod lewat label, dan hanya yang lolos readiness probe. Ingress sendiri hanya aturan; tanpa controller, tidak ada yang terjadi."
+ }
+]

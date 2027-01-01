@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import type { InterviewQuestion } from './api.ts'
+import { markSeen, parseInterview, parseSeen, pickQuestions, toTurns } from './interview.ts'
 import { matchWords } from './match.ts'
 import { groupQuestions } from './questions.ts'
 import { estimateScore } from './score.ts'
@@ -79,4 +81,44 @@ test('menambah jawaban benar tidak pernah menurunkan skor', () => {
 test('nomor paket di luar batas dianggap 1', () => {
   for (const raw of [null, '', 'x', '0', '-2', '1.5', '10000', undefined]) assert.equal(parseNumber(raw), 1)
   assert.equal(parseNumber('9999'), 9999)
+})
+
+const bank: InterviewQuestion[] = (['backend', 'devops'] as const).flatMap((track) =>
+  Array.from({ length: 60 }, (_, i) => ({
+    id: `${track}-${i}`, track, topic: `t${i % 8}`, level: (i % 3) + 1, prompt: 'p',
+  })),
+)
+
+test('soal interview tidak berulang sampai semuanya pernah keluar', () => {
+  for (const [track, sessions] of [['backend', 10], ['devops', 10], ['gabungan', 20]] as const) {
+    let seen: string[] = []
+    for (let i = 0; i < sessions; i++) {
+      const picked = pickQuestions(bank, track, seen)
+      assert.equal(picked.length, 6)
+      assert.ok(picked.every((q) => !seen.includes(q.id)), `${track}, sesi ${i + 1}`)
+      assert.deepEqual(picked.map((q) => q.level), picked.map((q) => q.level).sort())
+      if (track === 'gabungan') assert.equal(picked.filter((q) => q.track === 'devops').length, 3)
+      seen = markSeen(seen, picked.map((q) => q.id))
+    }
+    // Setelah habis, yang muncul lagi adalah soal dari sesi paling lama, bukan yang baru saja keluar.
+    const oldest = seen.slice(0, 12)
+    assert.ok(pickQuestions(bank, track, seen).every((q) => oldest.includes(q.id)))
+  }
+})
+
+test('topik dalam satu sesi beragam', () => {
+  assert.equal(new Set(pickQuestions(bank, 'devops', []).map((q) => q.topic)).size, 6)
+})
+
+test('riwayat dan sesi interview yang rusak dibuang', () => {
+  for (const raw of [null, '{', '{}', '3']) assert.deepEqual(parseSeen(raw), [])
+  const session = { track: 'backend', voice: false, items: [{ id: 'backend-1', log: ['p'] }] }
+  assert.deepEqual(parseInterview(JSON.stringify(session), bank), session)
+  for (const raw of [null, '{', '{}', '{"track":"backend","items":[]}']) assert.equal(parseInterview(raw, bank), null)
+  assert.equal(parseInterview(JSON.stringify(session), bank.slice(5)), null)
+})
+
+test('log obrolan diubah menjadi pasangan tanya jawab', () => {
+  assert.deepEqual(toTurns(['a']), [])
+  assert.deepEqual(toTurns(['a', 'b', 'c', 'd', 'e']), [{ asked: 'a', answer: 'b' }, { asked: 'c', answer: 'd' }])
 })

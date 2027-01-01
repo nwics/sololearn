@@ -12,6 +12,7 @@ Website belajar berbahasa Indonesia untuk tiga hal: DevOps, tes TOEFL, dan komun
 2. Halaman jalur: daftar materi berurutan dengan status selesai.
 3. Halaman materi: membaca, berlatih dialog (jalur Inggris), lalu kuis. Materi selesai bila minimal 60% jawaban benar.
 4. Simulasi TOEFL: pilih paket singkat (20 soal, 20 menit) atau lengkap (140 soal, 115 menit), lalu baca pembahasan tiap soal.
+5. Latihan interview: pilih backend, DevOps, atau gabungan, jawab 6 pertanyaan lewat obrolan, lalu baca hasil dan contoh jawabannya.
 
 ## Arsitektur
 
@@ -25,6 +26,8 @@ Website belajar berbahasa Indonesia untuk tiga hal: DevOps, tes TOEFL, dan komun
 | `POST /api/courses/{course}/lessons/{lesson}/grade` | Body `{"answers":[0,2,null]}`, hasil per soal dengan kunci dan pembahasan |
 | `GET /api/toefl/simulations?number=1` | Semua paket, seksi, dan soal, tanpa kunci jawaban |
 | `POST /api/toefl/simulations/{id}/grade?number=1` | Sama seperti di atas; jawaban urut mengikuti urutan seksi |
+| `GET /api/interview` | Semua pertanyaan interview, tanpa rubrik dan contoh jawaban |
+| `POST /api/interview/answer` | Body `{"question":"id","turns":[{"asked":"...","answer":"..."}]}`, balasan pewawancara |
 
 Error: id tidak dikenal 404; jumlah jawaban tidak sama dengan jumlah soal, atau body rusak, 400. `null` berarti tidak dijawab dan dihitung salah.
 
@@ -67,6 +70,14 @@ Paket singkat: 6 Listening, 8 Structure, 6 Reading. Paket lengkap mengikuti juml
 - Mikrofon ditolak, tidak ada suara, dan gangguan jaringan punya pesan sendiri. Latihan bicara tidak menghalangi kuis.
 
 Tidak diambil: nomor versi konten dan respons 409. Sesi hanya hidup di satu tab, paling lama 115 menit.
+
+## Interview
+
+- `interview.json` berisi 60 pertanyaan backend dan 60 DevOps. Tiap pertanyaan punya 3 poin yang dicari, masing-masing dengan kata kunci dan pertanyaan lanjutan, serta contoh jawaban.
+- Server tetap tanpa state: browser mengirim ulang percakapan satu pertanyaan di setiap giliran, paling banyak 3 jawaban berisi 4.000 huruf. `review` hanya dikirim saat pertanyaannya selesai, jadi rubriknya tidak bocor lebih awal.
+- Browser memilih soal (`frontend/src/interview.ts`) dan mencatat yang sudah keluar di `localStorage`. Tidak ada yang berulang selama 10 sesi satu bidang atau 20 sesi gabungan. Setelah itu yang paling lama keluar dipakai lagi.
+- Penilainya mencocokkan kata kunci: gratis dan tanpa layanan luar, tetapi tidak memahami kalimat.
+- Karena penilaian bisa keliru, pengguna bisa mengoreksi tiap poin di hasil akhir.
 
 ## Kurikulum DevOps
 

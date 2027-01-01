@@ -273,6 +273,30 @@ label.choice:hover { background: var(--raised); }
 .audio { display: grid; justify-items: start; gap: 8px; margin-bottom: 12px; }
 .transcript { color: var(--text-2); font-size: 15px; line-height: 24px; }
 
+/* Interview */
+.interview-tracks { width: 100%; max-width: 36rem; }
+.interview { display: flex; flex-direction: column; padding-bottom: 0; }
+.interview .sim-bar { gap: 12px; }
+.chat { flex: 1; display: grid; align-content: start; gap: 40px; width: 100%; max-width: 760px; margin: 32px auto; }
+.chat h2 { margin-bottom: 12px; font-weight: 400; line-height: 20px; }
+.chat li p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.dialog li.typing { width: auto; padding: 0 20px; border: 0; background: none; }
+.composer { position: sticky; bottom: 0; display: grid; gap: 12px; width: 100%; max-width: 760px; margin: 0 auto; padding: 12px 0 24px; background: var(--bg); }
+.composer > .button { justify-self: start; }
+.composer-message { color: var(--warm); font-size: 15px; line-height: 24px; }
+.composer textarea { width: 100%; padding: 12px 16px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--deep); color: var(--text); font: inherit; line-height: 24px; resize: vertical; }
+.composer textarea::placeholder { color: var(--text-3); }
+.composer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.composer-actions .primary { margin-left: auto; }
+.interview-review { display: grid; gap: 56px; max-width: 720px; }
+.interview-review > li { display: grid; gap: 12px; }
+.interview-review h2 { font-size: 20px; line-height: 28px; }
+.interview-review h3 { margin-top: 8px; font-size: 16px; }
+.interview-review .check { align-items: flex-start; padding: 8px 0; }
+.interview-review .check input { flex: none; margin-top: 4px; }
+.interview-review summary { cursor: pointer; }
+.interview-review details p { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
 @media (max-width: 960px) {
   .hero, .showcase, .curricula-grid, .course, .lesson, .sim-packs, .sim-section .with-passage { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 32px; padding-block: 48px; }
@@ -309,8 +333,10 @@ label.choice:hover { background: var(--raised); }
   .lesson-list a { gap: 12px; padding: 16px 0; }
   .quiz-foot { flex-direction: column; align-items: stretch; }
   .sim { padding-top: 0; }
+  body:has(.sim-bar) .topbar { position: static; }
   .sim-bar { position: sticky; top: 0; z-index: 3; margin-inline: -16px; padding: 8px 16px; gap: 12px; }
-  .sim-bar h1 { display: none; }
+  .sim-bar h1, .interview-topic { display: none; }
+  .composer { padding-bottom: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

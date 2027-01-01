@@ -3,6 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
 import { getCourses, type Course } from './api.ts'
 import { CoursePage } from './pages/Course.tsx'
 import { Home } from './pages/Home.tsx'
+import { InterviewPage } from './pages/Interview.tsx'
 import { LessonPage } from './pages/Lesson.tsx'
 import { SimulationPage } from './pages/Simulation.tsx'
 import { parseProgress, read, write, type Progress } from './storage.ts'
@@ -62,6 +63,7 @@ export function App() {
             <NavLink to="/devops">DevOps</NavLink>
             <NavLink to="/toefl">TOEFL</NavLink>
             <NavLink to="/english">Inggris</NavLink>
+            <NavLink to="/interview">Interview</NavLink>
           </nav>
           <Link to="/simulasi" className="button small">Simulasi TOEFL</Link>
         </div>
@@ -71,6 +73,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<Home courses={courses} progress={progress} />} />
             <Route path="/simulasi" element={<SimulationPage />} />
+            <Route path="/interview" element={<InterviewPage />} />
             <Route path="/:courseId" element={<CoursePage courses={courses} progress={progress} />} />
             <Route
               path="/:courseId/:lessonId"

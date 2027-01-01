@@ -25,6 +25,8 @@ class ApiController {
 
     record Grade(long correct, int total, List<Result> results) {}
 
+    record InterviewAnswer(String question, List<Interview.Turn> turns) {}
+
     private final Content content;
 
     ApiController(Content content) {
@@ -60,6 +62,29 @@ class ApiController {
                 .findFirst()
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         return grade(simulation.allQuestions(), submission.answers());
+    }
+
+    @GetMapping("/interview")
+    List<Interview.Question> interview() {
+        return content.interview;
+    }
+
+    @PostMapping("/interview/answer")
+    Interview.Reply answerInterview(@RequestBody InterviewAnswer body) {
+        var question = content.interview.stream()
+                .filter(q -> q.id().equals(body.question()))
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        var turns = body.turns();
+        if (turns == null || turns.isEmpty() || turns.size() > Interview.MAX_TURNS
+                || !turns.stream().allMatch(t -> t != null && fits(t.asked()) && fits(t.answer()))) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        }
+        return Interview.reply(question, turns);
+    }
+
+    private static boolean fits(String text) {
+        return text != null && !text.isBlank() && text.length() <= Interview.MAX_LENGTH;
     }
 
     private Simulation full(int number) {

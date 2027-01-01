@@ -61,6 +61,7 @@ public class Content {
     final List<Course> courses;
     final Simulation shortSimulation;
     final Bank bank;
+    final List<Interview.Question> interview;
 
     Content(ObjectMapper mapper) throws IOException {
         courses = List.of(
@@ -69,6 +70,7 @@ public class Content {
                 read(mapper, "english", Course.class));
         shortSimulation = read(mapper, "simulation", Simulation.class);
         bank = read(mapper, "bank", Bank.class);
+        interview = List.of(read(mapper, "interview", Interview.Question[].class));
     }
 
     private static <T> T read(ObjectMapper mapper, String name, Class<T> type) throws IOException {

@@ -29,13 +29,18 @@ export type Answers = (number | null)[]
 export type Result = { correct: boolean; answer: number; explanation: string; notes?: (string | null)[] | null }
 export type Grade = { correct: number; total: number; results: Result[] }
 
-async function request<T>(path: string, answers?: Answers): Promise<T> {
+export type InterviewQuestion = { id: string; track: 'backend' | 'devops'; topic: string; level: number; prompt: string }
+export type Turn = { asked: string; answer: string }
+export type Review = { points: { label: string; covered: boolean }[]; answer: string }
+export type Reply = { text: string; review?: Review }
+
+async function request<T>(path: string, body?: object): Promise<T> {
   const res = await fetch(
     `/api${path}`,
-    answers && {
+    body && {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ answers }),
+      body: JSON.stringify(body),
     },
   )
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
@@ -45,6 +50,9 @@ async function request<T>(path: string, answers?: Answers): Promise<T> {
 export const getCourses = () => request<Course[]>('/courses')
 export const getSimulations = (number: number) => request<Simulation[]>(`/toefl/simulations?number=${number}`)
 export const gradeSimulation = (id: string, number: number, answers: Answers) =>
-  request<Grade>(`/toefl/simulations/${id}/grade?number=${number}`, answers)
+  request<Grade>(`/toefl/simulations/${id}/grade?number=${number}`, { answers })
 export const gradeLesson = (course: string, lesson: string, answers: Answers) =>
-  request<Grade>(`/courses/${course}/lessons/${lesson}/grade`, answers)
+  request<Grade>(`/courses/${course}/lessons/${lesson}/grade`, { answers })
+export const getInterview = () => request<InterviewQuestion[]>('/interview')
+export const answerInterview = (question: string, turns: Turn[]) =>
+  request<Reply>('/interview/answer', { question, turns })

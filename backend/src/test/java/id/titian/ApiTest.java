@@ -34,13 +34,14 @@ class ApiTest {
     @Autowired Content data;
 
     @ParameterizedTest
-    @ValueSource(strings = {"/api/courses", "/api/toefl/simulations"})
+    @ValueSource(strings = {"/api/courses", "/api/toefl/simulations", "/api/interview"})
     void answersNeverLeak(String url) throws Exception {
         mvc.perform(get(url))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("\"prompt\"")))
                 .andExpect(content().string(not(containsString("\"answer\""))))
                 .andExpect(content().string(not(containsString("\"explanation\""))))
+                .andExpect(content().string(not(containsString("\"points\""))))
                 .andExpect(content().string(not(containsString("\"notes\""))));
     }
 

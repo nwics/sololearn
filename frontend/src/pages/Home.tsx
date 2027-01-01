@@ -114,6 +114,21 @@ export function Home({ courses, progress }: { courses: Course[]; progress: Progr
       <section className="band">
         <div className="rail closing">
           <div>
+            <h2>Latihan interview backend dan DevOps</h2>
+            <p className="secondary">
+              Jawab enam pertanyaan lewat obrolan. Pewawancara menggali bagian yang belum Anda sebut, dan
+              pertanyaannya berganti tiap sesi.
+            </p>
+          </div>
+          <Link to="/interview" className="button large">
+            Mulai latihan <ArrowRight size={18} strokeWidth={1.5} />
+          </Link>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="rail closing">
+          <div>
             <h2>Ukur kesiapan TOEFL dalam 20 menit</h2>
             <p className="secondary">
               Listening, Structure, dan Reading bergaya ITP dalam satu sesi berwaktu. Ada juga paket

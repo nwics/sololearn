@@ -35,6 +35,8 @@ Soal TOEFL juga wajib punya `notes`, yaitu alasan tiap pilihan salah dengan `nul
 
 Paket lengkap disusun dari `bank.json`. Tiap `pool` mengambil `take` kelompok soal, dan jumlah kelompoknya harus kelipatan `take`. Di sana soal boleh memakai pola: `{x}` diisi dari `vars`, dan nilai `"a|b"` dipakai bersama sebagai `{x}` dan `{x2}`. Untuk menambah teks Reading, tambahkan 5 sekaligus.
 
+Pertanyaan interview ada di `interview.json`: 3 `points` per soal, masing-masing dengan `keywords` (huruf kecil) dan `probe`. Kata kunci tidak boleh muncul di pertanyaannya sendiri, dan contoh jawaban harus memenuhi ketiga poin; `mvn test` memeriksanya. Jaga jumlah tiap bidang tetap kelipatan 6.
+
 Materi DevOps juga wajib punya `module` (judul kelompok) dan `sources` (`name`, `topic`, `url`). Topiknya mengikuti KodeKloud, Linux Foundation Training, OWASP DevSecOps Guideline, devops-resources, DevSecOps Induction dari WA Cyber Security Unit, dan roadmap.sh. Tulis dengan kalimat sendiri; jangan menyalin isinya.
 
 ### Materi praktik
